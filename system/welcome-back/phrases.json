@@ -1,0 +1,122 @@
+{
+ "_note": "Welcome phrases (text only, no voice, no name). Written by the MSLM team, not checked by native speakers: please review. rtl = right-to-left.",
+ "default": "ar",
+ "languages": {
+  "ar": {
+   "rtl": true,
+   "text": "مرحباً"
+  },
+  "en": {
+   "rtl": false,
+   "text": "Welcome"
+  },
+  "fr": {
+   "rtl": false,
+   "text": "Bienvenue"
+  },
+  "es": {
+   "rtl": false,
+   "text": "Bienvenido"
+  },
+  "de": {
+   "rtl": false,
+   "text": "Willkommen"
+  },
+  "it": {
+   "rtl": false,
+   "text": "Benvenuto"
+  },
+  "pt": {
+   "rtl": false,
+   "text": "Bem-vindo"
+  },
+  "ru": {
+   "rtl": false,
+   "text": "Добро пожаловать"
+  },
+  "uk": {
+   "rtl": false,
+   "text": "Ласкаво просимо"
+  },
+  "tr": {
+   "rtl": false,
+   "text": "Hoş geldin"
+  },
+  "ur": {
+   "rtl": true,
+   "text": "خوش آمدید"
+  },
+  "fa": {
+   "rtl": true,
+   "text": "خوش آمدید"
+  },
+  "id": {
+   "rtl": false,
+   "text": "Selamat datang"
+  },
+  "ms": {
+   "rtl": false,
+   "text": "Selamat datang"
+  },
+  "hi": {
+   "rtl": false,
+   "text": "स्वागत है"
+  },
+  "bn": {
+   "rtl": false,
+   "text": "স্বাগতম"
+  },
+  "zh": {
+   "rtl": false,
+   "text": "欢迎"
+  },
+  "ja": {
+   "rtl": false,
+   "text": "ようこそ"
+  },
+  "ko": {
+   "rtl": false,
+   "text": "환영합니다"
+  },
+  "nl": {
+   "rtl": false,
+   "text": "Welkom"
+  },
+  "pl": {
+   "rtl": false,
+   "text": "Witaj"
+  },
+  "sv": {
+   "rtl": false,
+   "text": "Välkommen"
+  },
+  "el": {
+   "rtl": false,
+   "text": "Καλώς ήρθες"
+  },
+  "sw": {
+   "rtl": false,
+   "text": "Karibu"
+  },
+  "vi": {
+   "rtl": false,
+   "text": "Chào mừng"
+  },
+  "ro": {
+   "rtl": false,
+   "text": "Bine ai venit"
+  },
+  "cs": {
+   "rtl": false,
+   "text": "Vítejte"
+  },
+  "hu": {
+   "rtl": false,
+   "text": "Üdvözöljük"
+  },
+  "fi": {
+   "rtl": false,
+   "text": "Tervetuloa"
+  }
+ }
+}

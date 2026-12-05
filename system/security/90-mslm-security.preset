@@ -1,0 +1,6 @@
+# MSLM OS: services for the security defaults. Install to /usr/lib/systemd/system-preset/90-mslm-security.preset
+enable ufw.service
+# the SSH server stays off until the user turns it on
+disable sshd.service
+# keep the pacman signing keys fresh (timer ships with archlinux-keyring)
+enable archlinux-keyring-wkd-sync.timer

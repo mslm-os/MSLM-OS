@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (violet)
+Description=MSLM OS boot splash, violet theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-violet
+ScriptFile=/usr/share/plymouth/themes/mslm-violet/mslm-violet.script

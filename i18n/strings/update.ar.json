@@ -1,0 +1,747 @@
+{
+ "117": {
+  "en": "Menu",
+  "ar": "القائمة",
+  "page": "01-update-available-black"
+ },
+ "118": {
+  "en": "Fri 27 Nov 14:45",
+  "ar": "الجمعة ٢٧ نوفمبر ١٤:٤٥",
+  "page": "01-update-available-black"
+ },
+ "119": {
+  "en": "EN ⌁ ♪",
+  "ar": "ع ⌁ ♪",
+  "page": "01-update-available-black"
+ },
+ "120": {
+  "en": "System Update",
+  "ar": "تحديث النظام",
+  "page": "01-update-available-black"
+ },
+ "121": {
+  "en": "System",
+  "ar": "النظام",
+  "page": "01-update-available-black"
+ },
+ "122": {
+  "en": "Updates",
+  "ar": "التحديثات",
+  "page": "01-update-available-black"
+ },
+ "123": {
+  "en": "1",
+  "ar": "١",
+  "page": "01-update-available-black"
+ },
+ "124": {
+  "en": "Snapshots",
+  "ar": "اللقطات",
+  "page": "01-update-available-black"
+ },
+ "125": {
+  "en": "History",
+  "ar": "السجل",
+  "page": "01-update-available-black"
+ },
+ "126": {
+  "en": "Update settings",
+  "ar": "إعدادات التحديث",
+  "page": "01-update-available-black"
+ },
+ "127": {
+  "en": "Updates available",
+  "ar": "تحديثات متاحة",
+  "page": "01-update-available-black"
+ },
+ "128": {
+  "en": "Last checked today, 14:30",
+  "ar": "آخر فحص اليوم، ١٤:٣٠",
+  "page": "01-update-available-black"
+ },
+ "129": {
+  "en": "Security fixes, KDE Plasma 6.x, faster boot, Arabic font improvements",
+  "ar": "إصلاحات أمنية، KDE Plasma، إقلاع أسرع، تحسينات الخط العربي",
+  "page": "01-update-available-black"
+ },
+ "130": {
+  "en": "Recommended",
+  "ar": "موصى به",
+  "page": "01-update-available-black"
+ },
+ "131": {
+  "en": "Download size:",
+  "ar": "حجم التنزيل:",
+  "page": "01-update-available-black"
+ },
+ "132": {
+  "en": "412 MB",
+  "ar": "٤١٢ ميجابايت",
+  "page": "01-update-available-black"
+ },
+ "133": {
+  "en": "Needs restart",
+  "ar": "يتطلب إعادة تشغيل",
+  "page": "01-update-available-black"
+ },
+ "134": {
+  "en": "Release notes",
+  "ar": "ملاحظات الإصدار",
+  "page": "01-update-available-black"
+ },
+ "135": {
+  "en": "Update and restart",
+  "ar": "تحديث وإعادة تشغيل",
+  "page": "01-update-available-black"
+ },
+ "136": {
+  "en": "A restore point is tried before installing. If something goes wrong you can roll back yourself.",
+  "ar": "يحاول النظام حفظ نقطة استعادة قبل التثبيت. إن حدثت مشكلة يمكنك الرجوع إليها بنفسك.",
+  "page": "01-update-available-black"
+ },
+ "137": {
+  "en": "Included changes",
+  "ar": "التغييرات المضمنة",
+  "page": "01-update-available-black"
+ },
+ "138": {
+  "en": "Kernel and drivers",
+  "ar": "النواة والتعريفات",
+  "page": "01-update-available-black"
+ },
+ "139": {
+  "en": "6 packages",
+  "ar": "٦ حزم",
+  "page": "01-update-available-black"
+ },
+ "140": {
+  "en": "148 MB",
+  "ar": "١٤٨ ميجابايت",
+  "page": "01-update-available-black"
+ },
+ "141": {
+  "en": "KDE Plasma and apps",
+  "ar": "KDE وتطبيقاته",
+  "page": "01-update-available-black"
+ },
+ "142": {
+  "en": "34 packages",
+  "ar": "٣٤ حزمة",
+  "page": "01-update-available-black"
+ },
+ "143": {
+  "en": "201 MB",
+  "ar": "٢٠١ ميجابايت",
+  "page": "01-update-available-black"
+ },
+ "144": {
+  "en": "MSLM themes and fonts",
+  "ar": "سمات وخطوط MSLM",
+  "page": "01-update-available-black"
+ },
+ "145": {
+  "en": "5 packages",
+  "ar": "٥ حزم",
+  "page": "01-update-available-black"
+ },
+ "146": {
+  "en": "63 MB",
+  "ar": "٦٣ ميجابايت",
+  "page": "01-update-available-black"
+ },
+ "147": {
+  "en": "Remind me tonight",
+  "ar": "ذكّرني الليلة",
+  "page": "01-update-available-black"
+ },
+ "148": {
+  "en": "MSLM OS is up to date",
+  "ar": "MSLM OS محدّث",
+  "page": "02-up-to-date-black"
+ },
+ "149": {
+  "en": "Version",
+  "ar": "الإصدار",
+  "page": "02-up-to-date-black"
+ },
+ "150": {
+  "en": "· Last checked today, 14:45",
+  "ar": "· آخر فحص اليوم، ١٤:٤٥",
+  "page": "02-up-to-date-black"
+ },
+ "151": {
+  "en": "Check for updates",
+  "ar": "فحص التحديثات",
+  "page": "02-up-to-date-black"
+ },
+ "152": {
+  "en": "View snapshots",
+  "ar": "عرض اللقطات",
+  "page": "02-up-to-date-black"
+ },
+ "153": {
+  "en": "Installing MSLM OS 0.2.0",
+  "ar": "جارٍ تثبيت MSLM OS 0.2.0",
+  "page": "03-update-progress-black"
+ },
+ "154": {
+  "en": "Please keep the computer plugged in and do not shut it down.",
+  "ar": "يرجى إبقاء الجهاز موصولاً بالكهرباء وعدم إيقافه.",
+  "page": "03-update-progress-black"
+ },
+ "155": {
+  "en": "Installing packages · 18 / 45",
+  "ar": "جارٍ تثبيت الحزم · ١٨ / ٤٥",
+  "page": "03-update-progress-black"
+ },
+ "156": {
+  "en": "40%",
+  "ar": "٤٠٪",
+  "page": "03-update-progress-black"
+ },
+ "157": {
+  "en": "plasma-workspace · about 3 minutes left",
+  "ar": "plasma-workspace · متبقي حوالي ٣ دقائق",
+  "page": "03-update-progress-black"
+ },
+ "158": {
+  "en": "Download updates",
+  "ar": "تنزيل التحديثات",
+  "page": "03-update-progress-black"
+ },
+ "159": {
+  "en": "Done",
+  "ar": "تم",
+  "page": "03-update-progress-black"
+ },
+ "160": {
+  "en": "Create restore point",
+  "ar": "إنشاء نقطة استعادة",
+  "page": "03-update-progress-black"
+ },
+ "161": {
+  "en": "3",
+  "ar": "٣",
+  "page": "03-update-progress-black"
+ },
+ "162": {
+  "en": "Install packages",
+  "ar": "تثبيت الحزم",
+  "page": "03-update-progress-black"
+ },
+ "163": {
+  "en": "In progress",
+  "ar": "جارٍ",
+  "page": "03-update-progress-black"
+ },
+ "164": {
+  "en": "4",
+  "ar": "٤",
+  "page": "03-update-progress-black"
+ },
+ "165": {
+  "en": "Rebuild boot menu",
+  "ar": "إعادة بناء قائمة الإقلاع",
+  "page": "03-update-progress-black"
+ },
+ "166": {
+  "en": "5",
+  "ar": "٥",
+  "page": "03-update-progress-black"
+ },
+ "167": {
+  "en": "Restart to finish",
+  "ar": "إعادة التشغيل للإنهاء",
+  "page": "03-update-progress-black"
+ },
+ "168": {
+  "en": "Restore point \"Before update 0.2.0\" saved. You can roll back from Snapshots.",
+  "ar": "تم حفظ نقطة الاستعادة «قبل التحديث 0.2.0». يمكنك الرجوع من اللقطات.",
+  "page": "03-update-progress-black"
+ },
+ "169": {
+  "en": "Show details",
+  "ar": "عرض التفاصيل",
+  "page": "03-update-progress-black"
+ },
+ "170": {
+  "en": "Restart to finish the update",
+  "ar": "أعد التشغيل لإنهاء التحديث",
+  "page": "04-update-restart-black"
+ },
+ "171": {
+  "en": "MSLM OS 0.2.0 is installed. Save your work, then restart. The first boot may take a little longer.",
+  "ar": "تم تثبيت MSLM OS 0.2.0. احفظ عملك ثم أعد التشغيل. قد يستغرق الإقلاع الأول وقتاً أطول قليلاً.",
+  "page": "04-update-restart-black"
+ },
+ "172": {
+  "en": "Restart later",
+  "ar": "إعادة التشغيل لاحقاً",
+  "page": "04-update-restart-black"
+ },
+ "173": {
+  "en": "Restart now",
+  "ar": "إعادة التشغيل الآن",
+  "page": "04-update-restart-black"
+ },
+ "174": {
+  "en": "Update failed",
+  "ar": "فشل التحديث",
+  "page": "05-update-failed-black"
+ },
+ "175": {
+  "en": "MSLM OS 0.2.0 could not be installed. Your system was not changed.",
+  "ar": "تعذّر تثبيت MSLM OS 0.2.0. لم يتغير نظامك.",
+  "page": "05-update-failed-black"
+ },
+ "176": {
+  "en": "Installing packages stopped at 18 of 45",
+  "ar": "توقف تثبيت الحزم عند ١٨ من ٤٥",
+  "page": "05-update-failed-black"
+ },
+ "177": {
+  "en": "A package could not be verified. This is usually a bad download. Retrying often fixes it.",
+  "ar": "تعذر التحقق من إحدى الحزم. غالباً بسبب تنزيل تالف. إعادة المحاولة تحلّها عادةً.",
+  "page": "05-update-failed-black"
+ },
+ "178": {
+  "en": "Failed",
+  "ar": "فشل",
+  "page": "05-update-failed-black"
+ },
+ "179": {
+  "en": "You can roll back to \"Before update 0.2.0\" from the restore points. Everything is as it was.",
+  "ar": "يمكنك الرجوع إلى «قبل التحديث ٠٫٢٫٠» من نقاط الاستعادة. كل شيء كما كان.",
+  "page": "05-update-failed-black"
+ },
+ "180": {
+  "en": "Copy log",
+  "ar": "نسخ السجل",
+  "page": "05-update-failed-black"
+ },
+ "181": {
+  "en": "Try again",
+  "ar": "حاول مرة أخرى",
+  "page": "05-update-failed-black"
+ },
+ "182": {
+  "en": "Restore points of your system. Your documents are never changed by a restore.",
+  "ar": "نقاط استعادة لنظامك. مستنداتك لا تتغير عند الاستعادة.",
+  "page": "06-snapshots-black"
+ },
+ "183": {
+  "en": "＋ Create snapshot",
+  "ar": "＋ إنشاء لقطة",
+  "page": "06-snapshots-black"
+ },
+ "184": {
+  "en": "Disk space used by snapshots",
+  "ar": "المساحة التي تستخدمها اللقطات",
+  "page": "06-snapshots-black"
+ },
+ "185": {
+  "en": "3.4 GB",
+  "ar": "٣٫٤ جيجابايت",
+  "page": "06-snapshots-black"
+ },
+ "186": {
+  "en": "of 20 GB limit",
+  "ar": "من الحد الأقصى ٢٠ جيجابايت",
+  "page": "06-snapshots-black"
+ },
+ "187": {
+  "en": "Before update 0.2.0",
+  "ar": "قبل التحديث 0.2.0",
+  "page": "06-snapshots-black"
+ },
+ "188": {
+  "en": "Today, 14:32 · 1.2 GB",
+  "ar": "اليوم، ١٤:٣٢ · ١٫٢ جيجابايت",
+  "page": "06-snapshots-black"
+ },
+ "189": {
+  "en": "Current",
+  "ar": "الحالي",
+  "page": "06-snapshots-black"
+ },
+ "190": {
+  "en": "Manual: before testing drivers",
+  "ar": "يدوي: قبل تجربة التعريفات",
+  "page": "06-snapshots-black"
+ },
+ "191": {
+  "en": "Yesterday, 21:10 · 0.9 GB",
+  "ar": "أمس، ٢١:١٠ · ٠٫٩ جيجابايت",
+  "page": "06-snapshots-black"
+ },
+ "192": {
+  "en": "Restore",
+  "ar": "استعادة",
+  "page": "06-snapshots-black"
+ },
+ "193": {
+  "en": "Weekly",
+  "ar": "أسبوعي",
+  "page": "06-snapshots-black"
+ },
+ "194": {
+  "en": "20 Nov, 03:00 · 0.7 GB",
+  "ar": "٢٠ نوفمبر، ٠٣:٠٠ · ٠٫٧ جيجابايت",
+  "page": "06-snapshots-black"
+ },
+ "195": {
+  "en": "Before update 0.1.0",
+  "ar": "قبل التحديث 0.1.0",
+  "page": "06-snapshots-black"
+ },
+ "196": {
+  "en": "12 Nov, 09:48 · 0.6 GB",
+  "ar": "١٢ نوفمبر، ٠٩:٤٨ · ٠٫٦ جيجابايت",
+  "page": "06-snapshots-black"
+ },
+ "197": {
+  "en": "Restore points of your system.",
+  "ar": "نقاط استعادة لنظامك.",
+  "page": "07-snapshots-disabled-black"
+ },
+ "198": {
+  "en": "Snapshots are turned off",
+  "ar": "اللقطات متوقفة",
+  "page": "07-snapshots-disabled-black"
+ },
+ "199": {
+  "en": "This disk is 12 GB. Snapshots are off by default on disks under 40 GB because they can fill the disk. Without them you cannot roll back a failed update.",
+  "ar": "حجم هذا القرص ١٢ جيجابايت. تكون اللقطات متوقفة افتراضياً على الأقراص الأصغر من ٤٠ جيجابايت لأنها قد تملأ القرص. بدونها لا يمكنك الرجوع بعد تحديث فاشل.",
+  "page": "07-snapshots-disabled-black"
+ },
+ "200": {
+  "en": "12 GB",
+  "ar": "١٢ جيجابايت",
+  "page": "07-snapshots-disabled-black"
+ },
+ "201": {
+  "en": "8 GB free",
+  "ar": "٨ جيجابايت متاحة",
+  "page": "07-snapshots-disabled-black"
+ },
+ "202": {
+  "en": "Turn on snapshots anyway",
+  "ar": "تشغيل اللقطات رغم ذلك",
+  "page": "07-snapshots-disabled-black"
+ },
+ "203": {
+  "en": "Keeps at most 2 snapshots, up to 2 GB.",
+  "ar": "تحتفظ بلقطتين كحد أقصى، حتى ٢ جيجابايت.",
+  "page": "07-snapshots-disabled-black"
+ },
+ "204": {
+  "en": "Your documents are never part of snapshots.",
+  "ar": "مستنداتك ليست جزءاً من اللقطات أبداً.",
+  "page": "07-snapshots-disabled-black"
+ },
+ "205": {
+  "en": "No snapshots yet",
+  "ar": "لا توجد لقطات بعد",
+  "page": "07-snapshots-disabled-black"
+ },
+ "206": {
+  "en": "Security fixes, faster boot, Arabic font improvements",
+  "ar": "إصلاحات أمنية، إقلاع أسرع، تحسينات الخط العربي",
+  "page": "08-update-no-snapshot-black"
+ },
+ "207": {
+  "en": "No restore point will be created",
+  "ar": "لن تُنشأ نقطة استعادة",
+  "page": "08-update-no-snapshot-black"
+ },
+ "208": {
+  "en": "Snapshots are off because this disk is under 40 GB. If the update fails, you cannot roll back.",
+  "ar": "اللقطات متوقفة لأن القرص أصغر من ٤٠ جيجابايت. إن فشل التحديث لن تتمكن من الرجوع.",
+  "page": "08-update-no-snapshot-black"
+ },
+ "209": {
+  "en": "Turn on snapshots",
+  "ar": "تشغيل اللقطات",
+  "page": "08-update-no-snapshot-black"
+ },
+ "210": {
+  "en": "Back up my files first",
+  "ar": "انسخ ملفاتي أولاً",
+  "page": "08-update-no-snapshot-black"
+ },
+ "211": {
+  "en": "Enter your password to update",
+  "ar": "أدخل كلمة المرور للتحديث",
+  "page": "09-password-update-black"
+ },
+ "212": {
+  "en": "Installing MSLM OS 0.2.0 changes system files. A restore point is saved first.",
+  "ar": "تثبيت MSLM OS 0.2.0 يغيّر ملفات النظام. تُحفظ نقطة استعادة أولاً.",
+  "page": "09-password-update-black"
+ },
+ "213": {
+  "en": "Show",
+  "ar": "إظهار",
+  "page": "09-password-update-black"
+ },
+ "214": {
+  "en": "Cancel",
+  "ar": "إلغاء",
+  "page": "09-password-update-black"
+ },
+ "215": {
+  "en": "Update",
+  "ar": "تحديث",
+  "page": "09-password-update-black"
+ },
+ "216": {
+  "en": "Restore this snapshot?",
+  "ar": "استعادة هذه اللقطة؟",
+  "page": "10-restore-confirm-black"
+ },
+ "217": {
+  "en": "· 20 Nov, 03:00",
+  "ar": "· ٢٠ نوفمبر، ٠٣:٠٠",
+  "page": "10-restore-confirm-black"
+ },
+ "218": {
+  "en": "System files, installed apps and settings go back to that date. Updates installed since then are removed. The computer restarts.",
+  "ar": "تعود ملفات النظام والتطبيقات والإعدادات إلى ذلك التاريخ. ستُزال التحديثات المثبّتة بعدها. يُعاد تشغيل الجهاز.",
+  "page": "10-restore-confirm-black"
+ },
+ "219": {
+  "en": "Your documents, photos and downloads stay as they are. A new snapshot of the current state is saved first.",
+  "ar": "مستنداتك وصورك وتنزيلاتك تبقى كما هي. تُحفظ لقطة للحالة الحالية أولاً.",
+  "page": "10-restore-confirm-black"
+ },
+ "220": {
+  "en": "Restore and restart",
+  "ar": "استعادة وإعادة تشغيل",
+  "page": "10-restore-confirm-black"
+ },
+ "221": {
+  "en": "Enter your password",
+  "ar": "أدخل كلمة المرور",
+  "page": "11-password-restore-black"
+ },
+ "222": {
+  "en": "Restoring \"Weekly, 20 Nov\" changes system files, so your password is needed.",
+  "ar": "استعادة «أسبوعي، ٢٠ نوفمبر» تغيّر ملفات النظام، لذا نحتاج كلمة المرور.",
+  "page": "11-password-restore-black"
+ },
+ "223": {
+  "en": "User",
+  "ar": "المستخدم",
+  "page": "11-password-restore-black"
+ },
+ "224": {
+  "en": "Wrong password. Try again.",
+  "ar": "كلمة المرور خاطئة. حاول مرة أخرى.",
+  "page": "12-password-wrong-black"
+ },
+ "225": {
+  "en": "Restoring snapshot",
+  "ar": "استعادة اللقطة",
+  "page": "13-rollback-progress-black"
+ },
+ "226": {
+  "en": "Weekly · 20 Nov, 03:00",
+  "ar": "أسبوعي · ٢٠ نوفمبر، ٠٣:٠٠",
+  "page": "13-rollback-progress-black"
+ },
+ "227": {
+  "en": "Restoring system files",
+  "ar": "استعادة ملفات النظام",
+  "page": "13-rollback-progress-black"
+ },
+ "228": {
+  "en": "64%",
+  "ar": "٦٤٪",
+  "page": "13-rollback-progress-black"
+ },
+ "229": {
+  "en": "About 1 minute left. The computer restarts when done.",
+  "ar": "متبقي حوالي دقيقة. يُعاد تشغيل الجهاز عند الانتهاء.",
+  "page": "13-rollback-progress-black"
+ },
+ "230": {
+  "en": "Save current state as a snapshot",
+  "ar": "حفظ الحالة الحالية كلقطة",
+  "page": "13-rollback-progress-black"
+ },
+ "231": {
+  "en": "2",
+  "ar": "٢",
+  "page": "13-rollback-progress-black"
+ },
+ "232": {
+  "en": "Restore boot menu",
+  "ar": "استعادة قائمة الإقلاع",
+  "page": "13-rollback-progress-black"
+ },
+ "233": {
+  "en": "Restart",
+  "ar": "إعادة التشغيل",
+  "page": "13-rollback-progress-black"
+ },
+ "234": {
+  "en": "Do not turn the computer off.",
+  "ar": "لا تُطفئ الجهاز.",
+  "page": "13-rollback-progress-black"
+ },
+ "235": {
+  "en": "System restored",
+  "ar": "تمت استعادة النظام",
+  "page": "14-rollback-done-black"
+ },
+ "236": {
+  "en": "MSLM OS is back to Weekly, 20 Nov. Your files were not changed. The state before the restore is saved as a snapshot.",
+  "ar": "عاد MSLM OS إلى «أسبوعي، ٢٠ نوفمبر». لم تتغير ملفاتك. حُفظت الحالة قبل الاستعادة كلقطة.",
+  "page": "14-rollback-done-black"
+ },
+ "237": {
+  "en": "Undo restore",
+  "ar": "تراجع عن الاستعادة",
+  "page": "14-rollback-done-black"
+ },
+ "238": {
+  "en": "Update history",
+  "ar": "سجل التحديثات",
+  "page": "15-history-black"
+ },
+ "239": {
+  "en": "Everything installed, and how it went.",
+  "ar": "كل ما ثُبّت وكيف انتهى.",
+  "page": "15-history-black"
+ },
+ "240": {
+  "en": "Today, 14:35",
+  "ar": "اليوم، ١٤:٣٥",
+  "page": "15-history-black"
+ },
+ "241": {
+  "en": "Failed, rolled back",
+  "ar": "فشل، تم الرجوع",
+  "page": "15-history-black"
+ },
+ "242": {
+  "en": "Details",
+  "ar": "التفاصيل",
+  "page": "15-history-black"
+ },
+ "243": {
+  "en": "20 Nov, 03:10",
+  "ar": "٢٠ نوفمبر، ٠٣:١٠",
+  "page": "15-history-black"
+ },
+ "244": {
+  "en": "Installed",
+  "ar": "ثُبّت",
+  "page": "15-history-black"
+ },
+ "245": {
+  "en": "Restore: Before update 0.1.0",
+  "ar": "استعادة: قبل التحديث 0.1.0",
+  "page": "15-history-black"
+ },
+ "246": {
+  "en": "15 Nov, 18:02",
+  "ar": "١٥ نوفمبر، ١٨:٠٢",
+  "page": "15-history-black"
+ },
+ "247": {
+  "en": "Restored",
+  "ar": "استُعيد",
+  "page": "15-history-black"
+ },
+ "248": {
+  "en": "12 Nov, 09:52",
+  "ar": "١٢ نوفمبر، ٠٩:٥٢",
+  "page": "15-history-black"
+ },
+ "249": {
+  "en": "Choose how MSLM OS updates and protects itself.",
+  "ar": "اختر كيف يُحدّث MSLM OS نفسه ويحمي نفسه.",
+  "page": "16-update-settings-black"
+ },
+ "250": {
+  "en": "Check for updates automatically",
+  "ar": "فحص التحديثات تلقائياً",
+  "page": "16-update-settings-black"
+ },
+ "251": {
+  "en": "Checks once a day when online",
+  "ar": "مرة يومياً عند توفر الإنترنت",
+  "page": "16-update-settings-black"
+ },
+ "252": {
+  "en": "Download updates in the background",
+  "ar": "تنزيل التحديثات في الخلفية",
+  "page": "16-update-settings-black"
+ },
+ "253": {
+  "en": "Installing always asks you first",
+  "ar": "التثبيت يطلب موافقتك دائماً",
+  "page": "16-update-settings-black"
+ },
+ "254": {
+  "en": "Update channel",
+  "ar": "قناة التحديث",
+  "page": "16-update-settings-black"
+ },
+ "255": {
+  "en": "Stable gets fewer, tested updates",
+  "ar": "المستقرة أقل تحديثاً وأكثر اختباراً",
+  "page": "16-update-settings-black"
+ },
+ "256": {
+  "en": "Stable ▾",
+  "ar": "مستقرة ▾",
+  "page": "16-update-settings-black"
+ },
+ "257": {
+  "en": "Snapshot before every update",
+  "ar": "لقطة قبل كل تحديث",
+  "page": "16-update-settings-black"
+ },
+ "258": {
+  "en": "Recommended. Lets you roll back.",
+  "ar": "موصى به. يتيح لك الرجوع.",
+  "page": "16-update-settings-black"
+ },
+ "259": {
+  "en": "Weekly snapshot",
+  "ar": "لقطة أسبوعية",
+  "page": "16-update-settings-black"
+ },
+ "260": {
+  "en": "Sundays at 03:00",
+  "ar": "الأحد الساعة ٠٣:٠٠",
+  "page": "16-update-settings-black"
+ },
+ "261": {
+  "en": "Keep snapshots",
+  "ar": "عدد اللقطات المحفوظة",
+  "page": "16-update-settings-black"
+ },
+ "262": {
+  "en": "Older ones are removed first",
+  "ar": "تُحذف الأقدم أولاً",
+  "page": "16-update-settings-black"
+ },
+ "263": {
+  "en": "10 ▾",
+  "ar": "١٠ ▾",
+  "page": "16-update-settings-black"
+ },
+ "264": {
+  "en": "Roll back from the boot menu",
+  "ar": "الرجوع من قائمة الإقلاع",
+  "page": "16-update-settings-black"
+ },
+ "265": {
+  "en": "Choose a restore point from the boot menu when needed",
+  "ar": "اختر نقطة استعادة من قائمة الإقلاع عند الحاجة",
+  "page": "16-update-settings-black"
+ }
+}

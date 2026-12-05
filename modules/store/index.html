@@ -1,0 +1,76 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSLM Store</title>
+<style>
+:root{--bg:#0b0f0e;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef3f1;--mut:#9fb0aa;--ac:#4fd1a5;--ac2:#d4a24c;--g1:rgba(79,209,165,.18);--g2:rgba(210,170,90,.14)}
+body[data-theme=white]{--bg:#f4f7f5;--glass:rgba(255,255,255,.75);--line:rgba(0,0,0,.15);--tx:#14201c;--mut:#51615b;--ac:#1d7f5f;--ac2:#946512;--g1:rgba(79,209,165,.22);--g2:rgba(212,162,76,.2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 80% -10%,var(--g1),transparent),radial-gradient(700px 500px at 0% 110%,var(--g2),transparent),var(--bg);padding:22px}
+main{max-width:940px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:26px;margin:0}
+.mut{color:var(--mut)}
+button,input{font:inherit;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 16px}
+button{cursor:pointer}button:hover{border-color:var(--ac)}button:disabled{opacity:.5;cursor:default}
+button.pri{background:color-mix(in srgb,var(--ac) 25%,transparent);border-color:var(--ac);font-weight:700}
+input{min-width:220px;flex:1 1 220px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:6px}
+.card b{font-size:16px}.card p{margin:0;line-height:1.7;font-size:14px;flex:1}
+.meta{font-size:12px;color:var(--mut)}
+.msg{min-height:22px;color:var(--ac2);margin-bottom:8px}
+h2{font-size:16px;color:var(--ac2);margin:16px 0 8px}
+</style></head><body data-theme="black"><main>
+<div class="top"><h1 id="h"></h1><div><button id="upd"></button> <button id="lang">English</button></div></div>
+<div class="bar"><input id="q" type="search"><button id="go" class="pri"></button></div>
+<div class="msg" id="msg"></div>
+<div class="chips" id="chips"></div>
+<div id="res"></div>
+<div class="grid" id="grid"></div>
+</main><script>
+'use strict';
+const T={ar:{h:'المتجر',ph:'ابحث في Flathub (يحتاج إنترنت)',go:'بحث',upd:'تحديث التطبيقات',all:'الكل',inst:'تثبيت',rem:'إزالة',done:'مثبّت',busy:'جارٍ العمل...',ok:'تم.',off:'لا يوجد اتصال بالإنترنت.',fail:'تعذّر تنفيذ الطلب.',nofp:'Flatpak غير مثبّت على هذا النظام.',nores:'لا نتائج.',sr:'نتائج البحث',mb:'ميجابايت',noapi:'هذه الصفحة تعمل داخل MSLM OS فقط.',lang:'English',lic:'الرخصة'},
+ en:{h:'Store',ph:'Search Flathub (needs internet)',go:'Search',upd:'Update apps',all:'All',inst:'Install',rem:'Remove',done:'Installed',busy:'Working...',ok:'Done.',off:'No internet connection.',fail:'The request failed.',nofp:'Flatpak is not installed on this system.',nores:'No results.',sr:'Search results',mb:'MB',noapi:'This page only works inside MSLM OS.',lang:'العربية',lic:'License'}};
+const ls=(()=>{try{return localStorage}catch(e){return{getItem(){return null},setItem(){}}}})();
+let lang=ls.getItem('mslm-lang')==='en'?'en':'ar',theme=ls.getItem('mslm-theme')==='white'?'white':'black';
+let cat=null,cur='all',results=null,busy=false,note='';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function store(args){
+  if(!window.mslm||typeof window.mslm.run!=='function')throw new Error('noapi');
+  const r=await window.mslm.run('mslm-store',args);
+  try{return JSON.parse((r.stdout||'').trim().split('\n').pop())}catch(e){return{ok:false,error:'failed'}}
+}
+function say(k){note=k?T[lang][k]||k:'';$('msg').textContent=note}
+function errKey(r){return r&&r.error==='offline'?'off':'fail'}
+function errSay(e){return String(e&&e.message)==='noapi'?'noapi':'fail'}
+function draw(){
+  const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dataset.theme=theme;
+  $('h').textContent=t.h;$('q').placeholder=t.ph;$('go').textContent=t.go;$('upd').textContent=t.upd;$('lang').textContent=t.lang;
+  $('msg').textContent=note;
+  if(!cat){$('chips').innerHTML='';$('grid').innerHTML='';return}
+  const cs=[['all',t.all]].concat(Object.entries(cat.categories).map(([k,v])=>[k,v[lang]||v.en]));
+  $('chips').innerHTML=cs.map(c=>'<button class="chip'+(c[0]===cur?' on':'')+'" data-c="'+esc(c[0])+'">'+esc(c[1])+'</button>').join('');
+  const apps=cat.apps.filter(a=>cur==='all'||a.category===cur);
+  $('grid').innerHTML=apps.map(a=>card(a.flatpak_id,a.name,lang==='ar'?a.description_ar:a.description_en,a.installed,t.lic+': '+a.license+' · ~'+a.installed_size_mb+' '+t.mb)).join('');
+  $('res').innerHTML=results===null?'':'<h2>'+esc(t.sr)+'</h2>'+(results.length?'<div class="grid">'+results.map(a=>card(a.flatpak_id,a.name,a.description,(cat.apps.find(x=>x.flatpak_id===a.flatpak_id)||{}).installed,a.flatpak_id)).join('')+'</div>':'<p class="mut">'+esc(t.nores)+'</p>');
+  document.querySelectorAll('button[data-i]').forEach(b=>b.disabled=busy);
+}
+function card(id,name,desc,inst,meta){const t=T[lang];
+  return '<div class="card"><b>'+esc(name)+'</b><p>'+esc(desc||'')+'</p><div class="meta">'+esc(meta||'')+'</div>'+
+  (inst?'<button data-i="'+esc(id)+'" data-a="remove">'+esc(t.rem)+'</button>':'<button class="pri" data-i="'+esc(id)+'" data-a="install">'+esc(t.inst)+'</button>')+'</div>'}
+async function load(){try{const r=await store(['catalog']);if(!r.ok){say('fail');return}cat=r;if(!r.flatpak)say('nofp')}catch(e){say(errSay(e))}draw()}
+async function act(a,id){if(busy)return;busy=true;say('busy');draw();
+  try{const r=await store([a,id]);say(r.ok?'ok':errKey(r))}catch(e){say(errSay(e))}
+  busy=false;await load()}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){cur=b.dataset.c;draw()}
+  else if(b.dataset.i)act(b.dataset.a,b.dataset.i)
+  else if(b.id==='lang'){lang=lang==='ar'?'en':'ar';ls.setItem('mslm-lang',lang);draw()}
+  else if(b.id==='upd'){if(busy)return;busy=true;say('busy');draw();try{const r=await store(['update']);say(r.ok?'ok':errKey(r))}catch(x){say(errSay(x))}busy=false;draw()}
+  else if(b.id==='go')search()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+async function search(){const q=$('q').value.trim();if(!q){results=null;draw();return}
+  say('busy');try{const r=await store(['search',q]);if(r.ok){results=r.results;say('')}else say(errKey(r))}catch(e){say(errSay(e))}draw()}
+draw();load();
+</script></body></html>

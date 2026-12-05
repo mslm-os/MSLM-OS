@@ -1,0 +1,6 @@
+# MSLM OS: lock the screen after 10 idle minutes and when waking from sleep. Install to /etc/xdg/kscreenlockerrc (system-wide default, applies to every user unless they change it).
+# NOT TESTED on Plasma 6. Original, CC0.
+[Daemon]
+Autolock=true
+LockOnResume=true
+Timeout=10

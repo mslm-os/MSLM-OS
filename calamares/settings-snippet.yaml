@@ -1,0 +1,25 @@
+# MSLM OS: coordinated settings.conf additions for PR #53 (security step) and PR #28 (snapshots step).
+# Apply BOTH parts to the build's settings.conf in one edit. Each step stays inactive until its instance
+# entry AND its exec-sequence line both exist. (PR #53's settings-sequence.patch only covered the exec line;
+# the instance entry below is required too.)
+---
+# 1) Under instances: add
+#    - id: mslmsecurity
+#      module: shellprocess
+#      config: shellprocess-mslmsecurity.conf
+#    - id: snapshots
+#      module: shellprocess
+#      config: shellprocess-snapshots.conf
+#    Note: PR #28's README once wrote the file name with an underscore (shellprocess_snapshots.conf).
+#    The file and this snippet use the hyphenated name everywhere; the instance config name must match the file.
+#
+# 2) In the exec sequence, keep this order:
+#    - mount
+#    - unpackfs
+#    - shellprocess@mslmfix        # existing
+#    - shellprocess@mslmsecurity   # PR #53: after unpackfs, before machineid/fstab/locale and the bootloader
+#    ...
+#    - users
+#    - shellprocess@snapshots      # PR #28: after users, before initcpio
+#    - initcpio
+#    ...

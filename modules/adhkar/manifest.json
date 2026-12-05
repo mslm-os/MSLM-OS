@@ -1,0 +1,17 @@
+{
+  "id": "adhkar",
+  "name_ar": "الأذكار",
+  "name_en": "Adhkar",
+  "description_ar": "أذكار الصباح والمساء وبعد الصلاة مع عدّاد",
+  "description_en": "Morning, evening and after-prayer adhkar with a counter",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "accent": "#d4a24c",
+  "category": "islamic",
+  "window": {
+    "width": 900,
+    "height": 640
+  },
+  "author": "Mohammed"
+}

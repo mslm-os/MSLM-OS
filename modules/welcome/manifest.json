@@ -1,0 +1,17 @@
+{
+  "id": "welcome",
+  "name_ar": "مرحباً",
+  "name_en": "Welcome",
+  "description_ar": "شاشة الترحيب الأولى، واختيار المظهر، وشكر من ساهموا",
+  "description_en": "First-boot welcome, theme picker and credits",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "accent": "#4fd1a5",
+  "category": "system",
+  "window": {
+    "width": 900,
+    "height": 640
+  },
+  "author": "Mohammed"
+}

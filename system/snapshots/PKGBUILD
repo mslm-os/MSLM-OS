@@ -1,0 +1,17 @@
+# Maintainer: MSLM OS team
+# Restore points before package changes, rollback from Settings. Build from a checkout: makepkg in this folder.
+pkgname=mslm-snapshots
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS restore points (snapper wrapper, pacman hook, polkit rule)'
+arch=('any')
+license=('CC0-1.0')
+depends=('snapper' 'btrfs-progs' 'polkit' 'util-linux' 'bash')
+
+package() {
+  install -Dm755 "$startdir/mslm-snapshot"              "$pkgdir/usr/bin/mslm-snapshot"
+  install -Dm755 "$startdir/mslm-snapshot-setup"        "$pkgdir/usr/bin/mslm-snapshot-setup"
+  install -Dm644 "$startdir/00-mslm-snapshot.hook"      "$pkgdir/usr/share/libalpm/hooks/00-mslm-snapshot.hook"
+  install -Dm644 "$startdir/org.mslm.snapshot.policy"   "$pkgdir/usr/share/polkit-1/actions/org.mslm.snapshot.policy"
+  install -Dm644 "$startdir/root.snapper-config"        "$pkgdir/usr/share/mslm/snapshots/root.snapper-config"
+}

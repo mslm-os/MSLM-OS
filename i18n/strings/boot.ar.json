@@ -1,0 +1,62 @@
+{
+ "441": {
+  "en": "Advanced options for MSLM OS",
+  "ar": "خيارات متقدمة لنظام MSLM OS",
+  "page": "grub"
+ },
+ "442": {
+  "en": "MSLM OS (recovery mode)",
+  "ar": "MSLM OS (وضع الاسترداد)",
+  "page": "grub"
+ },
+ "443": {
+  "en": "Memory diagnostics",
+  "ar": "فحص الذاكرة",
+  "page": "grub"
+ },
+ "444": {
+  "en": "UEFI firmware settings",
+  "ar": "إعدادات البرنامج الثابت UEFI",
+  "page": "grub"
+ },
+ "445": {
+  "en": "Use the ↑ and ↓ keys to select an entry.",
+  "ar": "استخدم المفتاحين ↑ و ↓ لاختيار عنصر.",
+  "page": "grub"
+ },
+ "446": {
+  "en": "Press Enter to boot, E to edit, C for command line.",
+  "ar": "اضغط Enter للإقلاع، E للتعديل، C لسطر الأوامر.",
+  "page": "grub"
+ },
+ "447": {
+  "en": "Booting MSLM OS in 5s",
+  "ar": "الإقلاع إلى MSLM OS خلال 5 ث",
+  "page": "grub"
+ },
+ "448": {
+  "en": "M",
+  "ar": "م",
+  "page": "handoff"
+ },
+ "449": {
+  "en": "Welcome, Sara",
+  "ar": "أهلاً بك، سارة",
+  "page": "handoff"
+ },
+ "450": {
+  "en": "English · Desktop",
+  "ar": "العربية · سطح المكتب",
+  "page": "handoff"
+ },
+ "451": {
+  "en": "Starting services",
+  "ar": "جارٍ بدء الخدمات",
+  "page": "progress"
+ },
+ "452": {
+  "en": "Starting MSLM OS",
+  "ar": "جارٍ تشغيل MSLM OS",
+  "page": "splash"
+ }
+}

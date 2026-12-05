@@ -1,0 +1,62 @@
+{
+ "429": {
+  "en": "now",
+  "ar": "الآن",
+  "page": "notifications"
+ },
+ "430": {
+  "en": "Sara",
+  "ar": "سارة",
+  "page": "notifications"
+ },
+ "431": {
+  "en": "Did you see the new menu design?",
+  "ar": "هل شاهدت تصميم القائمة الجديد؟",
+  "page": "notifications"
+ },
+ "432": {
+  "en": "Reply",
+  "ar": "رد",
+  "page": "notifications"
+ },
+ "433": {
+  "en": "Dismiss",
+  "ar": "تجاهل",
+  "page": "notifications"
+ },
+ "434": {
+  "en": "1 min ago",
+  "ar": "قبل دقيقة",
+  "page": "notifications"
+ },
+ "435": {
+  "en": "Copying 12 items",
+  "ar": "جارٍ نسخ ١٢ عنصرًا",
+  "page": "notifications"
+ },
+ "436": {
+  "en": "Backup.zip to USB drive, 64%",
+  "ar": "نسخة.zip إلى قرص USB، ٦٤٪",
+  "page": "notifications"
+ },
+ "437": {
+  "en": "5 min ago",
+  "ar": "قبل ٥ دقائق",
+  "page": "notifications"
+ },
+ "438": {
+  "en": "Update available",
+  "ar": "يتوفر تحديث",
+  "page": "notifications"
+ },
+ "439": {
+  "en": "MSLM OS 0.2 is ready to install.",
+  "ar": "نظام MSLM OS 0.2 جاهز للتثبيت.",
+  "page": "notifications"
+ },
+ "440": {
+  "en": "Later",
+  "ar": "لاحقًا",
+  "page": "notifications"
+ }
+}

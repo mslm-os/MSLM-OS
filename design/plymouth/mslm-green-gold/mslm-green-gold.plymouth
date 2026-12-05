@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (green-gold)
+Description=MSLM OS boot splash, green-gold theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-green-gold
+ScriptFile=/usr/share/plymouth/themes/mslm-green-gold/mslm-green-gold.script

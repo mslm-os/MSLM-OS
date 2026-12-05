@@ -1,0 +1,3 @@
+# /etc/xdg/baloofilerc : no file indexing by default (heavy on slow disks)
+[Basic Settings]
+Indexing-Enabled=false

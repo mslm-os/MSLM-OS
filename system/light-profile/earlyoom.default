@@ -1,0 +1,2 @@
+# /etc/default/earlyoom
+EARLYOOM_ARGS="-r 3600 -m 5 -s 10 --avoid '(^|/)(plasmashell|kwin_wayland|kwin_x11|Xorg|sddm)$'"

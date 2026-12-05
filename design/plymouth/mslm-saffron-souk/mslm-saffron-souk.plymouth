@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (saffron-souk)
+Description=MSLM OS boot splash, saffron-souk theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-saffron-souk
+ScriptFile=/usr/share/plymouth/themes/mslm-saffron-souk/mslm-saffron-souk.script

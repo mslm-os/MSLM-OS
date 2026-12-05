@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""mslm-security-status: read-only security summary for the Settings security page. Original, CC0. Standard library only.
+Usage: mslm-security-status [--json]      (JSON is the default; --text prints one line per item)
+Runs without root. What needs root to read is reported as "unknown", never guessed.
+Output (JSON): {"overall": "good|attention|unknown", "items": [{"id","state","detail"}...]}
+ state: ok | warn | unknown.   ids: firewall, disk_encryption, restore_points, open_ports, sudo_rules, reboot_needed, ssh_server, package_signatures.
+MSLM_ROOT (tests only) is a prefix for the files read."""
+import json, os, re, subprocess, sys
+
+ROOT = os.environ.get('MSLM_ROOT', '')
+
+def run(cmd):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+        return r.returncode, r.stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return 127, ''
+
+def read(path):
+    try:
+        with open(ROOT + path, encoding='utf8', errors='replace') as f: return f.read()
+    except OSError:
+        return None
+
+def firewall():
+    conf = read('/etc/ufw/ufw.conf')
+    if conf is None: return 'warn', 'ufw is not installed'
+    enabled = re.search(r'^ENABLED=(\w+)', conf, re.M)
+    if not enabled or enabled.group(1).lower() != 'yes': return 'warn', 'the firewall is switched off'
+    rc, out = run(['systemctl', 'is-active', 'ufw.service'])
+    if out.strip() == 'active': return 'ok', 'the firewall is on: incoming connections are blocked'
+    return 'warn', 'the firewall is configured but not running'
+
+def disk_encryption():
+    rc, src = run(['findmnt', '-no', 'SOURCE', '/'])
+    src = re.sub(r'\[.*', '', src.strip())
+    if rc != 0 or not src: return 'unknown', 'cannot find the root device'
+    rc, out = run(['lsblk', '-s', '-r', '-n', '-o', 'TYPE', src])
+    if rc != 0: return 'unknown', 'cannot read the disk layout'
+    if 'crypt' in out.split(): return 'ok', 'the system disk is encrypted'
+    return 'warn', 'the system disk is not encrypted (set at install time)'
+
+def restore_points():
+    if read('/etc/snapper/configs/root') is None: return 'unknown', 'restore points are not available on this disk (they need btrfs and 40 GB or more)'
+    if os.path.exists(ROOT + '/var/lib/mslm/snapshot-failed'): return 'warn', 'the last restore point could not be made'
+    return 'ok', 'a restore point is made before every update'
+
+def open_ports():
+    rc, out = run(['ss', '-H', '-tuln'])
+    if rc != 0: return 'unknown', 'cannot list open ports'
+    bad = []
+    for line in out.splitlines():
+        p = line.split()
+        if len(p) < 5: continue
+        local = p[4]
+        host = local.rsplit(':', 1)[0].strip('[]')
+        if host.startswith('127.') or host in ('::1', 'localhost') or host.startswith('fe80'): continue
+        bad.append(local)
+    if bad:
+        names = ', '.join(sorted(set(bad))[:5])
+        # A normal desktop listens on some ports (KDE Connect 1714-1764, mDNS). With the firewall on they are not reachable from outside, so this is information only.
+        if firewall()[0] == 'ok': return 'ok', '%d port(s) listen on the network, the firewall blocks incoming connections: %s' % (len(bad), names)
+        return 'warn', '%d program(s) listen on the network and the firewall is not on: %s' % (len(bad), names)
+    return 'ok', 'nothing listens on the network'
+
+def sudo_rules():
+    files = [ROOT + '/etc/sudoers']
+    d = ROOT + '/etc/sudoers.d'
+    try: files += [os.path.join(d, n) for n in sorted(os.listdir(d))]
+    except OSError: pass
+    seen = False
+    for f in files:
+        try: text = open(f, encoding='utf8', errors='replace').read()
+        except PermissionError: return 'unknown', 'needs administrator rights to read'
+        except OSError: continue
+        seen = True
+        for line in text.splitlines():
+            if not line.lstrip().startswith('#') and re.search(r'\bNOPASSWD\b', line): return 'warn', 'a rule lets someone use sudo without a password'
+    return ('ok', 'administrator actions always ask for the password') if seen else ('unknown', 'no sudo rules found')
+
+def reboot_needed():
+    rc, cur = run(['uname', '-r'])
+    cur = cur.strip()
+    if not cur: return 'unknown', 'cannot read the kernel version'
+    if os.path.isdir(ROOT + '/usr/lib/modules/' + cur): return 'ok', 'the running kernel is the installed one'
+    return 'warn', 'a restart is needed to use the updated system'
+
+def ssh_server():
+    if not os.path.exists(ROOT + '/usr/lib/systemd/system/sshd.service') and not os.path.exists(ROOT + '/etc/systemd/system/sshd.service'):
+        return 'ok', 'the remote login server (SSH) is not installed'
+    rc, out = run(['systemctl', 'is-active', 'sshd.service'])
+    if out.strip() == 'active': return 'warn', 'the remote login server (SSH) is running'
+    return 'ok', 'the remote login server (SSH) is off'
+
+def package_signatures():
+    text = read('/etc/pacman.conf')
+    if text is None: return 'unknown', 'cannot read the package settings'
+    for line in text.splitlines():
+        line = line.split('#')[0]
+        if re.match(r'\s*(Local|Remote)?FileSigLevel|\s*SigLevel', line) and re.search(r'\bNever\b|\bTrustAll\b', line):
+            return 'warn', 'package signature checks are weakened in the package settings'
+    return 'ok', 'package signatures are checked'
+
+CHECKS = [('firewall', firewall), ('disk_encryption', disk_encryption), ('restore_points', restore_points),
+          ('open_ports', open_ports), ('sudo_rules', sudo_rules), ('reboot_needed', reboot_needed),
+          ('ssh_server', ssh_server), ('package_signatures', package_signatures)]
+
+def main():
+    items = []
+    for id_, fn in CHECKS:
+        try: state, detail = fn()
+        except Exception as e: state, detail = 'unknown', 'check failed: %s' % type(e).__name__
+        items.append({'id': id_, 'state': state, 'detail': detail})
+    # disk encryption is a choice made at install time, so "not encrypted" is a warning but does not make the whole result "attention" alone
+    core = [i for i in items if i['id'] != 'disk_encryption']
+    overall = 'attention' if any(i['state'] == 'warn' for i in core) else ('unknown' if all(i['state'] == 'unknown' for i in items) else 'good')
+    out = {'overall': overall, 'items': items}
+    if '--text' in sys.argv[1:]:
+        for i in items: print('%-16s %-8s %s' % (i['id'], i['state'], i['detail']))
+        print('overall:', overall)
+    else:
+        print(json.dumps(out, ensure_ascii=False))
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,125 @@
+# MSLM OS: packages in every install (live ISO and installed system).
+# One package per line; lines starting with # are comments. Names found on archlinux.org (core/extra) on 2026-11-27.
+
+# --- Core system, boot, file systems, tools
+base
+linux
+linux-firmware-amd
+linux-firmware-amdgpu
+linux-firmware-radeon
+linux-firmware-atheros
+linux-firmware-broadcom
+linux-firmware-cirrus
+linux-firmware-intel
+linux-firmware-mediatek
+linux-firmware-realtek
+linux-firmware-other
+linux-firmware-whence
+sof-firmware
+intel-ucode
+amd-ucode
+btrfs-progs
+dosfstools
+e2fsprogs
+ntfs-3g
+exfatprogs
+cryptsetup
+grub
+efibootmgr
+os-prober
+mkinitcpio
+sudo
+nano
+man-db
+less
+openssh
+usbutils
+pciutils
+udisks2
+xdg-utils
+xdg-user-dirs
+wireless-regdb
+iw
+
+# --- KDE Plasma 6 (minimal pieces, no PIM, no meta package) and login
+plasma-desktop
+plasma-workspace
+plasma-nm
+plasma-pa
+powerdevil
+bluedevil
+kscreen
+kde-gtk-config
+breeze-gtk
+xdg-desktop-portal-kde
+plasma-integration
+kwallet-pam
+polkit-kde-agent
+sddm
+sddm-kcm
+qt6-declarative
+qt6-wayland
+qt6-5compat
+qt6-multimedia
+qt6-multimedia-ffmpeg
+xorg-xwayland
+kimageformats
+qt6-imageformats
+ffmpegthumbs
+kdegraphics-thumbnailers
+gvfs
+gvfs-mtp
+kio-admin
+
+# --- Apps always in the ISO (Files, Editor, Terminal, Screenshot, Archive, Browser, Player, Flatpak)
+dolphin
+kate
+konsole
+spectacle
+ark
+7zip
+firefox
+firefox-i18n-ar
+mpv
+flatpak
+
+# --- Printing, firmware updates (Zorin gap A, DRAFT, NOT TESTED). cups is socket-activated, fwupd is D-Bus activated; see iso/packages/SIZES.md
+cups
+print-manager
+fwupd
+
+# --- Sound, Bluetooth, network, power, brightness
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-firmware
+networkmanager
+bluez
+bluez-utils
+power-profiles-daemon
+brightnessctl
+
+# --- Arabic and Latin fonts
+# espeak-ng (GPL-3, needs the source offer) is the default/fallback voice for names (#38). HELD for the project owner: the welcome greeting is text only,
+# so keep or drop it when he decides the default voice. Piper voices are optional (optional-voice.txt).
+noto-fonts
+noto-fonts-emoji
+ttf-scheherazade-new
+ttf-dejavu
+ttf-liberation
+espeak-ng
+
+# --- MSLM features: snapshots, light profile, Python and Qt for the welcome-back overlay
+snapper
+snap-pac
+zram-generator
+earlyoom
+python
+qt6-tools
+pyside6
+# --- Update notice (system/updates, PR #51): checkupdates and notify-send
+pacman-contrib
+libnotify
+# --- Security (system/security, PR #45): firewall, enabled by preset and services-systemd; required by the Calamares security step (PR #53)
+ufw

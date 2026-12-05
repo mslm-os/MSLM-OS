@@ -1,0 +1,25 @@
+{
+  "_note": "Package names and licences checked against archlinux.org/packages/search/json on 2026-11-27 (repos core and extra). Versions move; the build team re-verifies at build. 'iso' says whether the package belongs in the live ISO package list; the rest are installed on demand by mslm-drivers apply (needs internet or a local repo).",
+  "packages": [
+    {"name": "linux-firmware", "repo": "core", "license": "CC0-1.0", "iso": true, "verified": true, "role": "Wi-Fi/GPU/other firmware"},
+    {"name": "linux-firmware-realtek", "repo": "core", "license": "LicenseRef-WHENCE/realtek", "iso": false, "verified": true, "role": "Realtek firmware split package"},
+    {"name": "linux-firmware-broadcom", "repo": "core", "license": "LicenseRef-WHENCE/broadcom", "iso": false, "verified": true, "role": "Broadcom brcmfmac firmware"},
+    {"name": "wireless-regdb", "repo": "core", "license": "LicenseRef-custom", "iso": true, "verified": true, "role": "Wi-Fi regulatory database"},
+    {"name": "networkmanager", "repo": "extra", "license": "GPL-2.0-or-later/LGPL-2.1-or-later", "iso": true, "verified": true, "role": "network"},
+    {"name": "plasma-nm", "repo": "extra", "license": "GPL-2.0-or-later", "iso": true, "verified": true, "role": "KDE network tray"},
+    {"name": "mesa", "repo": "extra", "license": "MIT AND BSD-3-Clause AND SGI-B-2.0", "iso": true, "verified": true, "role": "OpenGL, nouveau, radeon, intel"},
+    {"name": "vulkan-radeon", "repo": "extra", "license": "MIT AND BSD-3-Clause AND SGI-B-2.0", "iso": true, "verified": true, "role": "AMD Vulkan"},
+    {"name": "vulkan-intel", "repo": "extra", "license": "MIT AND BSD-3-Clause AND SGI-B-2.0", "iso": true, "verified": true, "role": "Intel Vulkan"},
+    {"name": "intel-media-driver", "repo": "extra", "license": "BSD-3-Clause/MIT", "iso": false, "verified": true, "role": "Intel video decode"},
+    {"name": "sof-firmware", "repo": "extra", "license": "BSD-3-Clause AND ISC", "iso": true, "verified": true, "role": "modern laptop audio"},
+    {"name": "intel-ucode", "repo": "extra", "license": "custom", "iso": true, "verified": true, "role": "CPU microcode"},
+    {"name": "amd-ucode", "repo": "core", "license": "LicenseRef-amd-ucode", "iso": true, "verified": true, "role": "CPU microcode"},
+    {"name": "nvidia-open", "repo": "extra", "license": "MIT AND GPL-2.0-only", "iso": false, "verified": true, "role": "NVIDIA open kernel modules for the linux kernel"},
+    {"name": "nvidia-open-dkms", "repo": "extra", "license": "MIT AND GPL-2.0-only", "iso": false, "verified": true, "role": "same, for other kernels"},
+    {"name": "nvidia-utils", "repo": "extra", "license": "LicenseRef-NVIDIA-Driver-License-Agreement", "iso": false, "verified": true, "needs_review": "redistribution on the ISO not confirmed; install online only", "role": "NVIDIA userspace"},
+    {"name": "broadcom-wl-dkms", "repo": "extra", "license": "custom", "iso": false, "verified": true, "never_auto": true, "needs_review": "not freely redistributable; offered to the user, never installed by default", "role": "old Broadcom Wi-Fi chips"},
+    {"name": "broadcom-wl", "verified": false, "note": "NOT in core/extra on 2026-11-27, do not use"},
+    {"name": "systemd-zram-generator", "verified": false, "note": "does not exist; the package is zram-generator"},
+    {"name": "libva-mesa-driver", "verified": false, "note": "not found in core/extra on 2026-11-27, do not use"}
+  ]
+}

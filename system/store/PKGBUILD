@@ -1,0 +1,17 @@
+# Maintainer: MSLM OS team
+# Backend of the MSLM store page (Flatpak, flathub remote only). Build from a checkout: makepkg in this folder. NOT TESTED with makepkg.
+# makepkg needs the whole repo checkout, not only this folder: the catalog lives in installer/apps/.
+pkgname=mslm-store
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS app store backend (mslm-store catalog|installed|search|install|remove|update)'
+arch=('any')
+license=('CC0-1.0')
+depends=('python' 'flatpak')
+_repo="$startdir/../.."
+
+package() {
+  install -Dm755 "$startdir/mslm-store"                 "$pkgdir/usr/bin/mslm-store"
+  # mslm-store reads this path (CATALOG in mslm-store, override MSLM_STORE_CATALOG)
+  install -Dm644 "$_repo/installer/apps/flatpak-apps.json" "$pkgdir/usr/share/mslm/store/flatpak-apps.json"
+}

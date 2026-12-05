@@ -1,0 +1,342 @@
+{
+ "456": {
+  "en": "Fri 27 Nov 13:43",
+  "ar": "الجمعة ٢٧ نوفمبر ١٣:٤٣",
+  "page": "context-menus-black"
+ },
+ "457": {
+  "en": "New folder",
+  "ar": "مجلد جديد",
+  "page": "context-menus-black"
+ },
+ "458": {
+  "en": "New file",
+  "ar": "ملف جديد",
+  "page": "context-menus-black"
+ },
+ "459": {
+  "en": "Paste",
+  "ar": "لصق",
+  "page": "context-menus-black"
+ },
+ "460": {
+  "en": "Open terminal here",
+  "ar": "فتح الطرفية هنا",
+  "page": "context-menus-black"
+ },
+ "461": {
+  "en": "Change wallpaper",
+  "ar": "تغيير الخلفية",
+  "page": "context-menus-black"
+ },
+ "462": {
+  "en": "Display settings",
+  "ar": "إعدادات الشاشة",
+  "page": "context-menus-black"
+ },
+ "463": {
+  "en": "Settings",
+  "ar": "الإعدادات",
+  "page": "context-menus-black"
+ },
+ "464": {
+  "en": "Files · Documents",
+  "ar": "الملفات · المستندات",
+  "page": "context-menus-black"
+ },
+ "465": {
+  "en": "photo.jpg",
+  "ar": "صورة.jpg",
+  "page": "context-menus-black"
+ },
+ "466": {
+  "en": "notes.md",
+  "ar": "ملاحظات.md",
+  "page": "context-menus-black"
+ },
+ "467": {
+  "en": "sound.wav",
+  "ar": "صوت.wav",
+  "page": "context-menus-black"
+ },
+ "468": {
+  "en": "Open with",
+  "ar": "فتح باستخدام",
+  "page": "context-menus-black"
+ },
+ "469": {
+  "en": "Cut",
+  "ar": "قص",
+  "page": "context-menus-black"
+ },
+ "470": {
+  "en": "Copy",
+  "ar": "نسخ",
+  "page": "context-menus-black"
+ },
+ "471": {
+  "en": "Rename",
+  "ar": "إعادة تسمية",
+  "page": "context-menus-black"
+ },
+ "472": {
+  "en": "Compress",
+  "ar": "ضغط",
+  "page": "context-menus-black"
+ },
+ "473": {
+  "en": "Properties",
+  "ar": "الخصائص",
+  "page": "context-menus-black"
+ },
+ "474": {
+  "en": "Move to Trash",
+  "ar": "نقل إلى سلة المهملات",
+  "page": "context-menus-black"
+ },
+ "475": {
+  "en": "Cursors · Black",
+  "ar": "المؤشرات · أسود",
+  "page": "cursors-black"
+ },
+ "476": {
+  "en": "Pointer",
+  "ar": "المؤشر",
+  "page": "cursors-black"
+ },
+ "477": {
+  "en": "Hand (link)",
+  "ar": "اليد (رابط)",
+  "page": "cursors-black"
+ },
+ "478": {
+  "en": "Text",
+  "ar": "النص",
+  "page": "cursors-black"
+ },
+ "479": {
+  "en": "Busy",
+  "ar": "مشغول",
+  "page": "cursors-black"
+ },
+ "480": {
+  "en": "Resize left-right",
+  "ar": "تغيير الحجم أفقياً",
+  "page": "cursors-black"
+ },
+ "481": {
+  "en": "Resize up-down",
+  "ar": "تغيير الحجم عمودياً",
+  "page": "cursors-black"
+ },
+ "482": {
+  "en": "Resize diagonal",
+  "ar": "تغيير الحجم قطرياً",
+  "page": "cursors-black"
+ },
+ "483": {
+  "en": "Move",
+  "ar": "نقل",
+  "page": "cursors-black"
+ },
+ "484": {
+  "en": "Not allowed",
+  "ar": "غير مسموح",
+  "page": "cursors-black"
+ },
+ "485": {
+  "en": "Crosshair",
+  "ar": "علامة التقاطع",
+  "page": "cursors-black"
+ },
+ "486": {
+  "en": "Busy ring takes the theme accent (12 themes)",
+  "ar": "لون التمييز في المؤشر المشغول حسب السمة (١٢ سمة)",
+  "page": "cursors-black"
+ },
+ "487": {
+  "en": "Green / Gold",
+  "ar": "الأخضر والذهبي",
+  "page": "cursors-black"
+ },
+ "488": {
+  "en": "Violet",
+  "ar": "البنفسجي",
+  "page": "cursors-black"
+ },
+ "489": {
+  "en": "Desert Dusk",
+  "ar": "غروب الصحراء",
+  "page": "cursors-black"
+ },
+ "490": {
+  "en": "Nile Night",
+  "ar": "ليل النيل",
+  "page": "cursors-black"
+ },
+ "491": {
+  "en": "Rose Marble",
+  "ar": "رخام وردي",
+  "page": "cursors-black"
+ },
+ "492": {
+  "en": "Saffron Souk",
+  "ar": "سوق الزعفران",
+  "page": "cursors-black"
+ },
+ "493": {
+  "en": "Mono Ink",
+  "ar": "حبر أحادي",
+  "page": "cursors-black"
+ },
+ "494": {
+  "en": "Oasis Light",
+  "ar": "واحة فاتحة",
+  "page": "cursors-black"
+ },
+ "495": {
+  "en": "Midnight Plum",
+  "ar": "برقوق منتصف الليل",
+  "page": "cursors-black"
+ },
+ "496": {
+  "en": "Burgundy",
+  "ar": "عنابي",
+  "page": "cursors-black"
+ },
+ "497": {
+  "en": "White cursor with a dark outline on dark themes, black cursor with a white outline on light themes. Default size 32 px with larger options.",
+  "ar": "مؤشر أبيض بحد داكن على السمات الداكنة، ومؤشر أسود بحد أبيض على السمات الفاتحة. الحجم الافتراضي ٣٢ بكسل مع خيارات أكبر.",
+  "page": "cursors-black"
+ },
+ "498": {
+  "en": "Search apps, settings and files",
+  "ar": "ابحث في التطبيقات والإعدادات والملفات",
+  "page": "menu-home-black"
+ },
+ "499": {
+  "en": "Terminal",
+  "ar": "الطرفية",
+  "page": "menu-home-black"
+ },
+ "500": {
+  "en": "App Store",
+  "ar": "متجر التطبيقات",
+  "page": "menu-home-black"
+ },
+ "501": {
+  "en": "Calendar",
+  "ar": "التقويم",
+  "page": "menu-home-black"
+ },
+ "502": {
+  "en": "Mail",
+  "ar": "البريد",
+  "page": "menu-home-black"
+ },
+ "503": {
+  "en": "Quran",
+  "ar": "القرآن",
+  "page": "menu-home-black"
+ },
+ "504": {
+  "en": "Prayer",
+  "ar": "الصلاة",
+  "page": "menu-home-black"
+ },
+ "505": {
+  "en": "Recent",
+  "ar": "الأخيرة",
+  "page": "menu-home-black"
+ },
+ "506": {
+  "en": "Notes-plan.md",
+  "ar": "ملاحظات-الخطة.md",
+  "page": "menu-home-black"
+ },
+ "507": {
+  "en": "wallpaper.jpg",
+  "ar": "الخلفية.jpg",
+  "page": "menu-home-black"
+ },
+ "508": {
+  "en": "All apps ›",
+  "ar": "كل التطبيقات ›",
+  "page": "menu-home-black"
+ },
+ "509": {
+  "en": "Best match",
+  "ar": "أفضل نتيجة",
+  "page": "menu-search-black"
+ },
+ "510": {
+  "en": "Sound Recorder",
+  "ar": "مسجّل الصوت",
+  "page": "menu-search-black"
+ },
+ "511": {
+  "en": "Sound > Output device",
+  "ar": "الصوت ‹ جهاز الإخراج",
+  "page": "menu-search-black"
+ },
+ "512": {
+  "en": "Output volume",
+  "ar": "مستوى صوت الإخراج",
+  "page": "menu-search-black"
+ },
+ "513": {
+  "en": "Enter to open",
+  "ar": "Enter للفتح",
+  "page": "menu-search-black"
+ },
+ "514": {
+  "en": "All apps",
+  "ar": "كل التطبيقات",
+  "page": "menu-search-black"
+ },
+ "515": {
+  "en": "sound",
+  "ar": "صوت",
+  "page": "settings-search-black"
+ },
+ "516": {
+  "en": "Open sound settings (KDE)",
+  "ar": "فتح إعدادات الصوت (KDE)",
+  "page": "settings-search-black"
+ },
+ "517": {
+  "en": "Works now",
+  "ar": "يعمل الآن",
+  "page": "settings-search-black"
+ },
+ "518": {
+  "en": "Output device",
+  "ar": "جهاز الإخراج",
+  "page": "settings-search-black"
+ },
+ "519": {
+  "en": "Coming later · easy",
+  "ar": "قريباً (سهل)",
+  "page": "settings-search-black"
+ },
+ "520": {
+  "en": "System sounds",
+  "ar": "أصوات النظام",
+  "page": "settings-search-black"
+ },
+ "521": {
+  "en": "Visual bell (instead of sound)",
+  "ar": "تنبيه مرئي (بدل الصوت)",
+  "page": "settings-search-black"
+ },
+ "522": {
+  "en": "Input & accessibility",
+  "ar": "الإدخال وإمكانية الوصول",
+  "page": "settings-search-black"
+ },
+ "523": {
+  "en": "4 results · ↑↓ to move · Enter to open",
+  "ar": "٤ نتائج · ↑↓ للتنقل · Enter للفتح",
+  "page": "settings-search-black"
+ }
+}

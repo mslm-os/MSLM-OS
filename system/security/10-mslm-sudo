@@ -1,0 +1,7 @@
+# MSLM OS sudo rules. Install to /etc/sudoers.d/10-mslm with mode 0440 (check with: visudo -cf). Original, CC0.
+# The user must type a password for every administrator action. No NOPASSWD anywhere.
+Defaults use_pty
+Defaults !visiblepw
+Defaults timestamp_timeout=15
+Defaults passwd_tries=3
+%wheel ALL=(ALL:ALL) ALL

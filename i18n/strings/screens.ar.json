@@ -1,0 +1,362 @@
+{
+ "N1": {
+  "en": "Night light",
+  "ar": "الإضاءة الليلية",
+  "page": "Quick settings panel"
+ },
+ "N2": {
+  "en": "On until sunrise",
+  "ar": "حتى شروق الشمس",
+  "page": "Quick settings panel"
+ },
+ "N3": {
+  "en": "Lock, sleep, restart",
+  "ar": "قفل، سكون، إعادة تشغيل",
+  "page": "Quick settings panel"
+ },
+ "N4": {
+  "en": "80%",
+  "ar": "٨٠٪",
+  "page": "Quick settings panel"
+ },
+ "N5": {
+  "en": "Wi-Fi networks",
+  "ar": "شبكات واي فاي",
+  "page": "Quick settings panel"
+ },
+ "N6": {
+  "en": "Cafe Guest · Connected",
+  "ar": "مقهى الضيوف · متصل",
+  "page": "Quick settings panel"
+ },
+ "N7": {
+  "en": "Library",
+  "ar": "المكتبة",
+  "page": "Quick settings panel"
+ },
+ "N8": {
+  "en": "More networks",
+  "ar": "شبكات أخرى",
+  "page": "Quick settings panel"
+ },
+ "N9": {
+  "en": "Search apps, files and settings",
+  "ar": "ابحث في التطبيقات والملفات والإعدادات",
+  "page": "Desktop 16 screens"
+ },
+ "N10": {
+  "en": "Calculator",
+  "ar": "الآلة الحاسبة",
+  "page": "Desktop 16 screens"
+ },
+ "N11": {
+  "en": "Sound Recorder",
+  "ar": "مسجل الصوت",
+  "page": "Desktop 16 screens"
+ },
+ "N12": {
+  "en": "Home › Documents",
+  "ar": "الرئيسية ‹ المستندات",
+  "page": "Desktop 16 screens"
+ },
+ "N13": {
+  "en": "Settings · Appearance",
+  "ar": "الإعدادات · المظهر",
+  "page": "Desktop 16 screens"
+ },
+ "N14": {
+  "en": "Pick a theme. It applies to every window.",
+  "ar": "اختر سمة. ستُطبَّق على كل النوافذ.",
+  "page": "Desktop 16 screens"
+ },
+ "N15": {
+  "en": "Glass effect",
+  "ar": "تأثير الزجاج",
+  "page": "Desktop 16 screens"
+ },
+ "N16": {
+  "en": "Welcome to MSLM OS",
+  "ar": "مرحباً بك في MSLM OS",
+  "page": "Desktop 16 screens"
+ },
+ "N17": {
+  "en": "A clean desktop made for keyboard and mouse.",
+  "ar": "سطح مكتب نظيف مصمم للوحة المفاتيح والفأرة.",
+  "page": "Desktop 16 screens"
+ },
+ "N18": {
+  "en": "Search the web",
+  "ar": "ابحث في الويب",
+  "page": "Desktop 16 screens"
+ },
+ "N19": {
+  "en": "News",
+  "ar": "الأخبار",
+  "page": "Desktop 16 screens"
+ },
+ "N20": {
+  "en": "Editor · notes.md",
+  "ar": "المحرر · notes.md",
+  "page": "Desktop 16 screens"
+ },
+ "N21": {
+  "en": "OPEN FILES",
+  "ar": "الملفات المفتوحة",
+  "page": "Desktop 16 screens"
+ },
+ "N22": {
+  "en": "# Project notes",
+  "ar": "# ملاحظات المشروع",
+  "page": "Desktop 16 screens"
+ },
+ "N23": {
+  "en": "- Design the glass look",
+  "ar": "- تصميم المظهر الزجاجي",
+  "page": "Desktop 16 screens"
+ },
+ "N24": {
+  "en": "- Test first boot",
+  "ar": "- اختبار أول إقلاع",
+  "page": "Desktop 16 screens"
+ },
+ "N25": {
+  "en": "- Arabic review with a native speaker",
+  "ar": "- مراجعة العربية مع متحدث أصلي",
+  "page": "Desktop 16 screens"
+ },
+ "N26": {
+  "en": "Next step: update the installer text.",
+  "ar": "الخطوة التالية: تحديث نص المثبت.",
+  "page": "Desktop 16 screens"
+ },
+ "N27": {
+  "en": "Markdown",
+  "ar": "Markdown",
+  "page": "Desktop 16 screens"
+ },
+ "N28": {
+  "en": "Line 5, column 12",
+  "ar": "السطر ٥، العمود ١٢",
+  "page": "Desktop 16 screens"
+ },
+ "N29": {
+  "en": "Nile Evening",
+  "ar": "مساء النيل",
+  "page": "Desktop 16 screens"
+ },
+ "N30": {
+  "en": "Evening Collection",
+  "ar": "مجموعة المساء",
+  "page": "Desktop 16 screens"
+ },
+ "N31": {
+  "en": "1:44",
+  "ar": "١:٤٤",
+  "page": "Desktop 16 screens"
+ },
+ "N32": {
+  "en": "4:10",
+  "ar": "٤:١٠",
+  "page": "Desktop 16 screens"
+ },
+ "N33": {
+  "en": "Salatu l-fajr",
+  "ar": "صلاة الفجر",
+  "page": "Desktop 16 screens"
+ },
+ "N34": {
+  "en": "3:42",
+  "ar": "٣:٤٢",
+  "page": "Desktop 16 screens"
+ },
+ "N35": {
+  "en": "Desert Wind",
+  "ar": "رياح الصحراء",
+  "page": "Desktop 16 screens"
+ },
+ "N36": {
+  "en": "2:58",
+  "ar": "٢:٥٨",
+  "page": "Desktop 16 screens"
+ },
+ "N37": {
+  "en": "Cairo Rain",
+  "ar": "مطر القاهرة",
+  "page": "Desktop 16 screens"
+ },
+ "N38": {
+  "en": "3:31",
+  "ar": "٣:٣١",
+  "page": "Desktop 16 screens"
+ },
+ "N39": {
+  "en": "Old Market",
+  "ar": "السوق القديم",
+  "page": "Desktop 16 screens"
+ },
+ "N40": {
+  "en": "5:02",
+  "ar": "٥:٠٢",
+  "page": "Desktop 16 screens"
+ },
+ "N41": {
+  "en": "Video · Clip.mp4",
+  "ar": "الفيديو · Clip.mp4",
+  "page": "Desktop 16 screens"
+ },
+ "N42": {
+  "en": "Albums",
+  "ar": "الألبومات",
+  "page": "Desktop 16 screens"
+ },
+ "N43": {
+  "en": "1,250 × 4",
+  "ar": "١٬٢٥٠ × ٤",
+  "page": "Desktop 16 screens"
+ },
+ "N44": {
+  "en": "5,000",
+  "ar": "٥٬٠٠٠",
+  "page": "Desktop 16 screens"
+ },
+ "N45": {
+  "en": "Next: Asr in",
+  "ar": "الصلاة القادمة: العصر بعد",
+  "page": "Desktop 16 screens"
+ },
+ "N46": {
+  "en": "0:08",
+  "ar": "٠:٠٨",
+  "page": "Desktop 16 screens"
+ },
+ "N47": {
+  "en": "Cairo · Egyptian General Authority of Survey",
+  "ar": "القاهرة · الهيئة المصرية العامة للمساحة",
+  "page": "Desktop 16 screens"
+ },
+ "N48": {
+  "en": "4:52 AM",
+  "ar": "٤:٥٢ ص",
+  "page": "Desktop 16 screens"
+ },
+ "N49": {
+  "en": "Sunrise",
+  "ar": "الشروق",
+  "page": "Desktop 16 screens"
+ },
+ "N50": {
+  "en": "6:18 AM",
+  "ar": "٦:١٨ ص",
+  "page": "Desktop 16 screens"
+ },
+ "N51": {
+  "en": "Dhuhr",
+  "ar": "الظهر",
+  "page": "Desktop 16 screens"
+ },
+ "N52": {
+  "en": "11:54 AM",
+  "ar": "١١:٥٤ ص",
+  "page": "Desktop 16 screens"
+ },
+ "N53": {
+  "en": "2:49 PM",
+  "ar": "٢:٤٩ م",
+  "page": "Desktop 16 screens"
+ },
+ "N54": {
+  "en": "5:21 PM",
+  "ar": "٥:٢١ م",
+  "page": "Desktop 16 screens"
+ },
+ "N55": {
+  "en": "Isha",
+  "ar": "العشاء",
+  "page": "Desktop 16 screens"
+ },
+ "N56": {
+  "en": "6:44 PM",
+  "ar": "٦:٤٤ م",
+  "page": "Desktop 16 screens"
+ },
+ "N57": {
+  "en": "System monitor",
+  "ar": "مراقب النظام",
+  "page": "Desktop 16 screens"
+ },
+ "N58": {
+  "en": "Processor",
+  "ar": "المعالج",
+  "page": "Desktop 16 screens"
+ },
+ "N59": {
+  "en": "23%",
+  "ar": "٢٣٪",
+  "page": "Desktop 16 screens"
+ },
+ "N60": {
+  "en": "41%",
+  "ar": "٤١٪",
+  "page": "Desktop 16 screens"
+ },
+ "N61": {
+  "en": "58%",
+  "ar": "٥٨٪",
+  "page": "Desktop 16 screens"
+ },
+ "N62": {
+  "en": "9%",
+  "ar": "٩٪",
+  "page": "Desktop 16 screens"
+ },
+ "N63": {
+  "en": "TOP PROCESSES",
+  "ar": "أكثر العمليات استهلاكاً",
+  "page": "Desktop 16 screens"
+ },
+ "N64": {
+  "en": "12%",
+  "ar": "١٢٪",
+  "page": "Desktop 16 screens"
+ },
+ "N65": {
+  "en": "6%",
+  "ar": "٦٪",
+  "page": "Desktop 16 screens"
+ },
+ "N66": {
+  "en": "2%",
+  "ar": "٢٪",
+  "page": "Desktop 16 screens"
+ },
+ "N67": {
+  "en": "1%",
+  "ar": "١٪",
+  "page": "Desktop 16 screens"
+ },
+ "N68": {
+  "en": "Welcome to MSLM OS",
+  "ar": "مرحباً بك في MSLM OS",
+  "page": "Calamares sidebar and welcome"
+ },
+ "N69": {
+  "en": "This will install MSLM OS on your computer.",
+  "ar": "سيتم تثبيت MSLM OS على حاسوبك.",
+  "page": "Calamares sidebar and welcome"
+ },
+ "N70": {
+  "en": "Cancel",
+  "ar": "إلغاء",
+  "page": "Calamares sidebar and welcome"
+ },
+ "N71": {
+  "en": "Back",
+  "ar": "رجوع",
+  "page": "Calamares sidebar and welcome"
+ },
+ "N72": {
+  "en": "Next",
+  "ar": "التالي",
+  "page": "Calamares sidebar and welcome"
+ }
+}

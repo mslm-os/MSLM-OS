@@ -1,0 +1,33 @@
+#!/bin/bash
+# mslm-hwcheck: read-only hardware report as JSON lines for the welcome/Settings UI. Original, CC0.
+# Needs lspci (pciutils); lsusb, rfkill, nmcli, journalctl are optional. Never installs anything.
+# Each line is one JSON object {"key":"value"}. Values are escaped for \ " and control characters.
+esc(){ printf '%s' "$1" | tr '\n\t\r' '   ' | tr -d '\000-\010\013\014\016-\037' | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+j(){ printf '{"%s":"%s"}\n' "$1" "$(esc "$2")"; }
+join(){ tr '\n' ';' | sed 's/;$//'; }
+pci=$(lspci -nn 2>/dev/null)
+gpu=$(printf '%s\n' "$pci" | grep -E '\[03(00|02|80)\]' | head -3 | join)
+j gpu "${gpu:-unknown}"
+case "$gpu" in
+ *NVIDIA*) j gpu_driver_hint "nvidia-open (or nouveau fallback); chosen in the installer driver step" ;;
+ *AMD*|*ATI*) j gpu_driver_hint "mesa + vulkan-radeon (in the ISO)" ;;
+ *Intel*) j gpu_driver_hint "mesa + vulkan-intel (in the ISO)" ;;
+ *) j gpu_driver_hint "mesa software fallback" ;;
+esac
+# Wi-Fi: PCI class 0280 (network controller, not 0200 Ethernet), USB lines that say wireless, and kernel wireless interfaces.
+wifi_pci=$(printf '%s\n' "$pci" | grep -E '\[0280\]' | head -3 | join)
+wifi_usb=$(lsusb 2>/dev/null | grep -Ei 'wireless|wlan|wi-?fi|802\.11' | head -3 | join)
+wifi_if=$(for d in /sys/class/net/*; do [ -d "$d/wireless" ] && basename "$d"; done | join)
+j wifi_hardware "${wifi_pci}${wifi_pci:+;}${wifi_usb}"
+j wifi_interfaces "$wifi_if"
+[ -n "$wifi_pci$wifi_usb" ] && [ -z "$wifi_if" ] && j wifi_hint "Wi-Fi hardware found but no wireless interface: a driver or firmware is probably missing"
+case "$wifi_pci" in
+ *Broadcom*) j wifi_note "may need broadcom-wl (proprietary, not in the ISO); say so to the user" ;;
+ *Realtek*) j wifi_note "usually works with linux-firmware; some chips need extra packages" ;;
+esac
+command -v nmcli >/dev/null && j wifi_state "$(nmcli -t -f DEVICE,TYPE,STATE dev 2>/dev/null | grep ':wifi:' | head -2 | join)"
+command -v rfkill >/dev/null && j rfkill "$(rfkill -n 2>/dev/null | join)"
+# dmesg is restricted for normal users, so try it, then the user's journal, and say so when neither can be read.
+k=$(dmesg 2>/dev/null) || k=$(journalctl -k -b --no-pager 2>/dev/null) || k=""
+if [ -z "$k" ]; then j firmware_errors "unavailable (kernel log needs root or systemd-journal group)"
+else j firmware_errors "$(printf '%s\n' "$k" | grep -Ei 'firmware.*(failed|missing)|direct firmware load' | head -3 | join)"; fi

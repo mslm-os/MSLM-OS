@@ -1,0 +1,432 @@
+{
+ "266": {
+  "en": "App Store",
+  "ar": "متجر التطبيقات",
+  "page": "17-store-home-black"
+ },
+ "267": {
+  "en": "⌕ Search apps",
+  "ar": "⌕ ابحث عن تطبيقات",
+  "page": "17-store-home-black"
+ },
+ "268": {
+  "en": "Explore",
+  "ar": "استكشاف",
+  "page": "17-store-home-black"
+ },
+ "269": {
+  "en": "Categories",
+  "ar": "التصنيفات",
+  "page": "17-store-home-black"
+ },
+ "270": {
+  "en": "Internet",
+  "ar": "الإنترنت",
+  "page": "17-store-home-black"
+ },
+ "271": {
+  "en": "Audio and video",
+  "ar": "الصوت والفيديو",
+  "page": "17-store-home-black"
+ },
+ "272": {
+  "en": "Graphics and photos",
+  "ar": "الرسوميات والصور",
+  "page": "17-store-home-black"
+ },
+ "273": {
+  "en": "Developer tools",
+  "ar": "أدوات المطورين",
+  "page": "17-store-home-black"
+ },
+ "274": {
+  "en": "Games",
+  "ar": "الألعاب",
+  "page": "17-store-home-black"
+ },
+ "275": {
+  "en": "My apps",
+  "ar": "تطبيقاتي",
+  "page": "17-store-home-black"
+ },
+ "276": {
+  "en": "Installed",
+  "ar": "المثبّتة",
+  "page": "17-store-home-black"
+ },
+ "277": {
+  "en": "Downloads",
+  "ar": "التنزيلات",
+  "page": "17-store-home-black"
+ },
+ "278": {
+  "en": "Featured",
+  "ar": "مميز",
+  "page": "17-store-home-black"
+ },
+ "279": {
+  "en": "Video Player",
+  "ar": "مشغل الفيديو",
+  "page": "17-store-home-black"
+ },
+ "280": {
+  "en": "Play any video format. Free and open source.",
+  "ar": "شغّل أي صيغة فيديو. مجاني ومفتوح المصدر.",
+  "page": "17-store-home-black"
+ },
+ "281": {
+  "en": "Popular this week",
+  "ar": "الأكثر شعبية هذا الأسبوع",
+  "page": "17-store-home-black"
+ },
+ "282": {
+  "en": "Source: Flathub",
+  "ar": "المصدر: Flathub",
+  "page": "17-store-home-black"
+ },
+ "283": {
+  "en": "Browser",
+  "ar": "المتصفح",
+  "page": "17-store-home-black"
+ },
+ "284": {
+  "en": "Web browser",
+  "ar": "متصفح ويب",
+  "page": "17-store-home-black"
+ },
+ "285": {
+  "en": "★ 4.8",
+  "ar": "★ ٤٫٨",
+  "page": "17-store-home-black"
+ },
+ "286": {
+  "en": "Text Editor",
+  "ar": "محرر النصوص",
+  "page": "17-store-home-black"
+ },
+ "287": {
+  "en": "Edit text files",
+  "ar": "تحرير ملفات نصية",
+  "page": "17-store-home-black"
+ },
+ "288": {
+  "en": "★ 4.6",
+  "ar": "★ ٤٫٦",
+  "page": "17-store-home-black"
+ },
+ "289": {
+  "en": "Installed",
+  "ar": "مثبّت",
+  "page": "17-store-home-black"
+ },
+ "290": {
+  "en": "Browse and organize photos",
+  "ar": "تصفح الصور وتنظيمها",
+  "page": "17-store-home-black"
+ },
+ "291": {
+  "en": "★ 4.5",
+  "ar": "★ ٤٫٥",
+  "page": "17-store-home-black"
+ },
+ "292": {
+  "en": "Play your music library",
+  "ar": "شغّل مكتبتك الموسيقية",
+  "page": "17-store-home-black"
+ },
+ "293": {
+  "en": "★ 4.7",
+  "ar": "★ ٤٫٧",
+  "page": "17-store-home-black"
+ },
+ "294": {
+  "en": "Editors picks",
+  "ar": "اختيارات المحررين",
+  "page": "17-store-home-black"
+ },
+ "295": {
+  "en": "Code Editor",
+  "ar": "محرر الشيفرة",
+  "page": "17-store-home-black"
+ },
+ "296": {
+  "en": "Write and debug code",
+  "ar": "اكتب الشيفرة وصحّح أخطاءها",
+  "page": "17-store-home-black"
+ },
+ "297": {
+  "en": "PDF Reader",
+  "ar": "قارئ PDF",
+  "page": "17-store-home-black"
+ },
+ "298": {
+  "en": "Read and annotate PDFs",
+  "ar": "اقرأ ملفات PDF وعلّق عليها",
+  "page": "17-store-home-black"
+ },
+ "299": {
+  "en": "★ 4.4",
+  "ar": "★ ٤٫٤",
+  "page": "17-store-home-black"
+ },
+ "300": {
+  "en": "Image Editor",
+  "ar": "محرر الصور",
+  "page": "17-store-home-black"
+ },
+ "301": {
+  "en": "Edit and retouch images",
+  "ar": "حرّر الصور ونقّحها",
+  "page": "17-store-home-black"
+ },
+ "302": {
+  "en": "Chess",
+  "ar": "الشطرنج",
+  "page": "17-store-home-black"
+ },
+ "303": {
+  "en": "Classic board game",
+  "ar": "لعبة لوحية كلاسيكية",
+  "page": "17-store-home-black"
+ },
+ "304": {
+  "en": "★ 4.3",
+  "ar": "★ ٤٫٣",
+  "page": "17-store-home-black"
+ },
+ "305": {
+  "en": "Results for \"edit\"",
+  "ar": "نتائج «تحرير»",
+  "page": "18-store-search-black"
+ },
+ "306": {
+  "en": "5 apps found ·",
+  "ar": "٥ تطبيقات ·",
+  "page": "18-store-search-black"
+ },
+ "307": {
+  "en": "All sources",
+  "ar": "كل المصادر",
+  "page": "18-store-search-black"
+ },
+ "308": {
+  "en": "38 MB",
+  "ar": "٣٨ ميجابايت",
+  "page": "18-store-search-black"
+ },
+ "309": {
+  "en": "310 MB",
+  "ar": "٣١٠ ميجابايت",
+  "page": "18-store-search-black"
+ },
+ "310": {
+  "en": "184 MB",
+  "ar": "١٨٤ ميجابايت",
+  "page": "18-store-search-black"
+ },
+ "311": {
+  "en": "Notes",
+  "ar": "الملاحظات",
+  "page": "18-store-search-black"
+ },
+ "312": {
+  "en": "Quick notes and lists",
+  "ar": "ملاحظات وقوائم سريعة",
+  "page": "18-store-search-black"
+ },
+ "313": {
+  "en": "22 MB",
+  "ar": "٢٢ ميجابايت",
+  "page": "18-store-search-black"
+ },
+ "314": {
+  "en": "29 MB",
+  "ar": "٢٩ ميجابايت",
+  "page": "18-store-search-black"
+ },
+ "315": {
+  "en": "Example Developers ·",
+  "ar": "مطورون أمثلة ·",
+  "page": "19-app-detail-black"
+ },
+ "316": {
+  "en": "4.7 (1.2k)",
+  "ar": "٤٫٧ (١٫٢ ألف)",
+  "page": "19-app-detail-black"
+ },
+ "317": {
+  "en": "Install · 310 MB",
+  "ar": "تثبيت · ٣١٠ ميجابايت",
+  "page": "19-app-detail-black"
+ },
+ "318": {
+  "en": "Share",
+  "ar": "مشاركة",
+  "page": "19-app-detail-black"
+ },
+ "319": {
+  "en": "Editor window",
+  "ar": "نافذة المحرر",
+  "page": "19-app-detail-black"
+ },
+ "320": {
+  "en": "Debugger",
+  "ar": "مصحّح الأخطاء",
+  "page": "19-app-detail-black"
+ },
+ "321": {
+  "en": "Dark theme",
+  "ar": "سمة داكنة",
+  "page": "19-app-detail-black"
+ },
+ "322": {
+  "en": "A fast code editor with syntax highlighting, search across files and a built-in terminal.",
+  "ar": "محرر شيفرة سريع مع تمييز الصياغة بالألوان والبحث في الملفات وطرفية مدمجة.",
+  "page": "19-app-detail-black"
+ },
+ "323": {
+  "en": "Source",
+  "ar": "المصدر",
+  "page": "19-app-detail-black"
+ },
+ "324": {
+  "en": "Permissions",
+  "ar": "الأذونات",
+  "page": "19-app-detail-black"
+ },
+ "325": {
+  "en": "Files, network",
+  "ar": "الملفات، الشبكة",
+  "page": "19-app-detail-black"
+ },
+ "326": {
+  "en": "Installing from Flathub",
+  "ar": "جارٍ التثبيت من Flathub",
+  "page": "20-downloads-black"
+ },
+ "327": {
+  "en": "Downloading · 142 of 310 MB · 6.2 MB/s",
+  "ar": "جارٍ التنزيل · ١٤٢ من ٣١٠ ميجابايت · ٦٫٢ ميجابايت/ث",
+  "page": "20-downloads-black"
+ },
+ "328": {
+  "en": "Installing…",
+  "ar": "جارٍ التثبيت…",
+  "page": "20-downloads-black"
+ },
+ "329": {
+  "en": "Waiting in queue",
+  "ar": "في الانتظار",
+  "page": "20-downloads-black"
+ },
+ "330": {
+  "en": "Failed",
+  "ar": "فشل",
+  "page": "20-downloads-black"
+ },
+ "331": {
+  "en": "Chat",
+  "ar": "المحادثة",
+  "page": "20-downloads-black"
+ },
+ "332": {
+  "en": "Download interrupted. No network.",
+  "ar": "انقطع التنزيل. لا توجد شبكة.",
+  "page": "20-downloads-black"
+ },
+ "333": {
+  "en": "Retry",
+  "ar": "إعادة المحاولة",
+  "page": "20-downloads-black"
+ },
+ "334": {
+  "en": "Installed apps",
+  "ar": "التطبيقات المثبّتة",
+  "page": "21-installed-black"
+ },
+ "335": {
+  "en": "12 apps · 1.4 GB",
+  "ar": "١٢ تطبيقاً · ١٫٤ جيجابايت",
+  "page": "21-installed-black"
+ },
+ "336": {
+  "en": "Sort: Name ▾",
+  "ar": "ترتيب: الاسم ▾",
+  "page": "21-installed-black"
+ },
+ "337": {
+  "en": "212 MB · Flathub",
+  "ar": "٢١٢ ميجابايت · Flathub",
+  "page": "21-installed-black"
+ },
+ "338": {
+  "en": "Open",
+  "ar": "فتح",
+  "page": "21-installed-black"
+ },
+ "339": {
+  "en": "Uninstall",
+  "ar": "إزالة",
+  "page": "21-installed-black"
+ },
+ "340": {
+  "en": "38 MB · Flathub",
+  "ar": "٣٨ ميجابايت · Flathub",
+  "page": "21-installed-black"
+ },
+ "341": {
+  "en": "96 MB · Flathub",
+  "ar": "٩٦ ميجابايت · Flathub",
+  "page": "21-installed-black"
+ },
+ "342": {
+  "en": "54 MB · Flathub",
+  "ar": "٥٤ ميجابايت · Flathub",
+  "page": "21-installed-black"
+ },
+ "343": {
+  "en": "71 MB · Flathub",
+  "ar": "٧١ ميجابايت · Flathub",
+  "page": "21-installed-black"
+ },
+ "344": {
+  "en": "Show 7 more",
+  "ar": "عرض ٧ أخرى",
+  "page": "21-installed-black"
+ },
+ "345": {
+  "en": "App updates",
+  "ar": "تحديثات التطبيقات",
+  "page": "22-app-updates-black"
+ },
+ "346": {
+  "en": "3 updates · 148 MB",
+  "ar": "٣ تحديثات · ١٤٨ ميجابايت",
+  "page": "22-app-updates-black"
+ },
+ "347": {
+  "en": "Update all",
+  "ar": "تحديث الكل",
+  "page": "22-app-updates-black"
+ },
+ "348": {
+  "en": "Apps update separately from the system. Each app keeps its previous version, so you can go back.",
+  "ar": "تتحدث التطبيقات بمعزل عن النظام. يحتفظ كل تطبيق بإصداره السابق لتتمكن من الرجوع.",
+  "page": "22-app-updates-black"
+ },
+ "349": {
+  "en": "Uninstall Photos?",
+  "ar": "إزالة الصور؟",
+  "page": "23-uninstall-black"
+ },
+ "350": {
+  "en": "The app is removed. Your photos stay in your Pictures folder. App settings can be kept or deleted.",
+  "ar": "يُزال التطبيق. صورك تبقى في مجلد الصور. يمكنك إبقاء إعدادات التطبيق أو حذفها.",
+  "page": "23-uninstall-black"
+ },
+ "351": {
+  "en": "Also delete app settings and data",
+  "ar": "حذف إعدادات التطبيق وبياناته أيضاً",
+  "page": "23-uninstall-black"
+ }
+}

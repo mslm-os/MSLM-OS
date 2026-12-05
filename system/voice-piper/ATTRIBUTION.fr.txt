@@ -1,0 +1,1 @@
+French voice (Piper "siwis", medium): trained on the SIWIS French Speech Synthesis Database, University of Edinburgh, licensed CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353 . Changes: fine-tuned and converted to ONNX by the Piper voice authors.

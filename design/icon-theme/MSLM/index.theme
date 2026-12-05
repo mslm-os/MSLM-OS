@@ -1,0 +1,28 @@
+[Icon Theme]
+Name=MSLM
+Name[ar]=MSLM
+Comment=MSLM OS icons (partial set). Everything not covered falls back to Breeze.
+Inherits=breeze,AdwaitaLegacy,Adwaita,hicolor
+Directories=scalable/apps,scalable/places,scalable/mimetypes
+FollowsColorScheme=false
+
+[scalable/apps]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[scalable/places]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[scalable/mimetypes]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=MimeTypes

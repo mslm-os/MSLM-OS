@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# DRAFT, NOT TESTED on Arch/KDE. Offline helper: when a Windows installer is opened, suggest a native app.
+# Never runs the installer. Never downloads. No network.
+set -u
+DB="${MSLM_WINAPPS_JSON:-/usr/share/mslm/winapps.json}"
+f="${1:-}"; [ -n "$f" ] || exit 1
+name="$(basename -- "$f" | tr 'A-Z' 'a-z')"
+res="$(python3 - "$DB" "$name" <<'PY'
+import json, re, sys
+db = json.load(open(sys.argv[1], encoding="utf-8")); n = sys.argv[2]
+for e in db["apps"]:
+    if any(re.search(p, n) for p in e["match"]):
+        kind = "flatpak" if e.get("flatpak") else ("system" if e.get("system") else "none")
+        print(e["name_ar"] + "|" + e["alt_ar"] + "|" + kind); break
+PY
+)"
+if [ -n "$res" ]; then
+  IFS='|' read -r win alt kind <<<"$res"
+  if [ "$kind" = system ]; then
+    msg="هذا ملف تثبيت لبرنامج ويندوز ($win). البديل المناسب لنظامك: $alt، وهو مثبت بالفعل."
+  else
+    msg="هذا ملف تثبيت لبرنامج ويندوز ($win). البديل المناسب لنظامك: $alt. افتح متجر التطبيقات وابحث عنه."
+  fi
+else
+  msg="هذا ملف تثبيت لبرنامج ويندوز ولا يعمل مباشرة على النظام. ابحث في متجر التطبيقات عن بديل."
+fi
+if command -v kdialog >/dev/null 2>&1; then kdialog --title "MSLM OS" --msgbox "$msg"; else echo "$msg"; fi

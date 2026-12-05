@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (mono-ink)
+Description=MSLM OS boot splash, mono-ink theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-mono-ink
+ScriptFile=/usr/share/plymouth/themes/mslm-mono-ink/mslm-mono-ink.script

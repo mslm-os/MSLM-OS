@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""mslm-setting: one command the Settings UI calls to read and change settings.
+
+  mslm-setting list [--json]        all settings with status (ready / coming-later)
+  mslm-setting get <id>             print the current value
+  mslm-setting set <id> <value>     validate, then apply
+  mslm-setting --dry-run set ...    print the commands, run nothing (env MSLM_DRY_RUN=1 also works)
+
+Only ids in REG can be touched, and every value is validated against the
+registry before any command runs. Commands are built as argument lists and
+run without a shell, so a value can never become a shell command.
+Settings marked coming-later are listed but refuse to set.
+NOT TESTED on a real Plasma 6 session: see README.md.
+"""
+import json, os, re, subprocess, sys
+
+CFG = os.path.expanduser("~/.config")
+MSLM_JSON = os.path.join(CFG, "mslm", "settings.json")
+
+def kw(file, group, key, kind=None):
+    """KDE config backend. kind is passed as --type for bool/int."""
+    return {"b": "kde", "file": file, "group": group, "key": key, "kind": kind}
+
+def cmd(get=None, set=None):
+    return {"b": "cmd", "get": get, "set": set}
+
+def own(key):
+    return {"b": "mslm", "key": key}
+
+def S(id, page, label_en, label_ar, typ, backend, default=None, choices=None,
+      lo=None, hi=None, reload=None, status="ready", note=""):
+    return dict(id=id, page=page, label_en=label_en, label_ar=label_ar, type=typ,
+                backend=backend, default=default, choices=choices, lo=lo, hi=hi,
+                reload=reload, status=status, note=note)
+
+KWIN_RELOAD = ["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"]
+
+REG = {s["id"]: s for s in [
+    # Language and region
+    S("system.timezone", "language", "Time zone", "المنطقة الزمنية", "tz",
+      cmd(get=["timedatectl", "show", "-p", "Timezone", "--value"],
+          set=["timedatectl", "set-timezone", "{v}"]), note="needs polkit auth"),
+    S("system.ntp", "system", "Set time from the network", "ضبط الوقت من الشبكة", "bool",
+      cmd(get=["timedatectl", "show", "-p", "NTP", "--value"],
+          set=["timedatectl", "set-ntp", "{b}"]), note="needs polkit auth"),
+    S("system.hostname", "network", "Computer name", "اسم الجهاز", "hostname",
+      cmd(get=["hostnamectl", "--static"], set=["hostnamectl", "set-hostname", "{v}"]),
+      note="needs polkit auth"),
+    S("language.keyboard_layouts", "language", "Keyboard layouts", "تخطيطات لوحة المفاتيح", "layouts",
+      kw("kxkbrc", "Layout", "LayoutList"), default="us,ar", reload=["qdbus6", "org.kde.keyboard", "/Layouts", "reconfigure"],
+      note="also sets Use=true. The reload call is unconfirmed; on failure the value is saved and applies at next login"),
+    # Appearance (looks and colour schemes are not here: Settings calls `mslm-theme apply` for those)
+    S("appearance.animation_factor", "animation", "Animation speed", "السرعة", "float",
+      kw("kdeglobals", "KDE", "AnimationDurationFactor"), default="1", lo=0.0, hi=4.0,
+      note="0 = no animation, 1 = normal, bigger = slower"),
+    S("appearance.blur", "appearance", "Blur behind windows", "تمويه الخلفية خلف النوافذ", "bool",
+      kw("kwinrc", "Plugins", "blurEnabled", "bool"), default="true", reload=KWIN_RELOAD),
+    S("appearance.night_light", "display", "Night light", "الإضاءة الليلية", "bool",
+      kw("kwinrc", "NightColor", "Active", "bool"), default="false", reload=KWIN_RELOAD),
+    S("appearance.night_temperature", "display", "Night colour temperature", "درجة حرارة اللون ليلاً", "int",
+      kw("kwinrc", "NightColor", "NightTemperature", "int"), default="4500", lo=1000, hi=6500, reload=KWIN_RELOAD),
+    # Sound
+    S("sound.volume", "sound", "Master volume", "مستوى الصوت العام", "int",
+      cmd(get=["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"],
+          set=["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "{pct}"]), lo=0, hi=100),
+    S("sound.mute", "sound", "Mute", "كتم الصوت", "bool",
+      cmd(get=["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"],
+          set=["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "{b01}"])),
+    # Display and power
+    S("display.brightness", "display", "Brightness", "السطوع", "int",
+      cmd(get=["brightnessctl", "-m", "info"], set=["brightnessctl", "set", "{v}%"]), lo=5, hi=100,
+      note="needs the brightnessctl package"),
+    S("power.profile", "power", "Power profile", "ملف الطاقة", "choice",
+      cmd(get=["powerprofilesctl", "get"], set=["powerprofilesctl", "set", "{v}"]),
+      choices=["power-saver", "balanced", "performance"], note="needs power-profiles-daemon"),
+    S("privacy.autolock", "privacy", "Lock screen automatically", "قفل الشاشة تلقائياً", "bool",
+      kw("kscreenlockerrc", "Daemon", "Autolock", "bool"), default="true"),
+    S("privacy.lock_minutes", "privacy", "Lock screen after (minutes)", "قفل الشاشة بعد", "int",
+      kw("kscreenlockerrc", "Daemon", "Timeout", "int"), default="5", lo=1, hi=120),
+    S("privacy.lock_on_resume", "privacy", "Require password after sleep", "طلب كلمة المرور بعد السكون", "bool",
+      kw("kscreenlockerrc", "Daemon", "LockOnResume", "bool"), default="true"),
+    # Network
+    S("network.wifi", "network", "Wi-Fi", "واي فاي", "bool",
+      cmd(get=["nmcli", "radio", "wifi"], set=["nmcli", "radio", "wifi", "{onoff}"])),
+    S("network.airplane", "network", "Airplane mode", "وضع الطيران", "bool",
+      cmd(get=["nmcli", "radio", "all"], set=["nmcli", "radio", "all", "{offon}"]),
+      note="value true turns every radio off"),
+    # Notifications
+    S("notifications.popup_ms", "notifications", "Time on screen (ms)", "مدة الظهور", "int",
+      kw("plasmanotifyrc", "Notifications", "PopupTimeout", "int"), default="5000", lo=1000, hi=30000),
+    # Input
+    S("input.repeat_delay", "input", "Key repeat delay (ms)", "مهلة تكرار المفتاح", "int",
+      kw("kcminputrc", "Keyboard", "RepeatDelay", "int"), default="600", lo=100, hi=2000),
+    S("input.repeat_rate", "input", "Key repeat rate", "معدل تكرار المفتاح", "int",
+      kw("kcminputrc", "Keyboard", "RepeatRate", "int"), default="25", lo=1, hi=100),
+    S("input.numlock", "input", "Num Lock on startup", "تشغيل Num Lock عند البدء", "choice",
+      kw("kcminputrc", "Keyboard", "NumLock", "int"), default="2", choices=["0", "1", "2"],
+      note="0 on, 1 off, 2 leave unchanged"),
+    # Apps
+    S("apps.default_browser", "apps", "Browser", "المتصفح", "desktop",
+      cmd(get=["xdg-settings", "get", "default-web-browser"],
+          set=["xdg-settings", "set", "default-web-browser", "{v}"])),
+    # MSLM's own settings (stored in ~/.config/mslm/settings.json)
+    S("prayer.method", "prayer", "Calculation method", "طريقة الحساب", "choice", own("prayer.method"),
+      default="egyptian", choices=["egyptian", "mwl", "isna", "makkah", "karachi"]),
+    S("prayer.asr", "prayer", "Asr method", "حساب العصر", "choice", own("prayer.asr"),
+      default="shafi", choices=["shafi", "hanafi"]),
+    S("prayer.adhan_enabled", "prayer", "Play the adhan", "تشغيل الأذان", "bool", own("prayer.adhan_enabled"), default="true"),
+    S("prayer.adhan_volume", "prayer", "Adhan volume", "مستوى صوت الأذان", "int", own("prayer.adhan_volume"),
+      default="70", lo=0, hi=100),
+    S("prayer.reminder_minutes", "prayer", "Reminder before each prayer (min)", "تذكير قبل كل صلاة", "int",
+      own("prayer.reminder_minutes"), default="10", lo=0, hi=60),
+    S("prayer.lat", "prayer", "Latitude", "خط العرض", "float", own("prayer.lat"), lo=-90.0, hi=90.0,
+      note="decimal degrees, written by the Welcome and Prayer pages; no default (empty until a city is chosen)"),
+    S("prayer.lng", "prayer", "Longitude", "خط الطول", "float", own("prayer.lng"), lo=-180.0, hi=180.0,
+      note="decimal degrees, written by the Welcome and Prayer pages; no default (empty until a city is chosen)"),
+    S("prayer.hijri_adjust", "prayer", "Hijri date adjustment (days)", "تعديل التاريخ الهجري", "int",
+      own("prayer.hijri_adjust"), default="0", lo=-2, hi=2),
+    # Listed but not built yet: disabled, shown as "coming later"
+    S("sound.theme", "sound", "Sound theme", "سمة الصوت", "choice", None, status="coming-later", note="needs audio design"),
+    S("appearance.accent", "appearance", "Accent colour", "لون التمييز", "choice", None, status="coming-later", note="needs MSLM colour schemes"),
+    S("display.resolution", "display", "Resolution", "الدقة", "choice", None, status="coming-later", note="needs kscreen-doctor handling per output"),
+    S("input.touchpad_natural_scroll", "input", "Natural scrolling", "التمرير الطبيعي", "bool", None, status="coming-later", note="per-device on Plasma 6"),
+]}
+
+class Err(Exception): pass
+
+def norm_bool(v):
+    s = str(v).strip().lower()
+    if s in ("1", "true", "yes", "on"): return True
+    if s in ("0", "false", "no", "off"): return False
+    raise Err("expected true or false")
+
+def validate(s, raw):
+    t, raw = s["type"], str(raw)
+    if t == "bool": return norm_bool(raw)
+    if t in ("int", "float"):
+        try: n = int(raw) if t == "int" else float(raw)
+        except ValueError: raise Err("expected a number")
+        if s["lo"] is not None and n < s["lo"] or s["hi"] is not None and n > s["hi"]:
+            raise Err(f"must be between {s['lo']} and {s['hi']}")
+        return n
+    if t == "choice":
+        if raw not in (s["choices"] or []): raise Err("must be one of: " + ", ".join(s["choices"]))
+        return raw
+    if t == "tz":
+        if not re.fullmatch(r"[A-Za-z_]+(/[A-Za-z0-9_+\-]+){0,2}", raw) or ".." in raw: raise Err("bad time zone")
+        if os.path.isdir("/usr/share/zoneinfo") and not os.path.isfile("/usr/share/zoneinfo/" + raw):
+            raise Err("unknown time zone")
+        return raw
+    if t == "hostname":
+        if not re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9\-]{0,61}[A-Za-z0-9])?", raw): raise Err("letters, digits and - only, max 63")
+        return raw
+    if t == "layouts":
+        parts = raw.split(",")
+        if not 1 <= len(parts) <= 4 or not all(re.fullmatch(r"[a-z]{2,3}", p) for p in parts): raise Err("e.g. us,ar (1 to 4 codes)")
+        return raw
+    if t == "desktop":
+        if not re.fullmatch(r"[A-Za-z0-9._\-]+\.desktop", raw): raise Err("expected an app id ending in .desktop")
+        return raw
+    raise Err("unsupported type")
+
+def fill(args, s, val):
+    mp = {"{v}": str(val) if not isinstance(val, bool) else str(val).lower(),
+          "{b}": "true" if val is True else "false",
+          "{b01}": "1" if val is True else "0",
+          "{onoff}": "on" if val is True else "off",
+          "{offon}": "off" if val is True else "on",
+          "{pct}": f"{val}%" if s["type"] == "int" else str(val)}
+    if s["id"] == "sound.volume": mp["{pct}"] = f"{int(val)/100:.2f}"
+    return [mp.get(a, a) for a in args]
+
+def run(argv, dry):
+    if dry:
+        print("+ " + " ".join(argv)); return ""
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=120)  # long: polkit may wait for a password
+    if r.returncode: raise Err(f"{argv[0]} failed: {r.stderr.strip()[:200]}")
+    return r.stdout.strip()
+
+def load_own():
+    try:
+        with open(MSLM_JSON) as f: return json.load(f)
+    except (OSError, ValueError): return {}
+
+def get(s, dry):
+    b = s["backend"]
+    if b is None: raise Err("coming later")
+    if b["b"] == "mslm":
+        v = load_own().get(b["key"], s["default"])
+        return "" if v is None else v
+    if b["b"] == "kde":
+        out = run(["kreadconfig6", "--file", b["file"], "--group", b["group"], "--key", b["key"], "--default", s["default"] or ""], dry)
+        return out
+    out = run(b["get"], dry)
+    if s["id"] in ("sound.volume", "sound.mute"):
+        m = re.search(r"Volume:\s*([0-9.]+)", out or "")
+        if s["id"] == "sound.volume": return str(round(float(m.group(1)) * 100)) if m else ""
+        return "true" if "[MUTED]" in (out or "") else "false"
+    if s["id"] == "display.brightness":
+        f = (out or "").split(",")
+        return f[3].rstrip("%") if len(f) > 3 else ""
+    if s["id"] == "network.wifi": return "true" if out == "enabled" else "false"
+    if s["id"] == "network.airplane": return "false" if out == "enabled" else "true"
+    if s["id"] == "system.ntp": return "true" if out == "yes" else "false"
+    return out
+
+def put(s, raw, dry):
+    b = s["backend"]
+    if s["status"] != "ready" or b is None: raise Err("coming later: this setting is not available yet")
+    val = validate(s, raw)
+    if b["b"] == "mslm":
+        if dry: print(f"+ write {MSLM_JSON}: {b['key']}={val}"); return
+        d = load_own(); d[b["key"]] = val if not isinstance(val, bool) else val
+        os.makedirs(os.path.dirname(MSLM_JSON), exist_ok=True)
+        tmp = MSLM_JSON + ".tmp"
+        with open(tmp, "w") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, MSLM_JSON); return
+    if b["b"] == "kde":
+        v = ("true" if val else "false") if b["kind"] == "bool" else str(val)
+        a = ["kwriteconfig6", "--file", b["file"], "--group", b["group"], "--key", b["key"]]
+        if b["kind"]: a += ["--type", b["kind"]]
+        run(a + [v], dry)
+        if s["id"] == "language.keyboard_layouts":
+            run(["kwriteconfig6", "--file", "kxkbrc", "--group", "Layout", "--key", "Use", "--type", "bool", "true"], dry)
+    else:
+        run(fill(b["set"], s, val), dry)
+    if s["reload"]:
+        try: run(s["reload"], dry)
+        except Err: pass   # the value is saved; the session picks it up at next login
+
+def main(argv):
+    dry = os.environ.get("MSLM_DRY_RUN") == "1"
+    if argv and argv[0] == "--dry-run": dry, argv = True, argv[1:]
+    try:
+        if not argv: raise Err(__doc__.split("\n")[2].strip() if False else "usage: mslm-setting list|get|set")
+        if argv[0] == "list":
+            rows = [{k: s[k] for k in ("id", "page", "label_en", "label_ar", "type", "status", "default", "choices", "lo", "hi", "note")} for s in REG.values()]
+            if "--json" in argv: print(json.dumps(rows, ensure_ascii=False, indent=1))
+            else:
+                for r in rows: print(f"{r['status']:12} {r['id']:34} {r['label_en']}")
+            return 0
+        if argv[0] in ("get", "set") and len(argv) >= 3 and argv[2] == "--": argv = argv[:2] + argv[3:]   # optional "--" before the value, so "-5" is never read as a flag
+        if argv[0] in ("get", "set") and len(argv) >= 2:
+            s = REG.get(argv[1])
+            if not s: raise Err("unknown setting")
+            if argv[0] == "get": print(get(s, dry)); return 0
+            if len(argv) != 3: raise Err("usage: mslm-setting set <id> <value>")
+            put(s, argv[2], dry); print("ok"); return 0
+        raise Err("usage: mslm-setting list|get|set")
+    except Err as e:
+        print(f"error: {e}", file=sys.stderr); return 2
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

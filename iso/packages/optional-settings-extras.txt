@@ -1,0 +1,18 @@
+# DRAFT, NOT TESTED. Names exist in Arch extra (checked 29 Nov 2026). Installed MiB, package only.
+# Fonts, metric-compatible with Calibri/Cambria (licence-clean). Proposed BASE: 2.9 MiB total
+ttf-carlito      # 2.6
+ttf-caladea      # 0.3
+# Network drives in Dolphin (smb://). Optional
+kio-extras       # 7.4 (may already come with Plasma, check)
+kio-fuse         # 0.2
+smbclient        # 29.0
+cifs-utils       # 0.3
+# Fingerprint login. Optional, PAM change needs a decision
+fprintd          # 0.9
+# Archives with 7z/rar passwords for Ark. Optional
+7zip             # 6.4
+unrar            # 0.4
+# DVD playback. NOT included by default (legal decision)
+libdvdcss        # 0.0
+libdvdread       # 0.4
+libdvdnav        # 0.2

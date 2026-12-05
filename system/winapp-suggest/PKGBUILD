@@ -1,0 +1,16 @@
+# Maintainer: MSLM OS team
+# Offline helper that suggests a native app when a Windows installer is opened. Not in any menu or autostart. Build from a checkout: makepkg in this folder.
+pkgname=mslm-winapp-suggest
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS helper that suggests a native app for Windows installers (offline)'
+arch=('any')
+license=('GPL-3.0-only')
+depends=('bash' 'python')
+optdepends=('kdialog: show the suggestion in a dialog')
+
+package() {
+  install -Dm755 "$startdir/mslm-winapp-suggest"           "$pkgdir/usr/lib/mslm/mslm-winapp-suggest"
+  install -Dm644 "$startdir/winapps.json"                  "$pkgdir/usr/share/mslm/winapps.json"
+  install -Dm644 "$startdir/mslm-winapp-suggest.desktop"   "$pkgdir/usr/share/applications/mslm-winapp-suggest.desktop"
+}

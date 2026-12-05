@@ -1,0 +1,17 @@
+{
+  "id": "quran",
+  "name_ar": "القرآن الكريم",
+  "name_en": "Quran",
+  "description_ar": "قارئ القرآن الكريم كاملا بدون إنترنت",
+  "description_en": "Offline Quran reader with search",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "accent": "#4fd1a5",
+  "category": "islamic",
+  "window": {
+    "width": 900,
+    "height": 640
+  },
+  "author": "Mohammed"
+}

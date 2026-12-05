@@ -1,0 +1,5 @@
+# Optional: runtime for the Piper voice for names (see system/voice-piper/VOICE-PIPER.md). Not needed for the default espeak-ng.
+# HELD for the project owner (default voice is his decision). Piper voice model rights must be checked before shipping (en and fr are CC BY 4.0, credit needed; see #38).
+# One package per line. Every name was found on archlinux.org (core/extra) on 2026-11-27.
+python-numpy
+python-onnxruntime-cpu

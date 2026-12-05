@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""mslm-store: backend for the MSLM OS app store. Original, CC0. Python standard library only.
+Runs as the user (Flatpak --user installs need no root). Output is JSON on stdout.
+  mslm-store catalog            curated apps (from flatpak-apps.json) with installed state; works offline
+  mslm-store installed          Flatpak apps installed for this user
+  mslm-store search <text>      search Flathub through `flatpak search` (needs internet)
+  mslm-store install <app-id>   install from the flathub remote only
+  mslm-store remove <app-id>
+  mslm-store update             update all user Flatpak apps
+Safety: app ids must look like a reverse-DNS Flatpak id (no spaces, no leading dash); the remote is fixed to flathub;
+arguments are passed as a list (no shell)."""
+import json, os, re, shutil, subprocess, sys
+CATALOG = os.environ.get('MSLM_STORE_CATALOG', '/usr/share/mslm/store/flatpak-apps.json')
+ID = re.compile(r'^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9][A-Za-z0-9_-]*){2,}$')
+REMOTE = 'flathub'
+REMOTE_URL = 'https://dl.flathub.org/repo/flathub.flatpakrepo'
+CACHE = os.path.expanduser('~/.cache/mslm/store-search.json')
+
+def out(obj, code=0):
+    print(json.dumps(obj, ensure_ascii=False)); sys.exit(code)
+def err(msg, code=1, **kw):
+    out(dict(ok=False, error=msg, **kw), code)
+def flatpak(*args, timeout=3600):
+    fp = shutil.which('flatpak')
+    if not fp: err('flatpak is not installed', 2)
+    try:
+        return subprocess.run([fp, *args], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        err('timed out')
+def installed_ids():
+    r = flatpak('list', '--user', '--app', '--columns=application', timeout=60)
+    return {l.strip() for l in r.stdout.splitlines() if l.strip()} if r.returncode == 0 else set()
+def ensure_remote():
+    # First run: add the flathub remote for this user (no-op when it exists).
+    flatpak('remote-add', '--user', '--if-not-exists', REMOTE, REMOTE_URL, timeout=120)
+def known_ids():
+    ids = set()
+    try: ids |= {a['flatpak_id'] for a in json.load(open(CATALOG, encoding='utf8')).get('apps', [])}
+    except Exception: pass
+    try: ids |= set(json.load(open(CACHE, encoding='utf8')))
+    except Exception: pass
+    return ids
+def need_id(a, install=False):
+    if not a or not ID.match(a): err('not a valid app id')
+    # Defence in depth: install only ids from the curated catalog or from the last search shown to the user.
+    if install and a not in known_ids(): err('app id is not in the catalog or the last search')
+    return a
+def explain(r):
+    t = (r.stderr or r.stdout or '').lower()
+    if any(k in t for k in ('network', 'resolve', 'could not connect', 'unreachable', 'timed out', 'no route')):
+        return 'offline'
+    return 'failed'
+
+def main(argv):
+    cmd = argv[0] if argv else ''
+    if cmd == 'catalog':
+        try: d = json.load(open(CATALOG, encoding='utf8'))
+        except Exception as e: err('catalog unreadable: %s' % e)
+        have = installed_ids()
+        apps = [dict(a, installed=a['flatpak_id'] in have) for a in d.get('apps', [])]
+        out({'ok': True, 'categories': d.get('categories', {}), 'apps': apps, 'flatpak': bool(shutil.which('flatpak'))})
+    if cmd == 'installed':
+        out({'ok': True, 'apps': sorted(installed_ids())})
+    if cmd == 'search':
+        q = ' '.join(argv[1:]).strip()
+        if not q or len(q) > 60: err('give 1 to 60 characters')
+        ensure_remote()
+        r = flatpak('search', '--columns=application,name,description', '--', q, timeout=60)
+        if r.returncode != 0: err(explain(r))
+        rows = []
+        for l in r.stdout.splitlines():
+            p = l.split('\t')
+            if len(p) >= 2 and ID.match(p[0].strip()):
+                rows.append({'flatpak_id': p[0].strip(), 'name': p[1].strip(), 'description': p[2].strip() if len(p) > 2 else ''})
+        rows = rows[:30]
+        try:
+            os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+            json.dump([x['flatpak_id'] for x in rows], open(CACHE, 'w'))
+        except Exception: pass
+        out({'ok': True, 'results': rows})
+    if cmd == 'install':
+        a = need_id(argv[1] if len(argv) > 1 else '', install=True)
+        ensure_remote()
+        r = flatpak('install', '--user', '-y', '--noninteractive', REMOTE, a)
+        out({'ok': r.returncode == 0, 'id': a, 'error': None if r.returncode == 0 else explain(r)}, 0 if r.returncode == 0 else 1)
+    if cmd == 'remove':
+        a = need_id(argv[1] if len(argv) > 1 else '')
+        r = flatpak('uninstall', '--user', '-y', '--noninteractive', a)
+        out({'ok': r.returncode == 0, 'id': a, 'error': None if r.returncode == 0 else 'failed'}, 0 if r.returncode == 0 else 1)
+    if cmd == 'update':
+        ensure_remote()
+        r = flatpak('update', '--user', '-y', '--noninteractive')
+        out({'ok': r.returncode == 0, 'error': None if r.returncode == 0 else explain(r)}, 0 if r.returncode == 0 else 1)
+    err('usage: mslm-store catalog|installed|search TEXT|install ID|remove ID|update', 2)
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

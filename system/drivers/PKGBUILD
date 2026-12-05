@@ -1,0 +1,17 @@
+# Maintainer: MSLM OS team
+# Hardware check and driver chooser. Build from a checkout: makepkg in this folder. NOT TESTED with makepkg.
+# makepkg needs the whole repo checkout, not only this folder: mslm-drivers lives in installer/drivers/.
+pkgname=mslm-drivers
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS hardware check (mslm-hwcheck) and GPU/Wi-Fi driver chooser (mslm-drivers plan|apply)'
+arch=('any')
+license=('CC0-1.0')
+depends=('bash' 'pciutils' 'usbutils' 'pacman')
+_repo="$startdir/../.."
+
+package() {
+  install -Dm755 "$startdir/mslm-hwcheck"               "$pkgdir/usr/bin/mslm-hwcheck"
+  install -Dm755 "$_repo/installer/drivers/mslm-drivers" "$pkgdir/usr/bin/mslm-drivers"
+  # installer/drivers/drivers.json is not installed: mslm-drivers does not read it.
+}

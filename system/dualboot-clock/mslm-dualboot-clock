@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# DRAFT, NOT TESTED on a real dual-boot PC. Windows keeps the hardware clock in local time, Linux in UTC.
+# On a dual-boot PC this shifts the time by the zone offset. This switches Linux to local-time RTC.
+# Dry run by default. --apply and --undo need root: run as root, or this script re-runs itself with pkexec
+# (polkit action org.mslm.dualboot-clock, password required, installed path /usr/bin/mslm-dualboot-clock).
+set -eu
+SELF=/usr/bin/mslm-dualboot-clock   # must match the polkit policy's exec.path
+case "${1:-}" in
+  --apply|--undo)
+    if [ "$(id -u)" -ne 0 ]; then
+      command -v pkexec >/dev/null 2>&1 || { echo "mslm-dualboot-clock: needs root and pkexec was not found" >&2; exit 1; }
+      exec pkexec "$SELF" "$1"
+    fi
+    if [ "$1" = --apply ]; then timedatectl set-local-rtc 1 --adjust-system-clock
+    else timedatectl set-local-rtc 0 --adjust-system-clock; fi ;;
+  *) echo "Dry run. Would run: timedatectl set-local-rtc 1 --adjust-system-clock"
+     echo "Current: $(timedatectl show -p LocalRTC --value 2>/dev/null || echo unknown)"
+     echo "Use --apply to change, --undo to revert." ;;
+esac

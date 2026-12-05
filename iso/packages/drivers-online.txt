@@ -1,0 +1,14 @@
+# NOT in the ISO by default: installed by mslm-drivers after detection (see installer/drivers). Listed for reference.
+# One package per line. Every name was found on archlinux.org (core/extra) on 2026-11-27.
+mesa
+vulkan-radeon
+vulkan-intel
+intel-media-driver
+# nvidia-open and nvidia-open-dkms CONFLICT. mslm-drivers installs exactly ONE:
+#   nvidia-open      for the stock `linux` kernel (default)
+#   nvidia-open-dkms only when a different kernel is installed (needs linux-headers)
+nvidia-open
+# nvidia-open-dkms
+nvidia-utils
+linux-headers
+broadcom-wl-dkms

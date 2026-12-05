@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""mslm-update-notify: tell the user that updates are available. It NEVER installs anything. Original, MIT.
+Runs as the user (systemd user timer). Uses `checkupdates` (package pacman-contrib), which reads a separate copy of the
+package database and needs no root. If checkupdates is missing, offline or fails, it says nothing.
+A notice is shown once per set of pending updates, not on every run.
+Env: MSLM_CACHE_DIR (state folder, tests), LC_ALL / LC_MESSAGES / LANGUAGE / LANG (first one set decides; ar* gives Arabic)."""
+import hashlib, json, os, subprocess, sys
+
+TITLE = {'ar': 'تحديثات متاحة', 'en': 'Updates available'}
+TAIL = {
+ 'ar': 'لن يُثبَّت شيء بدون موافقتك. على أنظمة btrfs يحاول النظام حفظ نقطة استعادة قبل التحديث. صفحة التحديث في الإعدادات قريباً، وإلى ذلك الحين لا يتغير شيء من تلقاء نفسه.',
+ 'en': 'Nothing is installed without your agreement. On btrfs systems the system tries to save a restore point before an update. The Updates page in Settings is coming soon; until then nothing changes by itself.',
+}
+
+def count_text(lang, n):
+    if lang == 'ar':
+        if n == 1: return 'تحديث واحد جاهز.'
+        if n == 2: return 'تحديثان جاهزان.'
+        if 3 <= n <= 10: return '%d تحديثات جاهزة.' % n
+        return '%d تحديثاً جاهزاً.' % n
+    return '1 update is ready.' if n == 1 else '%d updates are ready.' % n
+
+def language():
+    """First non-empty of LC_ALL, LC_MESSAGES, LANGUAGE, LANG decides: ar* gives Arabic, anything else English."""
+    for v in ('LC_ALL', 'LC_MESSAGES', 'LANGUAGE', 'LANG'):
+        val = os.environ.get(v, '').strip()
+        if val and val not in ('C', 'POSIX'):
+            return 'ar' if val.lower().startswith('ar') else 'en'
+    return 'en'
+
+def ensure_session_bus():
+    """notify-send needs the user's session bus. A systemd user service may not have the variable, so set it from the runtime dir."""
+    if os.environ.get('DBUS_SESSION_BUS_ADDRESS'): return
+    rd = os.environ.get('XDG_RUNTIME_DIR')
+    if rd and os.path.exists(os.path.join(rd, 'bus')):
+        os.environ['DBUS_SESSION_BUS_ADDRESS'] = 'unix:path=' + os.path.join(rd, 'bus')
+
+def pending():
+    try:
+        r = subprocess.run(['checkupdates'], capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode not in (0, 2):      # not "updates" and not "none": offline or broken, stay quiet
+        return None
+    return sorted(l.split()[0] for l in r.stdout.splitlines() if l.strip())
+
+def main():
+    names = pending()
+    if not names: return 0
+    cache = os.environ.get('MSLM_CACHE_DIR') or os.path.join(os.path.expanduser('~'), '.cache', 'mslm')
+    os.makedirs(cache, exist_ok=True)
+    state = os.path.join(cache, 'update-notified.json')
+    key = hashlib.sha256('\n'.join(names).encode()).hexdigest()
+    try:
+        if json.load(open(state)).get('set') == key: return 0
+    except (OSError, ValueError): pass
+    lang = language()
+    ensure_session_bus()
+    try:
+        subprocess.run(['notify-send', '--app-name=MSLM OS', '--icon=system-software-update', TITLE[lang], count_text(lang, len(names)) + ' ' + TAIL[lang]], timeout=20, check=True)
+    except (OSError, subprocess.SubprocessError):
+        return 0                         # no notification service: try again next time
+    with open(state, 'w') as f: json.dump({'set': key, 'count': len(names)}, f)
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,57 @@
+{
+ "384": {
+  "en": "10:42",
+  "ar": "١٠:٤٢",
+  "page": "desktop-lock-black"
+ },
+ "385": {
+  "en": "Friday, November 27",
+  "ar": "الجمعة ٢٧ نوفمبر",
+  "page": "desktop-lock-black"
+ },
+ "386": {
+  "en": "Type your password to unlock",
+  "ar": "اكتب كلمة المرور لفتح القفل",
+  "page": "desktop-lock-black"
+ },
+ "387": {
+  "en": "Messages",
+  "ar": "الرسائل",
+  "page": "desktop-lock-black"
+ },
+ "388": {
+  "en": "· now",
+  "ar": "· الآن",
+  "page": "desktop-lock-black"
+ },
+ "389": {
+  "en": "Sara: Did you see the new menu?",
+  "ar": "سارة: هل رأيت القائمة الجديدة؟",
+  "page": "desktop-lock-black"
+ },
+ "390": {
+  "en": "Press any key or move the mouse",
+  "ar": "اضغط أي مفتاح أو حرّك الفأرة",
+  "page": "desktop-lock-black"
+ },
+ "391": {
+  "en": "Enter your password to log in",
+  "ar": "أدخل كلمة المرور لتسجيل الدخول",
+  "page": "desktop-login-black"
+ },
+ "392": {
+  "en": "Log in",
+  "ar": "تسجيل الدخول",
+  "page": "desktop-login-black"
+ },
+ "393": {
+  "en": "MSLM Desktop",
+  "ar": "سطح مكتب MSLM",
+  "page": "desktop-login-black"
+ },
+ "394": {
+  "en": "English ⌄",
+  "ar": "العربية ⌄",
+  "page": "desktop-login-black"
+ }
+}

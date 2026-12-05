@@ -1,0 +1,22 @@
+# Maintainer: MSLM OS team
+# Offline name voice (Piper runner). Build from a checkout: makepkg in this folder. NOT TESTED with makepkg.
+# The voice models themselves are not shipped here: fetch-piper-voice.sh builds them into /usr/share/mslm/voice/piper/<lang>/.
+pkgname=mslm-piper-say
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS offline name voice (Piper runner)'
+arch=('any')
+license=('GPL-3.0-only')
+depends=('python' 'python-numpy' 'python-onnxruntime' 'espeak-ng')
+
+package() {
+  # mslm-piper-say.py reads voices.json from its OWN folder (MSLM_PIPER_VOICES overrides), so the two stay together
+  # in /usr/lib/mslm/voice-piper and /usr/bin/mslm-piper-say.py is a one-line launcher.
+  install -Dm755 "$startdir/mslm-piper-say.py" "$pkgdir/usr/lib/mslm/voice-piper/mslm-piper-say.py"
+  install -Dm644 "$startdir/voices.json"       "$pkgdir/usr/lib/mslm/voice-piper/voices.json"
+  install -dm755 "$pkgdir/usr/bin"
+  printf '#!/bin/sh\nexec python3 /usr/lib/mslm/voice-piper/mslm-piper-say.py "$@"\n' > "$pkgdir/usr/bin/mslm-piper-say.py"
+  chmod 755 "$pkgdir/usr/bin/mslm-piper-say.py"
+  install -Dm644 "$startdir/ATTRIBUTION.en.txt" "$pkgdir/usr/share/licenses/$pkgname/ATTRIBUTION.en.txt"
+  install -Dm644 "$startdir/ATTRIBUTION.fr.txt" "$pkgdir/usr/share/licenses/$pkgname/ATTRIBUTION.fr.txt"
+}

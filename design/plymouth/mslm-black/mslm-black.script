@@ -1,0 +1,84 @@
+# MSLM OS boot splash (Plymouth script module)
+# Background image has logo and "MSLM OS" baked in. This script only draws the progress bar.
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+if (sh > 1500) file = "bg-2160p.png"; else file = "bg-1080p.png";
+bg = Image(file);
+iw = bg.GetWidth();
+ih = bg.GetHeight();
+sx = sw / iw;
+sy = sh / ih;
+if (sx > sy) s = sx; else s = sy;
+bgs = bg.Scale(iw * s, ih * s);
+ox = (sw - bgs.GetWidth()) / 2;
+oy = (sh - bgs.GetHeight()) / 2;
+Window.SetBackgroundTopColor(0.0471, 0.0471, 0.0471);
+Window.SetBackgroundBottomColor(0.0471, 0.0471, 0.0471);
+bgsprite = Sprite(bgs);
+bgsprite.SetPosition(ox, oy, -100);
+
+bw = bgs.GetWidth();
+bh = bgs.GetHeight();
+bar_x = ox + bw * 0.41797;
+bar_w = bw * 0.16380;
+bar_y = oy + bh * 0.80787;
+bar_h = bh * 0.00324;
+if (bar_h < 2) bar_h = 2;
+
+track_img = Image("track.png").Scale(bar_w, bar_h);
+fill_img = Image("fill.png");
+track = Sprite(track_img);
+track.SetPosition(bar_x, bar_y, 10);
+fill = Sprite();
+fill.SetPosition(bar_x, bar_y, 11);
+
+real = 0;
+ticks = 0;
+shown = 0;
+fun set_bar(p) {
+  w = Math.Int(bar_w * p);
+  if (w < 1) w = 1;
+  fill.SetImage(fill_img.Scale(w, bar_h));
+}
+fun progress_cb(time, progress) {
+  real = progress;
+}
+Plymouth.SetBootProgressFunction(progress_cb);
+fun refresh_cb() {
+  ticks++;
+  # slow fake ease so the bar always moves, real progress wins when ahead
+  fake = 0.9 * (1 - 1 / (1 + ticks / 400));
+  p = real;
+  if (fake > p) p = fake;
+  if (p > 0.97) p = 0.97;
+  if (p > shown) {
+    shown = p;
+    set_bar(shown);
+  }
+}
+Plymouth.SetRefreshFunction(refresh_cb);
+set_bar(0.02);
+
+# message + disk password prompt, under the bar
+msg = Sprite();
+msg.SetPosition(0, bar_y + bar_h + bh * 0.04, 20);
+fun message_cb(text) {
+  img = Image.Text(text, 1.0, 1.0, 1.0, 1, "Sans 12");
+  msg.SetImage(img);
+  msg.SetX((sw - img.GetWidth()) / 2);
+}
+Plymouth.SetMessageFunction(message_cb);
+pw = Sprite();
+pw.SetPosition(0, bar_y + bar_h + bh * 0.09, 20);
+fun password_cb(prompt, bullets) {
+  dots = "";
+  for (i = 0; i < bullets; i++) dots = dots + "*";
+  img = Image.Text(prompt + "  " + dots, 1.0, 1.0, 1.0, 1, "Sans 12");
+  pw.SetImage(img);
+  pw.SetX((sw - img.GetWidth()) / 2);
+}
+Plymouth.SetDisplayPasswordFunction(password_cb);
+fun normal_cb() {
+  pw.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(normal_cb);

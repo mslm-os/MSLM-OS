@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>القرآن الكريم - MSLM OS</title>
+<style>:root{--bg:#0b0f0e;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef3f1;--mut:#9fb0aa;--ac:#4fd1a5}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;color:var(--tx);background:radial-gradient(900px 500px at 80% -10%,rgba(79,209,165,.18),transparent),radial-gradient(700px 500px at 0% 110%,rgba(210,170,90,.14),transparent),var(--bg);display:flex;justify-content:center;padding:20px}main{width:100%;max-width:720px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin-bottom:14px}
+select,input,button{font:inherit;font-family:Tahoma,sans-serif;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 12px}select option{background:#14201c}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.bar select{flex:1;min-width:150px}.bar input{width:90px}
+h1{font-size:20px;margin:4px 0 14px;font-family:Tahoma,sans-serif}
+.title{text-align:center;font-size:28px;color:var(--ac);margin:6px 0 14px}
+#txt{line-height:2.4;text-align:justify}#txt span.a{cursor:pointer;border-radius:8px}#txt span.a.on{background:rgba(79,209,165,.18)}
+.n{display:inline-block;min-width:1.9em;text-align:center;color:var(--ac);font-size:.7em;font-family:Tahoma,sans-serif}
+.foot{color:var(--mut);font-size:12px;font-family:Tahoma,sans-serif;text-align:center;margin-top:8px}.foot a{color:var(--mut)}
+</style></head><body><main><h1>القرآن الكريم</h1>
+<div class="card"><div class="bar"><select id="s"></select><input id="q" placeholder="بحث" ><button id="prev">السابقة</button><button id="next">التالية</button><select id="fs"><option value="22">خط متوسط</option><option value="18">صغير</option><option value="28">كبير</option><option value="36">كبير جدا</option></select></div><div id="res"></div></div>
+<div class="card"><div class="title" id="t"></div><div id="txt"></div></div>
+<p class="foot">نص القرآن: <a href="https://tanzil.net">Tanzil Project</a> (CC BY 3.0) | MSLM OS</p></main>
+<script src="assets/quran-1.js"></script><script src="assets/quran-2.js"></script><script src="assets/quran-3.js"></script><script src="assets/quran-4.js"></script><script src="assets/quran-5.js"></script><script src="assets/quran-6.js"></script><script src="assets/quran-7.js"></script><script>
+const $=i=>document.getElementById(i),toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const S=Object.assign({s:0,fs:22,mark:null},JSON.parse(localStorage.getItem('mslm-quran')||'{}'));
+SURAH_NAMES.forEach((n,i)=>$('s').add(new Option((i+1)+' - '+n,i)));
+const strip=t=>t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const IDX=QURAN.map(s=>s.map(strip));
+function save(){localStorage.setItem('mslm-quran',JSON.stringify(S))}
+function show(i,hl){S.s=i;S.mark=null;save();$('s').value=i;$('t').textContent='سورة '+SURAH_NAMES[i];$('txt').style.fontSize=S.fs+'px';$('fs').value=S.fs;
+ let h=(i!==0&&i!==8)?'<div style="text-align:center">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'';
+ QURAN[i].forEach((a,j)=>{let t=a;if(j===0&&i!==0&&i!==8&&t.startsWith('بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ '))t=t.slice('بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ '.length);
+  h+=`<span class="a${hl===j?' on':''}" id="a${j}">${t} <span class="n">﴿${toAr(j+1)}﴾</span></span> `});
+ $('txt').innerHTML=h;if(hl!=null){const e=$('a'+hl);e&&e.scrollIntoView({block:'center'})}else scrollTo(0,0)}
+$('s').onchange=()=>show(+$('s').value);
+$('prev').onclick=()=>show((S.s+113)%114);$('next').onclick=()=>show((S.s+1)%114);
+$('fs').onchange=()=>{S.fs=+$('fs').value;save();$('txt').style.fontSize=S.fs+'px'};
+$('q').oninput=()=>{const q=strip($('q').value.trim());if(q.length<3){$('res').innerHTML='';return}
+ let r=[];for(let i=0;i<114&&r.length<30;i++)IDX[i].forEach((a,j)=>{if(r.length<30&&a.includes(q))r.push([i,j])});
+ $('res').innerHTML=r.map(([i,j])=>`<div style="padding:8px 4px;border-top:1px solid var(--line);cursor:pointer" onclick="show(${i},${j})">${QURAN[i][j].slice(0,90)}… <small style="color:var(--ac);font-family:Tahoma">${SURAH_NAMES[i]} ${toAr(j+1)}</small></div>`).join('')||'<p class="foot">لا نتائج</p>'};
+show(S.s);
+</script></body></html>

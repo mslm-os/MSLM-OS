@@ -1,0 +1,41 @@
+# MSLM OS Calamares branding (white look). Install to /usr/share/calamares/branding/mslm-white/
+# and set "branding: mslm-white" in /etc/calamares/settings.conf.
+---
+componentName:  mslm-white
+
+welcomeStyleCalamares:   true
+welcomeExpandingLogo:    true
+windowExpanding:    normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: qss
+navigation: qss
+
+strings:
+    productName:         MSLM OS
+    shortProductName:    MSLM
+    version:             0.1
+    shortVersion:        0.1
+    versionedName:       MSLM OS 0.1
+    shortVersionedName:  MSLM 0.1
+    bootloaderEntryName: MSLM OS
+    productUrl:          https://github.com/mslm-os/MSLM-OS
+    supportUrl:          https://github.com/mslm-os/MSLM-OS/issues
+    knownIssuesUrl:     https://github.com/mslm-os/MSLM-OS/issues
+    releaseNotesUrl:     https://github.com/mslm-os/MSLM-OS/releases
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+# Colours of the step list. Calamares draws these itself and has no transparency here,
+# so the glass fill is the 55% colour already mixed over the window background.
+style:
+   sidebarBackground:    "#E6E6E6"
+   sidebarText:          "#1E1E1E"
+   sidebarTextSelect:    "#F7F7F7"
+   sidebarTextHighlight: "#1E1E1E"

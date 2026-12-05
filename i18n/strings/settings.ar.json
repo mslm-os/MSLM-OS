@@ -1,0 +1,1792 @@
+{
+ "S1": {
+  "en": "Menu",
+  "ar": "القائمة",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S2": {
+  "en": "Fri 27 Nov 13:43",
+  "ar": "الجمعة ٢٧ نوفمبر ١٣:٤٣",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S3": {
+  "en": "Settings · <page>",
+  "ar": "الإعدادات · <الصفحة>",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S4": {
+  "en": "Search settings",
+  "ar": "ابحث في الإعدادات",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S5": {
+  "en": "Page 1/3",
+  "ar": "صفحة ١/٣",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S6": {
+  "en": "Coming later · easy (status label)",
+  "ar": "قريباً",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S7": {
+  "en": "EN (language indicator in top bar)",
+  "ar": "ع",
+  "page": "Window chrome (every Settings page)"
+ },
+ "S8": {
+  "en": "Home",
+  "ar": "الرئيسية",
+  "page": "Page: Home"
+ },
+ "S9": {
+  "en": "Language & region",
+  "ar": "اللغة والمنطقة",
+  "page": "Page: Language & region"
+ },
+ "S10": {
+  "en": "LANGUAGE",
+  "ar": "اللغة",
+  "page": "Page: Language & region"
+ },
+ "S11": {
+  "en": "System language (re-login needed)",
+  "ar": "لغة النظام (تتطلب إعادة تسجيل الدخول)",
+  "page": "Page: Language & region"
+ },
+ "S12": {
+  "en": "English (US)",
+  "ar": "الإنجليزية (الولايات المتحدة)",
+  "page": "Page: Language & region"
+ },
+ "S13": {
+  "en": "Available languages",
+  "ar": "اللغات المتاحة",
+  "page": "Page: Language & region"
+ },
+ "S14": {
+  "en": "ar_EG",
+  "ar": "ar_EG",
+  "page": "Page: Language & region"
+ },
+ "S15": {
+  "en": "ar_SA",
+  "ar": "ar_SA",
+  "page": "Page: Language & region"
+ },
+ "S16": {
+  "en": "en_US",
+  "ar": "en_US",
+  "page": "Page: Language & region"
+ },
+ "S17": {
+  "en": "en_GB",
+  "ar": "en_GB",
+  "page": "Page: Language & region"
+ },
+ "S18": {
+  "en": "Time zone",
+  "ar": "المنطقة الزمنية",
+  "page": "Page: Language & region"
+ },
+ "S19": {
+  "en": "Africa/Cairo",
+  "ar": "أفريقيا/القاهرة",
+  "page": "Page: Language & region"
+ },
+ "S20": {
+  "en": "Country and formats (date, time, numbers, currency)",
+  "ar": "البلد والتنسيقات (التاريخ والوقت والأرقام والعملة)",
+  "page": "Page: Language & region"
+ },
+ "S21": {
+  "en": "Egypt",
+  "ar": "مصر",
+  "page": "Page: Language & region"
+ },
+ "S22": {
+  "en": "FORMATS",
+  "ar": "التنسيقات",
+  "page": "Page: Language & region"
+ },
+ "S23": {
+  "en": "Calendar (Hijri shown next to it)",
+  "ar": "التقويم (الهجري بجانبه)",
+  "page": "Page: Language & region"
+ },
+ "S24": {
+  "en": "Gregorian + Hijri",
+  "ar": "ميلادي + هجري",
+  "page": "Page: Language & region"
+ },
+ "S25": {
+  "en": "First day of the week",
+  "ar": "أول يوم في الأسبوع",
+  "page": "Page: Language & region"
+ },
+ "S26": {
+  "en": "Saturday",
+  "ar": "السبت",
+  "page": "Page: Language & region"
+ },
+ "S27": {
+  "en": "Clock format",
+  "ar": "نظام الساعة",
+  "page": "Page: Language & region"
+ },
+ "S28": {
+  "en": "12 h",
+  "ar": "١٢ ساعة",
+  "page": "Page: Language & region"
+ },
+ "S29": {
+  "en": "24 h",
+  "ar": "٢٤ ساعة",
+  "page": "Page: Language & region"
+ },
+ "S30": {
+  "en": "Numerals",
+  "ar": "الأرقام",
+  "page": "Page: Language & region"
+ },
+ "S31": {
+  "en": "Western 123",
+  "ar": "غربية 123",
+  "page": "Page: Language & region"
+ },
+ "S32": {
+  "en": "Eastern ١٢٣",
+  "ar": "شرقية ١٢٣",
+  "page": "Page: Language & region"
+ },
+ "S33": {
+  "en": "Currency",
+  "ar": "العملة",
+  "page": "Page: Language & region"
+ },
+ "S34": {
+  "en": "EGP",
+  "ar": "جنيه مصري",
+  "page": "Page: Language & region"
+ },
+ "S35": {
+  "en": "Measurement units",
+  "ar": "وحدات القياس",
+  "page": "Page: Language & region"
+ },
+ "S36": {
+  "en": "Metric",
+  "ar": "متري",
+  "page": "Page: Language & region"
+ },
+ "S37": {
+  "en": "LAYOUT DIRECTION",
+  "ar": "اتجاه الواجهة",
+  "page": "Page: Language & region"
+ },
+ "S38": {
+  "en": "MSLM app layout direction",
+  "ar": "اتجاه تطبيقات MSLM",
+  "page": "Page: Language & region"
+ },
+ "S39": {
+  "en": "Auto",
+  "ar": "تلقائي",
+  "page": "Page: Language & region"
+ },
+ "S40": {
+  "en": "LTR",
+  "ar": "من اليسار لليمين",
+  "page": "Page: Language & region"
+ },
+ "S41": {
+  "en": "RTL",
+  "ar": "من اليمين لليسار",
+  "page": "Page: Language & region"
+ },
+ "S42": {
+  "en": "Flip whole system RTL (not recommended)",
+  "ar": "عكس اتجاه النظام كله (غير مستحسن)",
+  "page": "Page: Language & region"
+ },
+ "S43": {
+  "en": "KEYBOARD LAYOUTS",
+  "ar": "تخطيطات لوحة المفاتيح",
+  "page": "Page: Language & region"
+ },
+ "S44": {
+  "en": "Layouts",
+  "ar": "التخطيطات",
+  "page": "Page: Language & region"
+ },
+ "S45": {
+  "en": "English, Arabic",
+  "ar": "الإنجليزية، العربية",
+  "page": "Page: Language & region"
+ },
+ "S46": {
+  "en": "Switch layout with",
+  "ar": "تبديل التخطيط بواسطة",
+  "page": "Page: Language & region"
+ },
+ "S47": {
+  "en": "Show layout indicator in the top bar",
+  "ar": "إظهار مؤشر التخطيط في الشريط العلوي",
+  "page": "Page: Language & region"
+ },
+ "S48": {
+  "en": "Spell-check language",
+  "ar": "لغة التدقيق الإملائي",
+  "page": "Page: Language & region"
+ },
+ "S49": {
+  "en": "Appearance",
+  "ar": "المظهر",
+  "page": "Page: Appearance"
+ },
+ "S50": {
+  "en": "Glass profile",
+  "ar": "نمط الزجاج",
+  "page": "Page: Appearance"
+ },
+ "S51": {
+  "en": "Full",
+  "ar": "كامل",
+  "page": "Page: Appearance"
+ },
+ "S52": {
+  "en": "Light",
+  "ar": "خفيف",
+  "page": "Page: Appearance"
+ },
+ "S53": {
+  "en": "Off",
+  "ar": "متوقف",
+  "page": "Page: Appearance"
+ },
+ "S54": {
+  "en": "Glass opacity",
+  "ar": "شفافية الزجاج",
+  "page": "Page: Appearance"
+ },
+ "S55": {
+  "en": "Glass blur strength",
+  "ar": "قوة تمويه الزجاج",
+  "page": "Page: Appearance"
+ },
+ "S56": {
+  "en": "Light or dark",
+  "ar": "فاتح أو داكن",
+  "page": "Page: Appearance"
+ },
+ "S57": {
+  "en": "Light",
+  "ar": "فاتح",
+  "page": "Page: Appearance"
+ },
+ "S58": {
+  "en": "Dark",
+  "ar": "داكن",
+  "page": "Page: Appearance"
+ },
+ "S59": {
+  "en": "Auto light / dark at Maghrib and Fajr",
+  "ar": "فاتح/داكن تلقائي عند المغرب والفجر",
+  "page": "Page: Appearance"
+ },
+ "S60": {
+  "en": "Accent colour (no blue)",
+  "ar": "لون التمييز (بدون أزرق)",
+  "page": "Page: Appearance"
+ },
+ "S61": {
+  "en": "Theme default",
+  "ar": "افتراضي السمة",
+  "page": "Page: Appearance"
+ },
+ "S62": {
+  "en": "Font size / UI scale",
+  "ar": "حجم الخط والواجهة",
+  "page": "Page: Appearance"
+ },
+ "S63": {
+  "en": "Arabic font",
+  "ar": "الخط العربي",
+  "page": "Page: Appearance"
+ },
+ "S64": {
+  "en": "Latin font",
+  "ar": "الخط اللاتيني",
+  "page": "Page: Appearance"
+ },
+ "S65": {
+  "en": "SHELL",
+  "ar": "الشريط والنوافذ",
+  "page": "Page: Appearance"
+ },
+ "S66": {
+  "en": "Icon size",
+  "ar": "حجم الأيقونات",
+  "page": "Page: Appearance"
+ },
+ "S67": {
+  "en": "Small",
+  "ar": "صغير",
+  "page": "Page: Appearance"
+ },
+ "S68": {
+  "en": "Medium",
+  "ar": "متوسط",
+  "page": "Page: Appearance"
+ },
+ "S69": {
+  "en": "Large",
+  "ar": "كبير",
+  "page": "Page: Appearance"
+ },
+ "S70": {
+  "en": "Taskbar position",
+  "ar": "موضع شريط المهام",
+  "page": "Page: Appearance"
+ },
+ "S71": {
+  "en": "Top",
+  "ar": "أعلى",
+  "page": "Page: Appearance"
+ },
+ "S72": {
+  "en": "Bottom",
+  "ar": "أسفل",
+  "page": "Page: Appearance"
+ },
+ "S73": {
+  "en": "Left",
+  "ar": "يسار",
+  "page": "Page: Appearance"
+ },
+ "S74": {
+  "en": "Right",
+  "ar": "يمين",
+  "page": "Page: Appearance"
+ },
+ "S75": {
+  "en": "Taskbar size",
+  "ar": "حجم شريط المهام",
+  "page": "Page: Appearance"
+ },
+ "S76": {
+  "en": "Window buttons side",
+  "ar": "جهة أزرار النافذة",
+  "page": "Page: Appearance"
+ },
+ "S77": {
+  "en": "Show window shadows",
+  "ar": "إظهار ظلال النوافذ",
+  "page": "Page: Appearance"
+ },
+ "S78": {
+  "en": "Corner radius",
+  "ar": "استدارة الزوايا",
+  "page": "Page: Appearance"
+ },
+ "S79": {
+  "en": "Round (14 px)",
+  "ar": "مستديرة (١٤ بكسل)",
+  "page": "Page: Appearance"
+ },
+ "S80": {
+  "en": "Per-app glass (GTK and Firefox stay opaque)",
+  "ar": "زجاج لكل تطبيق (GTK وFirefox يبقيان معتمين)",
+  "page": "Page: Appearance"
+ },
+ "S81": {
+  "en": "WALLPAPER",
+  "ar": "الخلفية",
+  "page": "Page: Appearance"
+ },
+ "S82": {
+  "en": "Change wallpaper with theme",
+  "ar": "تغيير الخلفية مع السمة",
+  "page": "Page: Appearance"
+ },
+ "S83": {
+  "en": "Fit",
+  "ar": "ملاءمة",
+  "page": "Page: Appearance"
+ },
+ "S84": {
+  "en": "Fill",
+  "ar": "ملء",
+  "page": "Page: Appearance"
+ },
+ "S85": {
+  "en": "Slideshow interval",
+  "ar": "فاصل عرض الخلفيات",
+  "page": "Page: Appearance"
+ },
+ "S86": {
+  "en": "Off",
+  "ar": "متوقف",
+  "page": "Page: Appearance"
+ },
+ "S87": {
+  "en": "Blur wallpaper behind windows",
+  "ar": "تمويه الخلفية خلف النوافذ",
+  "page": "Page: Appearance"
+ },
+ "S88": {
+  "en": "Dim wallpaper at night",
+  "ar": "تعتيم الخلفية ليلاً",
+  "page": "Page: Appearance"
+ },
+ "S89": {
+  "en": "Sound",
+  "ar": "الصوت",
+  "page": "Page: Sound"
+ },
+ "S90": {
+  "en": "SYSTEM SOUNDS",
+  "ar": "أصوات النظام",
+  "page": "Page: Sound"
+ },
+ "S91": {
+  "en": "Startup sound (off by default on laptops)",
+  "ar": "صوت بدء التشغيل (متوقف افتراضياً على الحواسيب المحمولة)",
+  "page": "Page: Sound"
+ },
+ "S92": {
+  "en": "Sound theme (needs audio design)",
+  "ar": "سمة الصوت (بانتظار تصميم الصوت)",
+  "page": "Page: Sound"
+ },
+ "S93": {
+  "en": "System sound volume",
+  "ar": "مستوى أصوات النظام",
+  "page": "Page: Sound"
+ },
+ "S94": {
+  "en": "PER EVENT",
+  "ar": "لكل حدث",
+  "page": "Page: Sound"
+ },
+ "S95": {
+  "en": "Notification",
+  "ar": "إشعار",
+  "page": "Page: Sound"
+ },
+ "S96": {
+  "en": "Message",
+  "ar": "رسالة",
+  "page": "Page: Sound"
+ },
+ "S97": {
+  "en": "Error",
+  "ar": "خطأ",
+  "page": "Page: Sound"
+ },
+ "S98": {
+  "en": "Reminder",
+  "ar": "تذكير",
+  "page": "Page: Sound"
+ },
+ "S99": {
+  "en": "Screenshot",
+  "ar": "لقطة شاشة",
+  "page": "Page: Sound"
+ },
+ "S100": {
+  "en": "Trash",
+  "ar": "سلة المهملات",
+  "page": "Page: Sound"
+ },
+ "S101": {
+  "en": "Device plugged in",
+  "ar": "توصيل جهاز",
+  "page": "Page: Sound"
+ },
+ "S102": {
+  "en": "OUTPUT AND INPUT",
+  "ar": "الإخراج والإدخال",
+  "page": "Page: Sound"
+ },
+ "S103": {
+  "en": "Master volume",
+  "ar": "مستوى الصوت العام",
+  "page": "Page: Sound"
+ },
+ "S104": {
+  "en": "Mute",
+  "ar": "كتم الصوت",
+  "page": "Page: Sound"
+ },
+ "S105": {
+  "en": "Output device",
+  "ar": "جهاز الإخراج",
+  "page": "Page: Sound"
+ },
+ "S106": {
+  "en": "Speakers",
+  "ar": "مكبرات الصوت",
+  "page": "Page: Sound"
+ },
+ "S107": {
+  "en": "Input device",
+  "ar": "جهاز الإدخال",
+  "page": "Page: Sound"
+ },
+ "S108": {
+  "en": "Built-in microphone",
+  "ar": "الميكروفون المدمج",
+  "page": "Page: Sound"
+ },
+ "S109": {
+  "en": "Input volume",
+  "ar": "مستوى الإدخال",
+  "page": "Page: Sound"
+ },
+ "S110": {
+  "en": "Volume limit",
+  "ar": "حد مستوى الصوت",
+  "page": "Page: Sound"
+ },
+ "S111": {
+  "en": "Per-app volume",
+  "ar": "مستوى الصوت لكل تطبيق",
+  "page": "Page: Sound"
+ },
+ "S112": {
+  "en": "Audio balance",
+  "ar": "توازن الصوت",
+  "page": "Page: Sound"
+ },
+ "S113": {
+  "en": "Centre",
+  "ar": "المنتصف",
+  "page": "Page: Sound"
+ },
+ "S114": {
+  "en": "Open sound settings (KDE)",
+  "ar": "فتح إعدادات الصوت (KDE)",
+  "page": "Page: Sound"
+ },
+ "S115": {
+  "en": "Open",
+  "ar": "فتح",
+  "page": "Page: Sound"
+ },
+ "S116": {
+  "en": "Test sound",
+  "ar": "اختبار الصوت",
+  "page": "Page: Sound"
+ },
+ "S117": {
+  "en": "Test",
+  "ar": "اختبار",
+  "page": "Page: Sound"
+ },
+ "S118": {
+  "en": "Prayer & Islamic",
+  "ar": "الصلاة والإسلاميات",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S119": {
+  "en": "PRAYER TIMES",
+  "ar": "أوقات الصلاة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S120": {
+  "en": "Calculation method",
+  "ar": "طريقة الحساب",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S121": {
+  "en": "Egyptian General Authority",
+  "ar": "الهيئة المصرية العامة للمساحة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S122": {
+  "en": "Asr method",
+  "ar": "حساب العصر",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S123": {
+  "en": "Shafi",
+  "ar": "شافعي",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S124": {
+  "en": "Hanafi",
+  "ar": "حنفي",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S125": {
+  "en": "City and country (follows Welcome choice)",
+  "ar": "المدينة والبلد (حسب اختيار الترحيب)",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S126": {
+  "en": "Cairo, Egypt",
+  "ar": "القاهرة، مصر",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S127": {
+  "en": "Manual adjustment (minutes per prayer)",
+  "ar": "تعديل يدوي (بالدقائق لكل صلاة)",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S128": {
+  "en": "0 min",
+  "ar": "٠ دقيقة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S129": {
+  "en": "High latitude rule",
+  "ar": "قاعدة خطوط العرض العالية",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S130": {
+  "en": "Middle of the night",
+  "ar": "منتصف الليل",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S131": {
+  "en": "ADHAN",
+  "ar": "الأذان",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S132": {
+  "en": "Prayers with adhan",
+  "ar": "الصلوات بأذان",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S133": {
+  "en": "All five",
+  "ar": "الصلوات الخمس",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S134": {
+  "en": "Adhan sound",
+  "ar": "صوت الأذان",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S135": {
+  "en": "Makkah",
+  "ar": "مكة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S136": {
+  "en": "Fajr adhan sound",
+  "ar": "أذان الفجر",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S137": {
+  "en": "Madinah",
+  "ar": "المدينة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S138": {
+  "en": "Adhan volume",
+  "ar": "مستوى صوت الأذان",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S139": {
+  "en": "Reminder before each prayer",
+  "ar": "تذكير قبل كل صلاة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S140": {
+  "en": "10 min",
+  "ar": "١٠ دقائق",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S141": {
+  "en": "Quiet time after adhan (Do not disturb 10 min)",
+  "ar": "هدوء بعد الأذان (عدم الإزعاج ١٠ دقائق)",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S142": {
+  "en": "Show next prayer on the top bar",
+  "ar": "إظهار الصلاة التالية في الشريط العلوي",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S143": {
+  "en": "QIBLA, QURAN, ADHKAR",
+  "ar": "القبلة والقرآن والأذكار",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S144": {
+  "en": "Qibla distance unit",
+  "ar": "وحدة مسافة القبلة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S145": {
+  "en": "km",
+  "ar": "كم",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S146": {
+  "en": "miles",
+  "ar": "ميل",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S147": {
+  "en": "Quran font size",
+  "ar": "حجم خط القرآن",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S148": {
+  "en": "Quran translation",
+  "ar": "ترجمة القرآن",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S149": {
+  "en": "Remember last read position",
+  "ar": "تذكر آخر موضع قراءة",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S150": {
+  "en": "Adhkar counter sound",
+  "ar": "صوت عداد الأذكار",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S151": {
+  "en": "Morning and evening adhkar reminders",
+  "ar": "تذكير أذكار الصباح والمساء",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S152": {
+  "en": "Hijri date adjustment",
+  "ar": "تعديل التاريخ الهجري",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S153": {
+  "en": "0 days",
+  "ar": "٠ يوم",
+  "page": "Page: Prayer & Islamic"
+ },
+ "S154": {
+  "en": "Display",
+  "ar": "الشاشة",
+  "page": "Page: Display"
+ },
+ "S155": {
+  "en": "Resolution",
+  "ar": "الدقة",
+  "page": "Page: Display"
+ },
+ "S156": {
+  "en": "Scale",
+  "ar": "التحجيم",
+  "page": "Page: Display"
+ },
+ "S157": {
+  "en": "100%",
+  "ar": "١٠٠٪",
+  "page": "Page: Display"
+ },
+ "S158": {
+  "en": "Refresh rate",
+  "ar": "معدل التحديث",
+  "page": "Page: Display"
+ },
+ "S159": {
+  "en": "60 Hz",
+  "ar": "٦٠ هرتز",
+  "page": "Page: Display"
+ },
+ "S160": {
+  "en": "Orientation",
+  "ar": "اتجاه الشاشة",
+  "page": "Page: Display"
+ },
+ "S161": {
+  "en": "Landscape",
+  "ar": "أفقي",
+  "page": "Page: Display"
+ },
+ "S162": {
+  "en": "Portrait",
+  "ar": "عمودي",
+  "page": "Page: Display"
+ },
+ "S163": {
+  "en": "Brightness",
+  "ar": "السطوع",
+  "page": "Page: Display"
+ },
+ "S164": {
+  "en": "Auto brightness",
+  "ar": "سطوع تلقائي",
+  "page": "Page: Display"
+ },
+ "S165": {
+  "en": "Colour profile",
+  "ar": "ملف الألوان",
+  "page": "Page: Display"
+ },
+ "S166": {
+  "en": "HDR",
+  "ar": "HDR",
+  "page": "Page: Display"
+ },
+ "S167": {
+  "en": "NIGHT LIGHT",
+  "ar": "الإضاءة الليلية",
+  "page": "Page: Display"
+ },
+ "S168": {
+  "en": "Night light (warm colours at night)",
+  "ar": "الإضاءة الليلية (ألوان دافئة ليلاً)",
+  "page": "Page: Display"
+ },
+ "S169": {
+  "en": "Night colour temperature",
+  "ar": "درجة حرارة اللون ليلاً",
+  "page": "Page: Display"
+ },
+ "S170": {
+  "en": "Schedule",
+  "ar": "الجدول",
+  "page": "Page: Display"
+ },
+ "S171": {
+  "en": "Maghrib to Fajr",
+  "ar": "المغرب إلى الفجر",
+  "page": "Page: Display"
+ },
+ "S172": {
+  "en": "MULTIPLE SCREENS",
+  "ar": "شاشات متعددة",
+  "page": "Page: Display"
+ },
+ "S173": {
+  "en": "Mirror",
+  "ar": "نسخ الشاشة (مرآة)",
+  "page": "Page: Display"
+ },
+ "S174": {
+  "en": "Extend",
+  "ar": "توسيع",
+  "page": "Page: Display"
+ },
+ "S175": {
+  "en": "Single",
+  "ar": "شاشة واحدة",
+  "page": "Page: Display"
+ },
+ "S176": {
+  "en": "Primary screen",
+  "ar": "الشاشة الرئيسية",
+  "page": "Page: Display"
+ },
+ "S177": {
+  "en": "Screen edge hot corners",
+  "ar": "زوايا الشاشة التفاعلية",
+  "page": "Page: Display"
+ },
+ "S178": {
+  "en": "Show screen identification on change",
+  "ar": "إظهار رقم الشاشة عند التغيير",
+  "page": "Page: Display"
+ },
+ "S179": {
+  "en": "Power",
+  "ar": "الطاقة",
+  "page": "Page: Power"
+ },
+ "S180": {
+  "en": "POWER MODE",
+  "ar": "وضع الطاقة",
+  "page": "Page: Power"
+ },
+ "S181": {
+  "en": "Power profile",
+  "ar": "ملف الطاقة",
+  "page": "Page: Power"
+ },
+ "S182": {
+  "en": "Power saver",
+  "ar": "توفير الطاقة",
+  "page": "Page: Power"
+ },
+ "S183": {
+  "en": "Balanced",
+  "ar": "متوازن",
+  "page": "Page: Power"
+ },
+ "S184": {
+  "en": "Performance",
+  "ar": "الأداء",
+  "page": "Page: Power"
+ },
+ "S185": {
+  "en": "Switch to Power saver when idle",
+  "ar": "التبديل إلى توفير الطاقة عند الخمول",
+  "page": "Page: Power"
+ },
+ "S186": {
+  "en": "SCREEN AND SLEEP",
+  "ar": "الشاشة والسكون",
+  "page": "Page: Power"
+ },
+ "S187": {
+  "en": "Turn screen off after",
+  "ar": "إطفاء الشاشة بعد",
+  "page": "Page: Power"
+ },
+ "S188": {
+  "en": "Suspend after",
+  "ar": "السكون بعد",
+  "page": "Page: Power"
+ },
+ "S189": {
+  "en": "30 min",
+  "ar": "٣٠ دقيقة",
+  "page": "Page: Power"
+ },
+ "S190": {
+  "en": "Hibernate after",
+  "ar": "الإسبات بعد",
+  "page": "Page: Power"
+ },
+ "S191": {
+  "en": "Never",
+  "ar": "أبداً",
+  "page": "Page: Power"
+ },
+ "S192": {
+  "en": "Dim screen before turning off",
+  "ar": "تعتيم الشاشة قبل الإطفاء",
+  "page": "Page: Power"
+ },
+ "S193": {
+  "en": "Lock screen on wake",
+  "ar": "قفل الشاشة عند الاستيقاظ",
+  "page": "Page: Power"
+ },
+ "S194": {
+  "en": "Lid close action",
+  "ar": "إجراء إغلاق الغطاء",
+  "page": "Page: Power"
+ },
+ "S195": {
+  "en": "Suspend",
+  "ar": "سكون",
+  "page": "Page: Power"
+ },
+ "S196": {
+  "en": "POWER BUTTON",
+  "ar": "زر الطاقة",
+  "page": "Page: Power"
+ },
+ "S197": {
+  "en": "Power button action",
+  "ar": "إجراء زر الطاقة",
+  "page": "Page: Power"
+ },
+ "S198": {
+  "en": "Ask",
+  "ar": "اسألني",
+  "page": "Page: Power"
+ },
+ "S199": {
+  "en": "Confirm before shutdown or restart",
+  "ar": "تأكيد قبل الإيقاف أو إعادة التشغيل",
+  "page": "Page: Power"
+ },
+ "S200": {
+  "en": "Prevent sleep during downloads",
+  "ar": "منع السكون أثناء التنزيل",
+  "page": "Page: Power"
+ },
+ "S201": {
+  "en": "Wake on keyboard or mouse",
+  "ar": "الاستيقاظ بلوحة المفاتيح أو الفأرة",
+  "page": "Page: Power"
+ },
+ "S202": {
+  "en": "SESSION",
+  "ar": "الجلسة",
+  "page": "Page: Power"
+ },
+ "S203": {
+  "en": "Log out",
+  "ar": "تسجيل الخروج",
+  "page": "Page: Power"
+ },
+ "S204": {
+  "en": "Log out",
+  "ar": "خروج",
+  "page": "Page: Power"
+ },
+ "S205": {
+  "en": "Restart",
+  "ar": "إعادة التشغيل",
+  "page": "Page: Power"
+ },
+ "S206": {
+  "en": "Restart",
+  "ar": "إعادة التشغيل",
+  "page": "Page: Power"
+ },
+ "S207": {
+  "en": "Shut down",
+  "ar": "إيقاف التشغيل",
+  "page": "Page: Power"
+ },
+ "S208": {
+  "en": "Shut down",
+  "ar": "إيقاف",
+  "page": "Page: Power"
+ },
+ "S209": {
+  "en": "Network & sharing",
+  "ar": "الشبكة والمشاركة",
+  "page": "Page: Network & sharing"
+ },
+ "S210": {
+  "en": "CONNECTIONS",
+  "ar": "الاتصالات",
+  "page": "Page: Network & sharing"
+ },
+ "S211": {
+  "en": "Wi-Fi",
+  "ar": "واي فاي",
+  "page": "Page: Network & sharing"
+ },
+ "S212": {
+  "en": "Ethernet",
+  "ar": "إيثرنت",
+  "page": "Page: Network & sharing"
+ },
+ "S213": {
+  "en": "Not connected",
+  "ar": "غير متصل",
+  "page": "Page: Network & sharing"
+ },
+ "S214": {
+  "en": "Hotspot",
+  "ar": "نقطة اتصال",
+  "page": "Page: Network & sharing"
+ },
+ "S215": {
+  "en": "VPN",
+  "ar": "VPN",
+  "page": "Page: Network & sharing"
+ },
+ "S216": {
+  "en": "Proxy",
+  "ar": "خادم وكيل (Proxy)",
+  "page": "Page: Network & sharing"
+ },
+ "S217": {
+  "en": "Airplane mode",
+  "ar": "وضع الطيران",
+  "page": "Page: Network & sharing"
+ },
+ "S218": {
+  "en": "Open network settings (KDE)",
+  "ar": "فتح إعدادات الشبكة (KDE)",
+  "page": "Page: Network & sharing"
+ },
+ "S219": {
+  "en": "BLUETOOTH",
+  "ar": "بلوتوث",
+  "page": "Page: Network & sharing"
+ },
+ "S220": {
+  "en": "Paired devices",
+  "ar": "الأجهزة المقترنة",
+  "page": "Page: Network & sharing"
+ },
+ "S221": {
+  "en": "2 devices",
+  "ar": "جهازان",
+  "page": "Page: Network & sharing"
+ },
+ "S222": {
+  "en": "Add device",
+  "ar": "إضافة جهاز",
+  "page": "Page: Network & sharing"
+ },
+ "S223": {
+  "en": "Scan",
+  "ar": "بحث عن أجهزة",
+  "page": "Page: Network & sharing"
+ },
+ "S224": {
+  "en": "Visible to other devices",
+  "ar": "مرئي للأجهزة الأخرى",
+  "page": "Page: Network & sharing"
+ },
+ "S225": {
+  "en": "NAME AND SECURITY",
+  "ar": "الاسم والأمان",
+  "page": "Page: Network & sharing"
+ },
+ "S226": {
+  "en": "Computer name",
+  "ar": "اسم الجهاز",
+  "page": "Page: Network & sharing"
+ },
+ "S227": {
+  "en": "Firewall (with a clear message)",
+  "ar": "جدار الحماية (برسالة واضحة)",
+  "page": "Page: Network & sharing"
+ },
+ "S228": {
+  "en": "Automatic DNS",
+  "ar": "DNS تلقائي",
+  "page": "Page: Network & sharing"
+ },
+ "S229": {
+  "en": "Wake-on-LAN",
+  "ar": "التشغيل عبر الشبكة",
+  "page": "Page: Network & sharing"
+ },
+ "S230": {
+  "en": "Metered connection",
+  "ar": "اتصال محدود البيانات",
+  "page": "Page: Network & sharing"
+ },
+ "S231": {
+  "en": "Notifications & focus",
+  "ar": "الإشعارات والتركيز",
+  "page": "Page: Notifications & focus"
+ },
+ "S232": {
+  "en": "DO NOT DISTURB",
+  "ar": "عدم الإزعاج",
+  "page": "Page: Notifications & focus"
+ },
+ "S233": {
+  "en": "Schedule (including prayer times)",
+  "ar": "الجدول (بما في ذلك أوقات الصلاة)",
+  "page": "Page: Notifications & focus"
+ },
+ "S234": {
+  "en": "Turn on during full-screen apps",
+  "ar": "التشغيل أثناء استخدام تطبيق بملء الشاشة",
+  "page": "Page: Notifications & focus"
+ },
+ "S235": {
+  "en": "Allow urgent notifications",
+  "ar": "السماح بالإشعارات العاجلة",
+  "page": "Page: Notifications & focus"
+ },
+ "S236": {
+  "en": "POPUPS",
+  "ar": "النوافذ المنبثقة",
+  "page": "Page: Notifications & focus"
+ },
+ "S237": {
+  "en": "Popup position",
+  "ar": "موضع الإشعارات",
+  "page": "Page: Notifications & focus"
+ },
+ "S238": {
+  "en": "Top right",
+  "ar": "أعلى اليمين",
+  "page": "Page: Notifications & focus"
+ },
+ "S239": {
+  "en": "Time on screen",
+  "ar": "مدة الظهور",
+  "page": "Page: Notifications & focus"
+ },
+ "S240": {
+  "en": "5 s",
+  "ar": "٥ ث",
+  "page": "Page: Notifications & focus"
+ },
+ "S241": {
+  "en": "Pause when hovering",
+  "ar": "إيقاف مؤقت عند تمرير المؤشر",
+  "page": "Page: Notifications & focus"
+ },
+ "S242": {
+  "en": "Show on lock screen",
+  "ar": "إظهار في شاشة القفل",
+  "page": "Page: Notifications & focus"
+ },
+ "S243": {
+  "en": "Hide message content on lock screen",
+  "ar": "إخفاء المحتوى في شاشة القفل",
+  "page": "Page: Notifications & focus"
+ },
+ "S244": {
+  "en": "PER APP",
+  "ar": "لكل تطبيق",
+  "page": "Page: Notifications & focus"
+ },
+ "S245": {
+  "en": "App notifications",
+  "ar": "إشعارات التطبيقات",
+  "page": "Page: Notifications & focus"
+ },
+ "S246": {
+  "en": "12 apps",
+  "ar": "١٢ تطبيقاً",
+  "page": "Page: Notifications & focus"
+ },
+ "S247": {
+  "en": "Show badges on app icons",
+  "ar": "إظهار الشارات على الأيقونات",
+  "page": "Page: Notifications & focus"
+ },
+ "S248": {
+  "en": "Notification history",
+  "ar": "سجل الإشعارات",
+  "page": "Page: Notifications & focus"
+ },
+ "S249": {
+  "en": "Clear history",
+  "ar": "مسح السجل",
+  "page": "Page: Notifications & focus"
+ },
+ "S250": {
+  "en": "Clear",
+  "ar": "مسح",
+  "page": "Page: Notifications & focus"
+ },
+ "S251": {
+  "en": "Apps & storage",
+  "ar": "التطبيقات والتخزين",
+  "page": "Page: Apps & storage"
+ },
+ "S252": {
+  "en": "DEFAULT APPS",
+  "ar": "التطبيقات الافتراضية",
+  "page": "Page: Apps & storage"
+ },
+ "S253": {
+  "en": "Browser",
+  "ar": "المتصفح",
+  "page": "Page: Apps & storage"
+ },
+ "S254": {
+  "en": "Mail",
+  "ar": "البريد",
+  "page": "Page: Apps & storage"
+ },
+ "S255": {
+  "en": "Files",
+  "ar": "الملفات",
+  "page": "Page: Apps & storage"
+ },
+ "S256": {
+  "en": "Media player",
+  "ar": "مشغل الوسائط",
+  "page": "Page: Apps & storage"
+ },
+ "S257": {
+  "en": "Terminal",
+  "ar": "الطرفية",
+  "page": "Page: Apps & storage"
+ },
+ "S258": {
+  "en": "APP STORE",
+  "ar": "متجر التطبيقات",
+  "page": "Page: Apps & storage"
+ },
+ "S259": {
+  "en": "Flatpak auto-update",
+  "ar": "تحديث Flatpak تلقائياً",
+  "page": "Page: Apps & storage"
+ },
+ "S260": {
+  "en": "Check for app updates",
+  "ar": "البحث عن تحديثات التطبيقات",
+  "page": "Page: Apps & storage"
+ },
+ "S261": {
+  "en": "Installed apps (size and remove)",
+  "ar": "التطبيقات المثبتة (الحجم والإزالة)",
+  "page": "Page: Apps & storage"
+ },
+ "S262": {
+  "en": "48 apps",
+  "ar": "٤٨ تطبيقاً",
+  "page": "Page: Apps & storage"
+ },
+ "S263": {
+  "en": "STARTUP",
+  "ar": "بدء التشغيل",
+  "page": "Page: Apps & storage"
+ },
+ "S264": {
+  "en": "Startup apps",
+  "ar": "تطبيقات البدء",
+  "page": "Page: Apps & storage"
+ },
+ "S265": {
+  "en": "Manage",
+  "ar": "إدارة",
+  "page": "Page: Apps & storage"
+ },
+ "S266": {
+  "en": "Restore previous session",
+  "ar": "استعادة الجلسة السابقة",
+  "page": "Page: Apps & storage"
+ },
+ "S267": {
+  "en": "STORAGE",
+  "ar": "التخزين",
+  "page": "Page: Apps & storage"
+ },
+ "S268": {
+  "en": "Disk usage",
+  "ar": "استخدام القرص",
+  "page": "Page: Apps & storage"
+ },
+ "S269": {
+  "en": "112 of 256 GB",
+  "ar": "١١٢ من ٢٥٦ جيجابايت",
+  "page": "Page: Apps & storage"
+ },
+ "S270": {
+  "en": "Clean up (cache, trash)",
+  "ar": "تنظيف (الذاكرة المؤقتة والمهملات)",
+  "page": "Page: Apps & storage"
+ },
+ "S271": {
+  "en": "Clean up",
+  "ar": "تنظيف",
+  "page": "Page: Apps & storage"
+ },
+ "S272": {
+  "en": "Empty trash after 30 days",
+  "ar": "إفراغ المهملات بعد ٣٠ يوماً",
+  "page": "Page: Apps & storage"
+ },
+ "S273": {
+  "en": "File associations",
+  "ar": "ارتباطات الملفات",
+  "page": "Page: Apps & storage"
+ },
+ "S274": {
+  "en": "Privacy & security",
+  "ar": "الخصوصية والأمان",
+  "page": "Page: Privacy & security"
+ },
+ "S275": {
+  "en": "SCREEN LOCK",
+  "ar": "قفل الشاشة",
+  "page": "Page: Privacy & security"
+ },
+ "S276": {
+  "en": "Lock screen after",
+  "ar": "قفل الشاشة بعد",
+  "page": "Page: Privacy & security"
+ },
+ "S277": {
+  "en": "5 min",
+  "ar": "٥ دقائق",
+  "page": "Page: Privacy & security"
+ },
+ "S278": {
+  "en": "Lock on sleep",
+  "ar": "القفل عند السكون",
+  "page": "Page: Privacy & security"
+ },
+ "S279": {
+  "en": "Require password after lock",
+  "ar": "طلب كلمة المرور بعد القفل",
+  "page": "Page: Privacy & security"
+ },
+ "S280": {
+  "en": "Change password",
+  "ar": "تغيير كلمة المرور",
+  "page": "Page: Privacy & security"
+ },
+ "S281": {
+  "en": "Change",
+  "ar": "تغيير",
+  "page": "Page: Privacy & security"
+ },
+ "S282": {
+  "en": "DATA AND PERMISSIONS",
+  "ar": "البيانات والأذونات",
+  "page": "Page: Privacy & security"
+ },
+ "S283": {
+  "en": "Disk encryption (read only)",
+  "ar": "تشفير القرص (للقراءة فقط)",
+  "page": "Page: Privacy & security"
+ },
+ "S284": {
+  "en": "App permissions (Flatpak)",
+  "ar": "أذونات التطبيقات (Flatpak)",
+  "page": "Page: Privacy & security"
+ },
+ "S285": {
+  "en": "Clear recent files",
+  "ar": "مسح الملفات الأخيرة",
+  "page": "Page: Privacy & security"
+ },
+ "S286": {
+  "en": "Remember recent files",
+  "ar": "تذكر الملفات الأخيرة",
+  "page": "Page: Privacy & security"
+ },
+ "S287": {
+  "en": "DEVICE ACCESS",
+  "ar": "الوصول للأجهزة",
+  "page": "Page: Privacy & security"
+ },
+ "S288": {
+  "en": "Location (off; prayer times use the chosen city)",
+  "ar": "الموقع (متوقف؛ الصلاة حسب المدينة)",
+  "page": "Page: Privacy & security"
+ },
+ "S289": {
+  "en": "Camera access",
+  "ar": "الوصول للكاميرا",
+  "page": "Page: Privacy & security"
+ },
+ "S290": {
+  "en": "Microphone access",
+  "ar": "الوصول للميكروفون",
+  "page": "Page: Privacy & security"
+ },
+ "S291": {
+  "en": "Screen recording permission",
+  "ar": "إذن تسجيل الشاشة",
+  "page": "Page: Privacy & security"
+ },
+ "S292": {
+  "en": "Usage diagnostics",
+  "ar": "تشخيصات الاستخدام",
+  "page": "Page: Privacy & security"
+ },
+ "S293": {
+  "en": "USB device approval",
+  "ar": "الموافقة على أجهزة USB",
+  "page": "Page: Privacy & security"
+ },
+ "S294": {
+  "en": "Input & accessibility",
+  "ar": "الإدخال وإمكانية الوصول",
+  "page": "Page: Input & accessibility"
+ },
+ "S295": {
+  "en": "MOUSE AND TOUCHPAD",
+  "ar": "الفأرة ولوحة اللمس",
+  "page": "Page: Input & accessibility"
+ },
+ "S296": {
+  "en": "Pointer speed",
+  "ar": "سرعة المؤشر",
+  "page": "Page: Input & accessibility"
+ },
+ "S297": {
+  "en": "Natural scrolling",
+  "ar": "التمرير الطبيعي",
+  "page": "Page: Input & accessibility"
+ },
+ "S298": {
+  "en": "Tap to click",
+  "ar": "النقر باللمس",
+  "page": "Page: Input & accessibility"
+ },
+ "S299": {
+  "en": "Primary button",
+  "ar": "الزر الأساسي",
+  "page": "Page: Input & accessibility"
+ },
+ "S300": {
+  "en": "Double-click speed",
+  "ar": "سرعة النقر المزدوج",
+  "page": "Page: Input & accessibility"
+ },
+ "S301": {
+  "en": "Medium",
+  "ar": "متوسطة",
+  "page": "Page: Input & accessibility"
+ },
+ "S302": {
+  "en": "KEYBOARD",
+  "ar": "لوحة المفاتيح",
+  "page": "Page: Input & accessibility"
+ },
+ "S303": {
+  "en": "Key repeat delay",
+  "ar": "مهلة تكرار المفتاح",
+  "page": "Page: Input & accessibility"
+ },
+ "S304": {
+  "en": "Key repeat rate",
+  "ar": "معدل تكرار المفتاح",
+  "page": "Page: Input & accessibility"
+ },
+ "S305": {
+  "en": "Shortcuts",
+  "ar": "الاختصارات",
+  "page": "Page: Input & accessibility"
+ },
+ "S306": {
+  "en": "Num Lock on startup",
+  "ar": "تشغيل Num Lock عند البدء",
+  "page": "Page: Input & accessibility"
+ },
+ "S307": {
+  "en": "ACCESSIBILITY",
+  "ar": "إمكانية الوصول",
+  "page": "Page: Input & accessibility"
+ },
+ "S308": {
+  "en": "Large text",
+  "ar": "نص كبير",
+  "page": "Page: Input & accessibility"
+ },
+ "S309": {
+  "en": "High contrast",
+  "ar": "تباين عالٍ",
+  "page": "Page: Input & accessibility"
+ },
+ "S310": {
+  "en": "Reduce motion",
+  "ar": "تقليل الحركة",
+  "page": "Page: Input & accessibility"
+ },
+ "S311": {
+  "en": "Screen reader",
+  "ar": "قارئ الشاشة",
+  "page": "Page: Input & accessibility"
+ },
+ "S312": {
+  "en": "Magnifier",
+  "ar": "المكبّر",
+  "page": "Page: Input & accessibility"
+ },
+ "S313": {
+  "en": "On-screen keyboard",
+  "ar": "لوحة المفاتيح على الشاشة",
+  "page": "Page: Input & accessibility"
+ },
+ "S314": {
+  "en": "Large cursor",
+  "ar": "مؤشر كبير",
+  "page": "Page: Input & accessibility"
+ },
+ "S315": {
+  "en": "Sticky keys",
+  "ar": "المفاتيح اللاصقة",
+  "page": "Page: Input & accessibility"
+ },
+ "S316": {
+  "en": "Visual bell",
+  "ar": "تنبيه مرئي",
+  "page": "Page: Input & accessibility"
+ },
+ "S317": {
+  "en": "Users & system",
+  "ar": "المستخدمون والنظام",
+  "page": "Page: Users & system"
+ },
+ "S318": {
+  "en": "USERS",
+  "ar": "المستخدمون",
+  "page": "Page: Users & system"
+ },
+ "S319": {
+  "en": "Current user",
+  "ar": "المستخدم الحالي",
+  "page": "Page: Users & system"
+ },
+ "S320": {
+  "en": "Change avatar",
+  "ar": "تغيير الصورة الرمزية",
+  "page": "Page: Users & system"
+ },
+ "S321": {
+  "en": "Add or remove users",
+  "ar": "إضافة أو إزالة مستخدمين",
+  "page": "Page: Users & system"
+ },
+ "S322": {
+  "en": "Automatic login",
+  "ar": "دخول تلقائي",
+  "page": "Page: Users & system"
+ },
+ "S323": {
+  "en": "DATE AND TIME",
+  "ar": "التاريخ والوقت",
+  "page": "Page: Users & system"
+ },
+ "S324": {
+  "en": "Set date and time from the network",
+  "ar": "ضبط التاريخ والوقت من الشبكة",
+  "page": "Page: Users & system"
+ },
+ "S325": {
+  "en": "Time server",
+  "ar": "خادم الوقت",
+  "page": "Page: Users & system"
+ },
+ "S326": {
+  "en": "UPDATES AND BACKUP",
+  "ar": "التحديثات والنسخ الاحتياطي",
+  "page": "Page: Users & system"
+ },
+ "S327": {
+  "en": "System updates (clear summary)",
+  "ar": "تحديثات النظام (ملخص واضح)",
+  "page": "Page: Users & system"
+ },
+ "S328": {
+  "en": "Automatic update check",
+  "ar": "فحص التحديثات تلقائياً",
+  "page": "Page: Users & system"
+ },
+ "S329": {
+  "en": "Back up MSLM settings to a file",
+  "ar": "نسخ احتياطي لإعدادات MSLM إلى ملف",
+  "page": "Page: Users & system"
+ },
+ "S330": {
+  "en": "Back up",
+  "ar": "نسخ احتياطي",
+  "page": "Page: Users & system"
+ },
+ "S331": {
+  "en": "Restore settings from a file",
+  "ar": "استعادة الإعدادات من ملف",
+  "page": "Page: Users & system"
+ },
+ "S332": {
+  "en": "Restore",
+  "ar": "استعادة",
+  "page": "Page: Users & system"
+ },
+ "S333": {
+  "en": "Reset Welcome (show first boot again)",
+  "ar": "إعادة الترحيب (إظهار أول تشغيل مجدداً)",
+  "page": "Page: Users & system"
+ },
+ "S334": {
+  "en": "ABOUT",
+  "ar": "حول النظام",
+  "page": "Page: Users & system"
+ },
+ "S335": {
+  "en": "MSLM OS version",
+  "ar": "إصدار MSLM OS",
+  "page": "Page: Users & system"
+ },
+ "S336": {
+  "en": "0.1 (preview)",
+  "ar": "٠٫١ (معاينة)",
+  "page": "Page: Users & system"
+ },
+ "S337": {
+  "en": "Desktop",
+  "ar": "سطح المكتب",
+  "page": "Page: Users & system"
+ },
+ "S338": {
+  "en": "Hardware summary",
+  "ar": "ملخص العتاد",
+  "page": "Page: Users & system"
+ },
+ "S339": {
+  "en": "8 GB RAM, 4 cores",
+  "ar": "٨ جيجابايت، ٤ أنوية",
+  "page": "Page: Users & system"
+ },
+ "S340": {
+  "en": "Credits and licences",
+  "ar": "الشكر والتراخيص",
+  "page": "Page: Users & system"
+ },
+ "S341": {
+  "en": "View",
+  "ar": "عرض",
+  "page": "Page: Users & system"
+ },
+ "S342": {
+  "en": "Animation",
+  "ar": "الحركة",
+  "page": "Page: Animation"
+ },
+ "S343": {
+  "en": "Full",
+  "ar": "كاملة",
+  "page": "Page: Animation"
+ },
+ "S344": {
+  "en": "Reduced",
+  "ar": "مخفّفة",
+  "page": "Page: Animation"
+ },
+ "S345": {
+  "en": "Off",
+  "ar": "متوقفة",
+  "page": "Page: Animation"
+ },
+ "S346": {
+  "en": "Speed",
+  "ar": "السرعة",
+  "page": "Page: Animation"
+ },
+ "S347": {
+  "en": "Slow",
+  "ar": "بطيء",
+  "page": "Page: Animation"
+ },
+ "S348": {
+  "en": "Normal",
+  "ar": "عادي",
+  "page": "Page: Animation"
+ },
+ "S349": {
+  "en": "Fast",
+  "ar": "سريع",
+  "page": "Page: Animation"
+ },
+ "S350": {
+  "en": "Window open / close effects",
+  "ar": "تأثيرات فتح/إغلاق النوافذ",
+  "page": "Page: Animation"
+ },
+ "S351": {
+  "en": "Minimize effect",
+  "ar": "تأثير التصغير",
+  "page": "Page: Animation"
+ },
+ "S352": {
+  "en": "Menu and dropdown effects",
+  "ar": "تأثيرات القوائم",
+  "page": "Page: Animation"
+ },
+ "S353": {
+  "en": "Notification popup slide",
+  "ar": "انزلاق الإشعارات",
+  "page": "Page: Animation"
+ },
+ "S354": {
+  "en": "Theme cross-fade",
+  "ar": "تلاشي تبديل السمة",
+  "page": "Page: Animation"
+ },
+ "S355": {
+  "en": "Welcome back overlay (3 s)",
+  "ar": "شاشة مرحباً بعودتك (٣ ث)",
+  "page": "Page: Animation"
+ },
+ "S356": {
+  "en": "Login and lock transitions",
+  "ar": "انتقالات الدخول والقفل",
+  "page": "Page: Animation"
+ },
+ "S357": {
+  "en": "Wobbly or fancy effects",
+  "ar": "نوافذ مهتزة وتأثيرات إضافية",
+  "page": "Page: Animation"
+ },
+ "S358": {
+  "en": "Custom curves beyond KWin effects",
+  "ar": "منحنيات مخصصة خارج KWin",
+  "page": "Page: Animation"
+ }
+}

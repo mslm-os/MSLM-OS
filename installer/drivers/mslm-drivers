@@ -1,0 +1,41 @@
+#!/bin/bash
+# mslm-drivers: choose and install GPU/Wi-Fi driver packages from the Arch repos. Original, CC0.
+#   mslm-drivers plan    print the package list (one per line); reasons go to stderr
+#   mslm-drivers apply   plan, then pacman -S --needed. Never fails the install: errors go to the log and exit 0.
+# Input: mslm-hwcheck (JSON lines). Override with MSLM_HWCHECK=/path/to/script for tests.
+# Policy: only packages from Arch core/extra. Proprietary-licence blobs that cannot be freely shipped
+# (broadcom-wl-dkms, licence "custom") are never installed here; the hint is shown to the user instead.
+HW=${MSLM_HWCHECK:-/usr/bin/mslm-hwcheck}
+LOG=/var/log/mslm-drivers.log
+cmd=${1:-plan}
+hw=$("$HW" 2>/dev/null)
+field(){ printf '%s\n' "$hw" | sed -n "s/^{\"$1\":\"\(.*\)\"}$/\1/p" | head -1; }
+gpu=$(field gpu); wifi=$(field wifi_hardware)
+pk=(); why(){ echo "mslm-drivers: $*" >&2; }
+add(){ pk+=("$@"); }
+case "$gpu" in
+ *NVIDIA*)
+   # Open kernel modules (Turing and newer). Older NVIDIA cards fall back to the open nouveau driver in mesa.
+   k=linux; command -v pacman >/dev/null && ! pacman -Q linux >/dev/null 2>&1 && k=$(pacman -Qq 2>/dev/null | grep -E '^linux(-lts|-zen|-hardened)?$' | head -1)
+   if pacman -Q "$k" >/dev/null 2>&1 && [ "$k" = linux ]; then add nvidia-open nvidia-utils; why "NVIDIA GPU: nvidia-open (prebuilt for the linux kernel)"
+   else add nvidia-open-dkms nvidia-utils "${k:-linux}-headers"; why "NVIDIA GPU: nvidia-open-dkms for kernel ${k:-linux}"; fi
+   why "note: nvidia-utils uses the NVIDIA driver licence; the build team must confirm shipping it on the ISO. Default here: install online from the repos only." ;;
+ *AMD*|*ATI*) add mesa vulkan-radeon; why "AMD GPU: mesa + vulkan-radeon" ;;
+ *Intel*) add mesa vulkan-intel intel-media-driver; why "Intel GPU: mesa + vulkan-intel + intel-media-driver" ;;
+ *) add mesa; why "GPU unknown: mesa only" ;;
+esac
+case "$wifi" in
+ *Broadcom*) add linux-firmware-broadcom; why "Broadcom Wi-Fi: firmware for brcmfmac chips only. Older chips need broadcom-wl-dkms (custom licence), NOT installed automatically." ;;
+ *Realtek*) add linux-firmware-realtek; why "Realtek Wi-Fi: linux-firmware-realtek" ;;
+ *Intel*|*Atheros*|*Qualcomm*|*MediaTek*|*Ralink*) add linux-firmware; why "Wi-Fi chip family covered by linux-firmware" ;;
+esac
+add wireless-regdb networkmanager
+mapfile -t pk < <(printf '%s\n' "${pk[@]}" | awk '!s[$0]++')
+case "$cmd" in
+ plan) printf '%s\n' "${pk[@]}" ;;
+ apply)
+   mkdir -p /var/log 2>/dev/null
+   { date -Is; echo "packages: ${pk[*]}"; pacman -S --needed --noconfirm "${pk[@]}"; echo "pacman exit $?"; } >> "$LOG" 2>&1
+   exit 0 ;;
+ *) echo "usage: mslm-drivers plan|apply" >&2; exit 2 ;;
+esac

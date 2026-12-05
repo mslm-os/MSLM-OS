@@ -1,0 +1,7 @@
+# Only for the live ISO build (archiso)
+# One package per line. Every name was found on archlinux.org (core/extra) on 2026-11-27.
+archiso
+mkinitcpio-archiso
+squashfs-tools
+syslinux
+memtest86+

@@ -1,0 +1,12 @@
+# MSLM OS: check for updates and show a notice. Never installs. Install to /usr/lib/systemd/user/
+# notify-send needs the user's session bus; the script also sets it from XDG_RUNTIME_DIR if missing.
+[Unit]
+Description=Tell the user that updates are available (no installing)
+ConditionPathExists=/usr/bin/checkupdates
+
+[Service]
+Type=oneshot
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
+ExecStart=/usr/bin/mslm-update-notify
+Nice=19
+IOSchedulingClass=idle

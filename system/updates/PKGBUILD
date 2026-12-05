@@ -1,0 +1,18 @@
+# Maintainer: MSLM OS team
+# Update notice for MSLM OS (never installs updates). Build from a checkout: makepkg in this folder. NOT TESTED with makepkg.
+pkgname=mslm-update-notify
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS update notice: tells the user updates are ready, installs nothing'
+arch=('any')
+license=('GPL-3.0-only')
+depends=('python' 'pacman-contrib' 'libnotify')
+
+package() {
+  install -Dm755 "$startdir/mslm-update-notify"         "$pkgdir/usr/bin/mslm-update-notify"
+  install -Dm644 "$startdir/mslm-update-notify.service" "$pkgdir/usr/lib/systemd/user/mslm-update-notify.service"
+  install -Dm644 "$startdir/mslm-update-notify.timer"   "$pkgdir/usr/lib/systemd/user/mslm-update-notify.timer"
+  install -Dm644 "$startdir/strings.json"               "$pkgdir/usr/share/mslm/updates/strings.json"
+  install -dm755 "$pkgdir/usr/lib/systemd/user/timers.target.wants"
+  ln -s ../mslm-update-notify.timer "$pkgdir/usr/lib/systemd/user/timers.target.wants/mslm-update-notify.timer"
+}

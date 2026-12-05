@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MSLM Welcome back
+Name[ar]=أهلاً بعودتك
+Exec=python3 /usr/share/mslm/welcome-back/mslm-welcome-back.py
+TryExec=qml6
+OnlyShowIn=KDE;
+X-KDE-autostart-after=panel
+NoDisplay=true

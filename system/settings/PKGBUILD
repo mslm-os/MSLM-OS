@@ -1,0 +1,15 @@
+# Maintainer: MSLM OS team
+# mslm-setting: the command the Settings UI and the Prayer/Welcome pages call. Build from a checkout: makepkg in this folder. NOT TESTED with makepkg.
+pkgname=mslm-settings
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS settings command (mslm-setting list|get|set)'
+arch=('any')
+license=('GPL-3.0-only')
+# brightnessctl: display.brightness. kconfig (kwriteconfig6/kreadconfig6) and wpctl/nmcli/powerprofilesctl are used by the KDE settings.
+depends=('python' 'brightnessctl' 'kconfig')
+optdepends=('wireplumber: sound.volume, sound.mute' 'networkmanager: network.wifi, network.airplane' 'power-profiles-daemon: power.profile')
+
+package() {
+  install -Dm755 "$startdir/mslm-setting" "$pkgdir/usr/bin/mslm-setting"
+}

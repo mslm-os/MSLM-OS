@@ -1,0 +1,24 @@
+# Maintainer: MSLM OS team
+# Security defaults for MSLM OS. Build from a checkout: makepkg in this folder.
+pkgname=mslm-security
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS security defaults (firewall, kernel hardening, sudo rules, network privacy, status command)'
+arch=('any')
+license=('CC0-1.0')
+optdepends=('firefox: telemetry-off policy applies to it' 'openssh: remote login, off by default')
+backup=('etc/sudoers.d/10-mslm' 'etc/ssh/sshd_config.d/90-mslm.conf' 'etc/xdg/kscreenlockerrc')
+depends=('ufw' 'sudo' 'networkmanager' 'python' 'iproute2' 'util-linux')
+
+package() {
+  install -Dm644 "$startdir/90-mslm-hardening.conf"  "$pkgdir/usr/lib/sysctl.d/90-mslm-hardening.conf"
+  install -Dm440 "$startdir/10-mslm-sudo"            "$pkgdir/etc/sudoers.d/10-mslm"
+  install -Dm644 "$startdir/90-mslm-privacy.conf"    "$pkgdir/usr/lib/NetworkManager/conf.d/90-mslm-privacy.conf"
+  install -Dm644 "$startdir/90-mslm-security.preset" "$pkgdir/usr/lib/systemd/system-preset/90-mslm-security.preset"
+  install -Dm755 "$startdir/mslm-firewall-setup"     "$pkgdir/usr/bin/mslm-firewall-setup"
+  install -Dm644 "$startdir/90-mslm-ssh.conf"        "$pkgdir/etc/ssh/sshd_config.d/90-mslm.conf"
+  install -Dm644 "$startdir/kscreenlockerrc"         "$pkgdir/etc/xdg/kscreenlockerrc"
+  install -Dm644 "$startdir/firefox-policies.json"   "$pkgdir/usr/lib/firefox/distribution/policies.json"
+  install -Dm755 "$startdir/mslm-auth-setup"         "$pkgdir/usr/bin/mslm-auth-setup"
+  install -Dm755 "$startdir/mslm-security-status"    "$pkgdir/usr/bin/mslm-security-status"
+}

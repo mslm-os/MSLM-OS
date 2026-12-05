@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (nile-night)
+Description=MSLM OS boot splash, nile-night theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-nile-night
+ScriptFile=/usr/share/plymouth/themes/mslm-nile-night/mslm-nile-night.script

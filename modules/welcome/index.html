@@ -1,0 +1,128 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSLM OS</title>
+<style>
+:root{--bg:#0b0f0e;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef3f1;--mut:#9fb0aa;--ac:#4fd1a5;--ac2:#d4a24c;--g1:rgba(79,209,165,.18);--g2:rgba(210,170,90,.14)}
+body[data-theme=white]{--bg:#f4f7f5;--glass:rgba(255,255,255,.75);--line:rgba(0,0,0,.15);--tx:#14201c;--mut:#51615b;--ac:#1d7f5f;--ac2:#946512;--g1:rgba(79,209,165,.22);--g2:rgba(212,162,76,.2)}
+body[data-theme=white] select{background:#fff}body[data-theme=white] .mod,body[data-theme=white] .th{background:rgba(255,255,255,.6)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 80% -10%,var(--g1),transparent),radial-gradient(700px 500px at 0% 110%,var(--g2),transparent),var(--bg);display:flex;justify-content:center;padding:24px}
+main{width:100%;max-width:760px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h1{font-size:30px;margin:6px 0 4px}
+h2{font-size:17px;margin:0 0 10px;color:var(--ac2)}
+p{line-height:1.9;margin:0 0 8px}
+.mut{color:var(--mut)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin-bottom:14px}
+button{font:inherit;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+button.pri{background:color-mix(in srgb,var(--ac) 25%,transparent);border-color:var(--ac);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mod{padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.mod b{display:block;color:var(--ac);margin-bottom:2px}
+.themes{display:flex;gap:12px;flex-wrap:wrap}
+.th{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.th.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.sw.gg{background:linear-gradient(135deg,#4fd1a5 50%,#d4a24c 50%)}
+.sw.wh{background:#f4f7f5}.sw.bk{background:#0b0f0e}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+select{font:inherit;color:var(--tx);background:#14201c;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:180px;max-width:100%}.f{display:flex;flex-direction:column;gap:4px;flex:1 1 200px}.f label{color:var(--mut);font-size:13px}.ok{color:var(--ac);font-size:13px;margin-top:8px}#credits{display:none}#credits.show{display:block}
+#credits li{margin-bottom:6px;line-height:1.7}
+a{color:var(--ac2)}
+</style></head>
+<body data-theme="black"><main>
+<div class="top"><span class="mut" id="brand">MSLM OS</span><button id="lang">English</button></div>
+<h1 id="h"></h1><p class="mut" id="sub"></p>
+<div class="card"><h2 id="t1"></h2><p id="p1"></p><div class="grid" id="mods"></div></div>
+<div class="card"><h2 id="tr"></h2><p class="mut" id="pr"></p><div class="row"><div class="f"><label id="lc"></label><select id="sc"></select></div><div class="f"><label id="lt"></label><select id="stz"></select></div><div class="f"><label id="ll"></label><select id="sl"></select></div></div><p class="mut" id="lmore"></p><p class="ok" id="okm"></p><button id="lo" style="display:none"></button></div>
+<div class="card"><h2 id="t2"></h2><p class="mut" id="p2"></p><div class="themes" id="themes"></div></div>
+<div class="card"><h2 id="t3"></h2><p class="mut" id="p3"></p><div class="row"><button id="cbtn"></button></div><ul id="credits"></ul></div>
+<div class="row"><button class="pri" id="go"></button></div><p class="ok" id="dn" style="display:none"></p>
+</main>
+<script src="assets/regions.js"></script>
+<script src="../prayer/assets/places.js"></script>
+<script>
+const T={ar:{h:'أهلاً بك في MSLM',sub:'نظام سريع وخفيف وجميل، صُمّم بالعربية أولاً.',t1:'ما الذي ينتظرك',p1:'هذه التطبيقات جاهزة، وتعمل دون إنترنت.',
+ mods:[['مواقيت الصلاة','مواقيت دقيقة لمدينتك والأذان'],['القرآن الكريم','مصحف كامل بخط واضح'],['الأذكار','الصباح والمساء وبعد الصلاة'],['القبلة','اتجاه القبلة من أي مكان']],
+ tr:'بلدك ووقتك ولغة النظام',pr:'نستخدم اختيارك لمواقيت الصلاة وضبط الساعة ولغة النظام.',lmore:'لغات أخرى تتنزل من الإعدادات عند الحاجة (تحتاج إنترنت).',lc:'الدولة',lt:'المنطقة الزمنية',ll:'لغة النظام',okm:'تم تطبيق اختيارك.',okl:'تم حفظ اختيارك، وسيُطبَّق عند توفر أداة النظام.',okr:'تم تغيير اللغة. سجّل الخروج لتظهر في كل النظام.',err:'تعذّر تطبيق الاختيار. حاول مرة أخرى.',lo:'تسجيل الخروج الآن',dn:'كل شيء جاهز. يمكنك إغلاق هذه النافذة. وتستطيع فتح الترحيب مرة أخرى في أي وقت من قائمة التطبيقات.',t2:'اختر المظهر: أبيض أو أسود',p2:'المزيد من المظاهر في الإعدادات، في أي وقت.',th:['أسود','أبيض'],t3:'عن MSLM OS والشكر والمصادر',p3:'نشكر كل من ساهم في هذا النظام وفي ما يعتمد عليه.',cbtn:'عرض الشكر والمصادر',chide:'إخفاء',go:'ابدأ الاستخدام',lang:'English',
+ cr:['<b>عن MSLM OS:</b> نظام مفتوح المصدر، سريع وخفيف، مصمم بالعربية أولاً، يعمل بدون إنترنت. النظام مبني على Arch Linux وبيئة KDE Plasma، وليس تابعاً لهما ولا برعايتهما.','<b>Arch Linux:</b> النظام الأساسي، حزمه تحت رخص برمجيات حرة مختلفة. الاسم والشعار ملك لأصحابهما. <a href="https://archlinux.org">archlinux.org</a>','<b>KDE Plasma:</b> سطح المكتب، رخص GPL وLGPL. <a href="https://kde.org">kde.org</a>','<b>القرآن الكريم:</b> نص مشروع تنزيل (Tanzil)، رخصة CC BY 3.0، النص بدون أي تعديل. <a href="https://tanzil.net">tanzil.net</a>','<b>صوت الأذان:</b> Atcovi، رخصة CC BY-SA 4.0 (ويكيميديا كومنز)، مع تعديل بسيط في الحجم والجودة. <a href="https://creativecommons.org/licenses/by-sa/4.0/">الرخصة</a>','<b>المدن والإحداثيات:</b> GeoNames، رخصة CC BY 4.0. <a href="https://www.geonames.org">geonames.org</a>','<b>الأذكار:</b> من كتاب حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني. ملف البيانات من مشروع asellam/HisnElMuslim، رخصة MIT. <a href="https://github.com/asellam/HisnElMuslim">المشروع</a>','<b>التطبيقات الإضافية:</b> تأتي من Flathub، ولكل تطبيق رخصته الخاصة.','التفاصيل الكاملة ونصوص الرخص في ملفات CREDITS في مستودع المشروع.']},
+en:{h:'Welcome to MSLM',sub:'A fast, light and beautiful system, designed Arabic-first.',t1:'What is waiting for you',p1:'These apps are ready and work offline.',
+ mods:[['Prayer times','Accurate times for your city, and the adhan'],['Quran','The full mushaf in a clear script'],['Adhkar','Morning, evening and after prayer'],['Qibla','Qibla direction from anywhere']],
+ tr:'Your country, time and system language',pr:'We use your choice for prayer times, the clock and the system language.',lmore:'More languages can be installed from Settings when you need them (internet required).',lc:'Country',lt:'Time zone',ll:'System language',okm:'Your choice was applied.',okl:'Your choice is saved and will be applied when the system helper is available.',okr:'Language changed. Log out to see it everywhere.',err:'Could not apply your choice. Please try again.',lo:'Log out now',dn:'All set. You can close this window. You can open Welcome again any time from the app menu.',t2:'Pick your look: white or black',p2:'More themes are in Settings, any time.',th:['Black','White'],t3:'About MSLM OS and credits',p3:'Thanks to everyone who contributed to this system and to what it builds on.',cbtn:'Show credits and sources',chide:'Hide',go:'Get started',lang:'العربية',
+ cr:['<b>About MSLM OS:</b> an open source, fast and light system, designed Arabic first, that works offline. The system is based on Arch Linux and KDE Plasma. It is not affiliated with or endorsed by either project.','<b>Arch Linux:</b> the base system. Its packages use various free software licences. Names and logos belong to their owners. <a href="https://archlinux.org">archlinux.org</a>','<b>KDE Plasma:</b> the desktop, under GPL and LGPL licences. <a href="https://kde.org">kde.org</a>','<b>Quran:</b> Tanzil Project text, CC BY 3.0, shown without any change. <a href="https://tanzil.net">tanzil.net</a>','<b>Adhan audio:</b> Atcovi, CC BY-SA 4.0 (Wikimedia Commons), with a small volume and quality change. <a href="https://creativecommons.org/licenses/by-sa/4.0/">Licence</a>','<b>Cities and coordinates:</b> GeoNames, CC BY 4.0. <a href="https://www.geonames.org">geonames.org</a>','<b>Adhkar:</b> from Hisn al-Muslim by Sheikh Sa\'id bin Ali bin Wahf al-Qahtani. The data file comes from asellam/HisnElMuslim, MIT licence. <a href="https://github.com/asellam/HisnElMuslim">Project</a>','<b>Extra apps:</b> come from Flathub, each under its own licence.','Full details and licence texts are in the CREDITS files in the project repository.']}};
+const $=i=>document.getElementById(i);
+// The 14 languages shipped in the ISO. More are installed on demand from Settings (needs internet); the system helper's list-languages overrides this.
+let LANGS=[['ar','العربية','ar_EG.UTF-8'],['en','English','en_US.UTF-8'],['fr','Français','fr_FR.UTF-8'],['tr','Türkçe','tr_TR.UTF-8'],['ur','اردو','ur_PK.UTF-8'],['id','Bahasa Indonesia','id_ID.UTF-8'],['fa','فارسی','fa_IR.UTF-8'],['ms','Bahasa Melayu','ms_MY.UTF-8'],['bn','বাংলা','bn_BD.UTF-8'],['hi','हिन्दी','hi_IN.UTF-8'],['es','Español','es_ES.UTF-8'],['de','Deutsch','de_DE.UTF-8'],['ru','Русский','ru_RU.UTF-8'],['pt','Português','pt_BR.UTF-8']];
+function guessTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return ''}}
+function cname(c,l){try{return new Intl.DisplayNames([l],{type:'region'}).of(c[0])||c[1]}catch(e){return l==='ar'?c[1]:c[0]}}
+let reg=null;try{reg=JSON.parse(localStorage.getItem('mslm-region')||'null')}catch(e){}
+if(!reg){const tz=guessTz();const hit=REGIONS.find(r=>r[2].indexOf(tz)>=0);const c=hit||REGIONS.find(r=>r[0]==='EG')||REGIONS[0];reg={country:c[0],tz:hit?tz:c[2][0],lang:'ar'}}
+else{const c=REGIONS.find(r=>r[0]===reg.country);if(c&&c[2].indexOf(reg.tz)<0)reg.tz=c[2][0]}
+// Helper bridge. The shared mslm-app window is expected to expose window.mslm.run(cmd, args) -> Promise.
+// Only /usr/bin/mslm-locale is ever called, through pkexec, with whitelisted values.
+function helper(args){try{if(window.mslm&&typeof window.mslm.run==='function')return Promise.resolve(window.mslm.run('pkexec',['/usr/bin/mslm-locale'].concat(args)))}catch(e){return Promise.reject(e)}return Promise.resolve(null)}
+function say(k,ok){const m=$('okm');m.textContent=T[lang][k];m.style.color=ok===false?'#e0a3a3':''}
+// Read one saved setting: '' when it was never written, null when the read failed (then we do not write, to never clobber a saved place).
+// The bridge resolves {code, stdout, stderr}; a failing mslm-setting exits non-zero with empty stdout, so the code must be checked: without it a failure looks like '' (never written).
+function getSetting(k){return Promise.resolve(window.mslm.run('mslm-setting',['get',k])).then(r=>{if(!r||typeof r!=='object'||r.code!==0)return null;return String(r.stdout||'').trim()},()=>null)}
+// The capital of a country as [lat,lng] strings, or null.
+function capitalOf(cc){if(!window.PLACES)return null;const p=window.PLACES.find(x=>x[0]===cc);if(!p||!p[2][0])return null;return [Number(p[2][0][1]).toFixed(4),Number(p[2][0][2]).toFixed(4)]}
+// Country changed: the prayer city resets to the capital (first city), so tell the adhan service where that is. Only mslm-setting is called.
+// lat and lng are two separate calls (not atomic): after writing both, read them back and rewrite when they do not match.
+// mslm-setting prints Python str(float), so 30.0630 is read back as "30.063": compare as numbers (parseFloat), not strings.
+function saveCapital(cc){try{if(!(window.mslm&&typeof window.mslm.run==='function'))return;const c=capitalOf(cc);if(!c)return;const a=c[0],o=c[1];
+ Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lat',a])).then(()=>window.mslm.run('mslm-setting',['set','prayer.lng',o]))
+ .then(()=>Promise.all([getSetting('prayer.lat'),getSetting('prayer.lng')])).then(v=>{if(v[0]!==null&&v[1]!==null&&(parseFloat(v[0])!==parseFloat(a)||parseFloat(v[1])!==parseFloat(o)))return Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lat',a])).then(()=>window.mslm.run('mslm-setting',['set','prayer.lng',o]))}).catch(()=>{})}catch(e){}}
+// Get started: fill the adhan location only when settings.json has none. localStorage says what this page did, not what is saved,
+// so the saved values are checked through mslm-setting and a saved location always wins.
+function ensureCapital(cc){try{if(!(window.mslm&&typeof window.mslm.run==='function'))return;
+ Promise.all([getSetting('prayer.lat'),getSetting('prayer.lng')]).then(v=>{if(v[0]===null||v[1]===null)return;if(v[0]!==''&&v[1]!=='')return;const c=capitalOf(cc);if(!c)return;
+ // Half pair (only one of lat/lng saved): write ONLY the missing one, so a saved value is never replaced.
+ const w=[];if(v[0]==='')w.push(Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lat',c[0]])));if(v[1]==='')w.push(Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lng',c[1]])));Promise.all(w).catch(()=>{})}).catch(()=>{})}catch(e){}}
+function saveReg(what){const l=LANGS.find(x=>x[0]===reg.lang)||LANGS[0];const o={country:reg.country,tz:reg.tz,lang:reg.lang,locale:l[2]};
+ try{localStorage.setItem('mslm-region',JSON.stringify(o));if(what==='country'){const p=JSON.parse(localStorage.getItem('mslm-prayer2')||'{}');if(p.country!==o.country){p.country=o.country;p.city=0;p.manual=null;localStorage.setItem('mslm-prayer2',JSON.stringify(p))}}}catch(e){}
+ if(what==='country')saveCapital(o.country);
+ const cmd={tz:['set-timezone',o.tz],country:['set-country',o.country],lang:['set-language',o.locale]}[what];
+ if(!cmd)return;
+ helper(cmd).then(r=>{if(r===null){say('okl');return}say(what==='lang'?'okr':'okm');$('lo').style.display=what==='lang'?'inline-block':'none'}).catch(()=>say('err',false))}
+function drawReg(){const c=REGIONS.find(r=>r[0]===reg.country)||REGIONS[0];
+ $('sc').innerHTML=REGIONS.map(r=>[r,cname(r,lang)]).sort((a,b)=>a[1].localeCompare(b[1],lang)).map(x=>'<option value="'+x[0][0]+'"'+(x[0][0]===reg.country?' selected':'')+'>'+x[1]+'</option>').join('');
+ let zs=c[2].slice();if(zs.indexOf(reg.tz)<0)zs.push(reg.tz);
+ $('stz').innerHTML=zs.map(z=>'<option'+(z===reg.tz?' selected':'')+'>'+z+'</option>').join('');
+ $('sl').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'"'+(l[0]===reg.lang?' selected':'')+'>'+l[1]+'</option>').join('')}
+
+// Use the system helper lists when the bridge exists. Built-in lists stay as the fallback.
+function jl(r){return String((r&&r.stdout)||'').split('\n').map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(Boolean)}
+function loadLists(){if(!(window.mslm&&typeof window.mslm.run==='function'))return;
+ Promise.all([helper(['list-timezones']),helper(['list-languages'])]).then(a=>{
+  const tzs=jl(a[0]),lgs=jl(a[1]);
+  if(tzs.length){const m={};tzs.forEach(x=>{(m[x.country]=m[x.country]||[]).push(x.tz)});
+   const R=REGIONS.filter(r=>m[r[0]]).map(r=>[r[0],r[1],m[r[0]]]);if(R.length){REGIONS=R;if(!m[reg.country]){reg.country=R[0][0]}if((m[reg.country]||[]).indexOf(reg.tz)<0)reg.tz=m[reg.country][0]}}
+  if(lgs.length){LANGS=lgs.map(x=>[x.locale,x.name_native||x.name_en||x.locale,x.locale]);
+   const cur=LANGS.find(l=>l[0]===reg.lang)||LANGS.find(l=>l[0].split('_')[0]===String(reg.lang).split('_')[0])||LANGS[0];reg.lang=cur[0]}
+  drawReg()}).catch(e=>{console.error('welcome: list-languages failed',e)})}
+loadLists();
+
+
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=ls.get('mslm-lang')||'ar',theme=ls.get('mslm-theme'),open=false;if(theme!=='white')theme='black';
+function draw(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dataset.theme=theme;
+ for(const k of ['dn','lo','h','sub','t1','p1','tr','pr','lc','lt','ll','lmore','t2','p2','t3','p3','go'])$(k).textContent=t[k];
+ $('lang').textContent=t.lang;$('cbtn').textContent=open?t.chide:t.cbtn;
+ $('mods').innerHTML=t.mods.map(m=>'<div class="mod"><b>'+m[0]+'</b><span class="mut">'+m[1]+'</span></div>').join('');
+ $('themes').innerHTML=[['black','bk'],['white','wh']].map((x,i)=>'<button class="th'+(theme===x[0]?' on':'')+'" data-t="'+x[0]+'"><span class="sw '+x[1]+'"></span>'+t.th[i]+'</button>').join('');
+ $('credits').innerHTML=t.cr.map(c=>'<li>'+c+'</li>').join('');$('credits').className=open?'show':'';
+ drawReg();
+ document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{theme=b.dataset.t;ls.set('mslm-theme',theme);draw();
+  // Apply the choice to the real desktop theme too (helper from the project's side). Failure is ignored: the page still keeps the choice.
+  try{if(window.mslm&&typeof window.mslm.run==='function')Promise.resolve(window.mslm.run('mslm-theme',['apply',theme])).catch(()=>{})}catch(e){}})}
+$('sc').onchange=e=>{reg.country=e.target.value;const c=REGIONS.find(r=>r[0]===reg.country);reg.tz=c[2][0];saveReg('country');saveReg('tz');drawReg()};
+$('stz').onchange=e=>{reg.tz=e.target.value;saveReg('tz')};
+$('sl').onchange=e=>{reg.lang=e.target.value;saveReg('lang')};
+$('lo').onclick=()=>{try{if(window.mslm&&typeof window.mslm.logout==='function')window.mslm.logout()}catch(e){}};
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';ls.set('mslm-lang',lang);draw()};
+$('cbtn').onclick=()=>{open=!open;draw()};
+$('go').onclick=()=>{ls.set('mslm-welcome-done','1');ensureCapital(reg.country);$('dn').style.display='block';$('go').disabled=true;
+ // Do not call window.close(): in the shared mslm-app window it can end the window so Welcome cannot be opened again.
+ try{if(window.mslm&&typeof window.mslm.close==='function')window.mslm.close()}catch(e){}};
+draw();
+</script></body></html>

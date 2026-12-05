@@ -1,0 +1,13 @@
+# Add to the package list that the ISO build installs into the image (the installed system is a copy of it).
+# Verified 2026-12-02 against main: ufw is NOT in iso/packages/packages.txt (the earlier comment saying it came
+# with PR #42 was wrong). This branch adds ufw to iso/packages/packages.txt; the build's own list needs it too,
+# or the strict firewall step and the mandatory ufw.service enable stop every install.
+# (Comment lines only: no inline comments, in case the build's list parser does not allow them.)
+ufw
+# checkupdates, used by the update notice (PR #51)
+pacman-contrib
+# notify-send, used by the update notice (PR #51)
+libnotify
+# The scripts are NOT a package line if the build embeds the #45 files directly: then copy mslm-firewall-setup and mslm-auth-setup
+# to /usr/bin (mode 0755) in the image instead. If the build has an mslm-security package from the local repo, add its name here.
+# Either way they need the #45 version with MSLM_STRICT.

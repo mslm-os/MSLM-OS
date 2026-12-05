@@ -1,0 +1,65 @@
+#!/bin/bash
+# mslm-snapshot: thin wrapper around snapper for MSLM OS. Original, CC0.
+# Usage: mslm-snapshot create "<desc>" | pre-update | list | rollback <number> | status
+# Run as root (the GUI uses pkexec with the polkit policy, password required).
+# Layout it expects (see README): top-level subvolumes @ (/), @home, @.snapshots (/.snapshots).
+set -u
+CFG=root
+FAILMARK=${MSLM_SNAPSHOT_FAILMARK:-/var/lib/mslm/snapshot-failed}  # the variable is for the tests only
+SNAPCONF=${MSLM_SNAPPER_CONF:-/etc/snapper/configs/root}           # the variable is for the tests only
+die(){ echo "mslm-snapshot: $*" >&2; exit 1; }
+have(){ command -v "$1" >/dev/null 2>&1; }
+mark_failed(){ mkdir -p "$(dirname "$FAILMARK")" 2>/dev/null; { date -Is > "$FAILMARK"; } 2>/dev/null; }
+cmd=${1:-}
+fstype=$(stat -f -c %T / 2>/dev/null)
+if [ "$cmd" = pre-update ]; then
+  # Never blocks an update. A failure leaves a marker; Settings shows "no rollback point was made".
+  # No marker when snapshots are unsupported by design (no snapper config registered: non-btrfs or <40 GB
+  # disk), so those systems do not get a spurious warning on every update.
+  [ -f "$SNAPCONF" ] || exit 0
+  if have snapper && [ "$fstype" = btrfs ] && snapper -c "$CFG" create --type single --cleanup-algorithm number --description "before update $(date +%F_%H:%M)" >/dev/null 2>&1; then rm -f "$FAILMARK"; else mark_failed; fi
+  exit 0
+fi
+if [ "$fstype" != btrfs ]; then
+  [ "$cmd" = status ] && { echo '{"supported":false,"reason":"root is not btrfs"}'; exit 0; }
+  die "root filesystem is $fstype, snapshots need btrfs"
+fi
+have snapper || die "snapper is not installed"
+case "$cmd" in
+ create)
+  snapper -c "$CFG" create --type single --cleanup-algorithm number --description "${2:-manual}" --print-number ;;
+ list)
+  snapper -c "$CFG" --jsonout list ;;
+ status)
+  lf=false; [ -e "$FAILMARK" ] && lf=true
+  n=$(snapper -c "$CFG" list --columns number 2>/dev/null | tail -n +3 | wc -l)
+  echo "{\"supported\":true,\"last_failed\":$lf,\"count\":$n}" ;;
+ rollback)
+  # Rename-based rollback. Works with fstab/GRUB that mount subvol=@ explicitly (no default-subvolume games).
+  n=${2:-}
+  case "$n" in ''|*[!0-9]*|0) die "give a snapshot number (digits only)";; esac
+  [ "$#" -eq 2 ] || die "rollback takes exactly one argument"
+  [ "$(id -u)" -eq 0 ] || die "must run as root"
+  snap="/.snapshots/$n/snapshot"
+  [ -d "$snap" ] || die "snapshot $n not found"
+  src=$(findmnt -no SOURCE / | sed 's/\[.*//')
+  [ -b "$src" ] || die "cannot find the root device"
+  top=$(mktemp -d /run/mslm-top.XXXXXX) || die "mktemp failed"
+  trap 'umount "$top" 2>/dev/null; rmdir "$top" 2>/dev/null' EXIT
+  mount -o subvolid=5 "$src" "$top" || die "cannot mount the btrfs top level"
+  [ -d "$top/@" ] && [ -d "$top/@.snapshots/$n/snapshot" ] || die "layout is not @ and @.snapshots, rollback refused"
+  ts=$(date +%Y%m%d-%H%M%S)
+  [ -e "$top/@.new" ] && die "leftover @.new at the btrfs top level; remove it first"
+  btrfs subvolume snapshot "$top/@.snapshots/$n/snapshot" "$top/@.new" >/dev/null || die "snapshot copy failed"
+  mv "$top/@" "$top/@.broken-$ts" || die "rename failed before any change; the system is untouched"
+  if ! mv "$top/@.new" "$top/@"; then
+    # Recover: without this the next boot finds no @ and fails.
+    if mv "$top/@.broken-$ts" "$top/@"; then
+      btrfs subvolume delete "$top/@.new" >/dev/null 2>&1
+      die "rename failed; the original root was put back as @, the system is untouched"
+    fi
+    die "rename failed and recovery failed; the root subvolume is @.broken-$ts - rename it back to @ before restarting"
+  fi
+  echo "Rollback prepared (old system kept as @.broken-$ts). Restart to boot the restored system." ;;
+ *) die "usage: mslm-snapshot create|pre-update|list|rollback N|status" ;;
+esac

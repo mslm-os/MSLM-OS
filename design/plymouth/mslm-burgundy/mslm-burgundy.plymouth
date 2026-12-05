@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (burgundy)
+Description=MSLM OS boot splash, burgundy theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-burgundy
+ScriptFile=/usr/share/plymouth/themes/mslm-burgundy/mslm-burgundy.script

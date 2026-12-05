@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (oasis-light)
+Description=MSLM OS boot splash, oasis-light theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-oasis-light
+ScriptFile=/usr/share/plymouth/themes/mslm-oasis-light/mslm-oasis-light.script

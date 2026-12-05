@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (midnight-plum)
+Description=MSLM OS boot splash, midnight-plum theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-midnight-plum
+ScriptFile=/usr/share/plymouth/themes/mslm-midnight-plum/mslm-midnight-plum.script

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (white)
+Description=MSLM OS boot splash, white theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-white
+ScriptFile=/usr/share/plymouth/themes/mslm-white/mslm-white.script

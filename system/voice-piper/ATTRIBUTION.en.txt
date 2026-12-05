@@ -1,0 +1,1 @@
+English voice (Piper "libritts_r", medium): trained on LibriTTS-R (Koizumi et al., 2023), licensed CC BY 4.0, https://www.openslr.org/141/ . Changes: fine-tuned and converted to ONNX by the Piper voice authors.

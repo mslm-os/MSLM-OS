@@ -1,0 +1,48 @@
+#!/bin/bash
+# Installer step (Calamares shellprocess, runs in the target system). Original, CC0.
+# Expects the partitioner to have made btrfs with top-level subvolumes @ and @home and mounted @.snapshots at /.snapshots.
+# NEVER fails the install: every problem is printed and the step exits 0. A missing or partial snapshot
+# setup must not abort an otherwise good install; Settings then shows "no rollback point was made".
+set -u
+fail_soft(){ echo "mslm-snapshot-setup: $* (skipping; the install continues)"; exit 0; }
+
+[ "$(stat -f -c %T / 2>/dev/null)" = btrfs ] || fail_soft "root is not btrfs"
+size_gb=$(df -BG --output=size / 2>/dev/null | tail -1 | tr -dc 0-9)
+case "$size_gb" in ''|*[!0-9]*) fail_soft "could not read the disk size";; esac
+[ "$size_gb" -ge 40 ] || fail_soft "disk under 40 GB"
+mountpoint -q /.snapshots || fail_soft "/.snapshots is not a mounted @.snapshots subvolume"
+
+# The config ships in the mslm-snapshots package; if the package is missing from the image, skip instead of failing the install.
+[ -f /usr/share/mslm/snapshots/root.snapper-config ] || fail_soft "/usr/share/mslm/snapshots/root.snapper-config is missing (mslm-snapshots package not in the image?)"
+install -D -m 0644 /usr/share/mslm/snapshots/root.snapper-config /etc/snapper/configs/root || fail_soft "could not install /etc/snapper/configs/root"
+
+# Register the config; do not use create-config (it would make a nested .snapshots subvolume).
+# Append the line when there is nothing to replace: a sed that matches nothing exits 0 and would leave the config unregistered.
+if [ -f /etc/conf.d/snapper ] && grep -q '^SNAPPER_CONFIGS=' /etc/conf.d/snapper; then
+  sed -i 's/^SNAPPER_CONFIGS=.*/SNAPPER_CONFIGS="root"/' /etc/conf.d/snapper || fail_soft "could not edit /etc/conf.d/snapper"
+else
+  echo 'SNAPPER_CONFIGS="root"' >> /etc/conf.d/snapper || fail_soft "could not write /etc/conf.d/snapper"
+fi
+mkdir -p /var/lib/mslm
+
+# First snapshot. The snapper CLI talks to snapperd over D-Bus, which usually is not running in the Calamares
+# chroot; if the create fails, install a one-shot service that takes the first snapshot at first boot instead.
+if ! snapper -c root create --type single --description "fresh install" 2>/dev/null; then
+  cat > /etc/systemd/system/mslm-first-snapshot.service <<'UNIT'
+[Unit]
+Description=MSLM OS: take the first restore point (deferred from the installer)
+After=local-fs.target
+ConditionPathExists=/etc/snapper/configs/root
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/snapper -c root create --type single --description "fresh install"
+ExecStartPost=/usr/bin/systemctl disable mslm-first-snapshot.service
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl enable mslm-first-snapshot.service 2>/dev/null || true
+  echo "mslm-snapshot-setup: snapshot needs D-Bus, deferred to first boot (mslm-first-snapshot.service)"
+fi
+exit 0

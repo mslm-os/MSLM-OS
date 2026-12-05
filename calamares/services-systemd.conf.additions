@@ -1,0 +1,18 @@
+# MSLM OS: entries for /etc/calamares/modules/services-systemd.conf. Original, CC0.
+# MERGE BY HAND into the existing `units:` list of that file; do not add a second `units:` key.
+# Before merging, check the file for ufw.service, sshd.service and archlinux-keyring-wkd-sync.timer and keep one entry each.
+# Module: services-systemd, key `units` (name / action / mandatory; current Calamares, https://github.com/calamares/calamares/blob/master/src/modules/services-systemd/services-systemd.conf).
+# Older Calamares (before mid 2022) used `services:` and `targets:` lists instead: check the version in the build and convert if needed.
+# A preset alone may not start units during a Calamares install, so they are also named here.
+---
+units:
+  - name: "ufw.service"
+    action: "enable"
+    mandatory: true
+  - name: "sshd.service"
+    action: "disable"
+    mandatory: false
+  # same as the preset in #45: keeps the pacman signing keys fresh
+  - name: "archlinux-keyring-wkd-sync.timer"
+    action: "enable"
+    mandatory: false

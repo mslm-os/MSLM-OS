@@ -1,0 +1,14 @@
+{
+  "id": "store",
+  "name_ar": "المتجر",
+  "name_en": "Store",
+  "description_ar": "ثبّت وأزل التطبيقات من قائمة مختارة أو من Flathub",
+  "description_en": "Install and remove apps from a curated list or Flathub",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "accent": "#4fd1a5",
+  "category": "system",
+  "window": { "width": 980, "height": 700 },
+  "author": "Mohammed"
+}

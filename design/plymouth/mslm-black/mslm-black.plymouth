@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (black)
+Description=MSLM OS boot splash, black theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-black
+ScriptFile=/usr/share/plymouth/themes/mslm-black/mslm-black.script

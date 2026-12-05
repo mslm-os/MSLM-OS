@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MSLM Windows installer help
+Name[ar]=مساعد ملفات تثبيت ويندوز
+Exec=/usr/lib/mslm/mslm-winapp-suggest %f
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-msi;

@@ -1,0 +1,15 @@
+# Optional, NOT in the base ISO. Offered unticked in Welcome / app store. DRAFT, NOT TESTED.
+# Package-only installed size in MiB (dependencies not counted). See SIZES.md.
+# okular and gwenview moved here from the proposed base list (review plan, 3 Dec 2026).
+okular
+gwenview
+system-config-printer
+cups-pdf
+sane
+skanlite
+bluedevil
+elisa
+kup
+filelight
+kcalc
+plasma-systemmonitor

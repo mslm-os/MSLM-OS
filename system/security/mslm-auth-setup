@@ -1,0 +1,14 @@
+#!/bin/bash
+# Lock an account for 5 minutes after 10 wrong passwords (pam_faillock settings). Original, CC0.
+# Run by the installer in the target system, or by hand as root. Safe to run twice. MSLM_ROOT is for the tests.
+# Needs pam_faillock in the PAM stack: stock Arch system-auth has it. NOT TESTED on a real install.
+set -eu
+F=${MSLM_ROOT:-}/etc/security/faillock.conf
+mkdir -p "$(dirname "$F")"; [ -f "$F" ] || : > "$F"
+setkv(){ k=$1; v=$2
+  if grep -q "^$k *=" "$F"; then sed -i "s|^$k *=.*|$k = $v|" "$F"
+  elif grep -q "^# *$k *=" "$F"; then sed -i "0,/^# *$k *=.*/s||$k = $v|" "$F"
+  else echo "$k = $v" >> "$F"; fi; }
+# 10, not 5: sudo allows 3 tries per command and every failed sudo password counts too, so a few typos must not lock the login screen
+setkv deny 10; setkv fail_interval 900; setkv unlock_time 300
+echo "lockout set: 10 wrong passwords lock the account for 5 minutes"

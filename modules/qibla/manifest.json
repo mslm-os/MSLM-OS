@@ -1,0 +1,17 @@
+{
+  "id": "qibla",
+  "name_ar": "القبلة",
+  "name_en": "Qibla",
+  "description_ar": "اتجاه القبلة والمسافة إلى الكعبة بدون إنترنت",
+  "description_en": "Offline qibla direction and distance to the Kaaba",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "accent": "#4fd1a5",
+  "category": "islamic",
+  "window": {
+    "width": 900,
+    "height": 640
+  },
+  "author": "Mohammed"
+}

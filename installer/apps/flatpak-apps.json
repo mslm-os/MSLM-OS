@@ -1,0 +1,248 @@
+{
+  "_note": "Curated Flatpak apps for MSLM OS. All ids exist on Flathub (checked via flathub.org/api/v2 on 2026-11-27). Sizes are installed sizes of the app only, runtimes are shared. default_selected is true only for Gwenview and mpv (the pre-ticked choices); everything else is unticked. io.mpv.Mpv checked live on flathub.org/api/v2 on 2026-11-27. Firefox is not in this list: it is already installed in the ISO as a system package.",
+  "remote": "flathub",
+  "categories": {
+    "internet": {
+      "en": "Internet",
+      "ar": "الإنترنت"
+    },
+    "office": {
+      "en": "Office and reading",
+      "ar": "المكتب والقراءة"
+    },
+    "utilities": {
+      "en": "Utilities",
+      "ar": "أدوات"
+    },
+    "graphics": {
+      "en": "Graphics",
+      "ar": "الرسم والصور"
+    },
+    "media": {
+      "en": "Audio and video",
+      "ar": "الصوت والفيديو"
+    }
+  },
+  "apps": [
+    {
+      "flatpak_id": "org.mozilla.Thunderbird",
+      "name": "Thunderbird",
+      "category": "internet",
+      "description_en": "Email, calendar and news in one app.",
+      "description_ar": "بريد إلكتروني وتقويم وأخبار في تطبيق واحد.",
+      "license": "MPL-2.0",
+      "installed_size_mb": 299,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.telegram.desktop",
+      "name": "Telegram",
+      "category": "internet",
+      "description_en": "Messaging app with groups and file sharing.",
+      "description_ar": "تطبيق مراسلة مع مجموعات ومشاركة ملفات.",
+      "license": "GPL-3.0",
+      "installed_size_mb": 259,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.signal.Signal",
+      "name": "Signal Desktop",
+      "category": "internet",
+      "description_en": "Private messenger with end-to-end encryption.",
+      "description_ar": "تطبيق مراسلة خاص بتشفير من طرف إلى طرف.",
+      "license": "AGPL-3.0-only",
+      "installed_size_mb": 379,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.qbittorrent.qBittorrent",
+      "name": "qBittorrent",
+      "category": "internet",
+      "description_en": "Simple, ad-free torrent client for large legal downloads.",
+      "description_ar": "عميل تورنت بسيط بلا إعلانات لتنزيل الملفات الكبيرة.",
+      "license": "GPL-3.0-or-later and OpenSSL",
+      "installed_size_mb": 26,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.libreoffice.LibreOffice",
+      "name": "LibreOffice",
+      "category": "office",
+      "description_en": "Full office suite: documents, spreadsheets and presentations.",
+      "description_ar": "حزمة مكتبية كاملة: مستندات وجداول وعروض تقديمية.",
+      "license": "MPL-2.0",
+      "installed_size_mb": 804,
+      "weight": "heavy",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.kde.okular",
+      "name": "Okular",
+      "category": "office",
+      "description_en": "Reader for PDF and other documents, with notes.",
+      "description_ar": "قارئ لملفات PDF وغيرها مع إمكانية التعليق.",
+      "license": "GPL-2.0+ and GFDL-1.3",
+      "installed_size_mb": 97,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "com.github.johnfactotum.Foliate",
+      "name": "Foliate",
+      "category": "office",
+      "description_en": "Clean e-book reader.",
+      "description_ar": "قارئ كتب إلكترونية أنيق.",
+      "license": "GPL-3.0-or-later",
+      "installed_size_mb": 20,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.gnome.TextEditor",
+      "name": "Text Editor",
+      "category": "office",
+      "description_en": "Light, simple text editor.",
+      "description_ar": "محرر نصوص خفيف وبسيط.",
+      "license": "GPL-3.0-or-later",
+      "installed_size_mb": 2,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.keepassxc.KeePassXC",
+      "name": "KeePassXC",
+      "category": "utilities",
+      "description_en": "Offline password manager.",
+      "description_ar": "مدير كلمات مرور يعمل دون اتصال.",
+      "license": "GPL-3.0-or-later",
+      "installed_size_mb": 51,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.gnome.FileRoller",
+      "name": "File Roller",
+      "category": "utilities",
+      "description_en": "Open and create ZIP and other archives.",
+      "description_ar": "فتح وإنشاء الملفات المضغوطة مثل ZIP.",
+      "license": "GPL-2.0+",
+      "installed_size_mb": 6,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "com.github.tchx84.Flatseal",
+      "name": "Flatseal",
+      "category": "utilities",
+      "description_en": "Review and change app permissions.",
+      "description_ar": "مراجعة أذونات التطبيقات وتعديلها.",
+      "license": "GPL-3.0-or-later",
+      "installed_size_mb": 1,
+      "weight": "light",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.gimp.GIMP",
+      "name": "GNU Image Manipulation Program",
+      "category": "graphics",
+      "description_en": "Powerful photo editor.",
+      "description_ar": "محرر صور متقدم.",
+      "license": "GPL-3.0+ AND LGPL-3.0+",
+      "installed_size_mb": 269,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.kde.krita",
+      "name": "Krita",
+      "category": "graphics",
+      "description_en": "Digital painting and drawing.",
+      "description_ar": "رسم رقمي وتلوين.",
+      "license": "GPL-3.0-only",
+      "installed_size_mb": 643,
+      "weight": "heavy",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.inkscape.Inkscape",
+      "name": "Inkscape",
+      "category": "graphics",
+      "description_en": "Vector graphics editor for logos and illustrations.",
+      "description_ar": "محرر رسوم متجهة للشعارات والرسومات.",
+      "license": "GPL-2.0-or-later",
+      "installed_size_mb": 310,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.kde.gwenview",
+      "name": "Gwenview",
+      "category": "graphics",
+      "description_en": "Fast image viewer.",
+      "description_ar": "عارض صور سريع.",
+      "license": "GPL-2.0+",
+      "installed_size_mb": 19,
+      "weight": "light",
+      "default_selected": true
+    },
+    {
+      "flatpak_id": "io.mpv.Mpv",
+      "name": "mpv",
+      "category": "media",
+      "description_en": "Light and fast video and audio player.",
+      "description_ar": "مشغل فيديو وصوت خفيف وسريع.",
+      "license": "GPL-2.0+ AND LGPL-2.0-or-later",
+      "installed_size_mb": 250,
+      "weight": "medium",
+      "default_selected": true
+    },
+    {
+      "flatpak_id": "org.videolan.VLC",
+      "name": "VLC",
+      "category": "media",
+      "description_en": "Plays almost any video or audio file.",
+      "description_ar": "مشغل يفتح أغلب ملفات الفيديو والصوت.",
+      "license": "GPL-2.0+",
+      "installed_size_mb": 150,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.kde.kdenlive",
+      "name": "Kdenlive",
+      "category": "media",
+      "description_en": "Video editor.",
+      "description_ar": "محرر فيديو.",
+      "license": "GPL-3.0-only",
+      "installed_size_mb": 266,
+      "weight": "medium",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "com.obsproject.Studio",
+      "name": "OBS Studio",
+      "category": "media",
+      "description_en": "Screen recording and live streaming.",
+      "description_ar": "تسجيل الشاشة والبث المباشر.",
+      "license": "GPL-2.0-or-later",
+      "installed_size_mb": 593,
+      "weight": "heavy",
+      "default_selected": false
+    },
+    {
+      "flatpak_id": "org.audacityteam.Audacity",
+      "name": "Audacity",
+      "category": "media",
+      "description_en": "Audio recording and editing.",
+      "description_ar": "تسجيل وتحرير الصوت.",
+      "license": "GPL-3.0-only",
+      "installed_size_mb": 61,
+      "weight": "light",
+      "default_selected": false
+    }
+  ]
+}

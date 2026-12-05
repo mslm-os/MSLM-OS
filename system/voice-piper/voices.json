@@ -1,0 +1,50 @@
+{
+ "en": {
+  "voice": "en_US-libritts_r-medium",
+  "dir": "en/en_US/libritts_r/medium",
+  "espeak": "en-us",
+  "onnx_sha256": "10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195",
+  "json_sha256": "b471dc60d2d8335e819c393d196d6fbf792817f40051257b269878505bc9afb3",
+  "onnx_bytes": 78580914
+ },
+ "fr": {
+  "voice": "fr_FR-siwis-medium",
+  "dir": "fr/fr_FR/siwis/medium",
+  "espeak": "fr",
+  "onnx_sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+  "json_sha256": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43",
+  "onnx_bytes": 63221984
+ },
+ "es": {
+  "voice": "es_ES-davefx-medium",
+  "dir": "es/es_ES/davefx/medium",
+  "espeak": "es",
+  "onnx_sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+  "json_sha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256",
+  "onnx_bytes": 63221984
+ },
+ "de": {
+  "voice": "de_DE-kerstin-medium",
+  "dir": "de/de_DE/kerstin/medium",
+  "espeak": "de",
+  "onnx_sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d",
+  "json_sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081",
+  "onnx_bytes": 63221984
+ },
+ "pt": {
+  "voice": "pt_BR-faber-medium",
+  "dir": "pt/pt_BR/faber/medium",
+  "espeak": "pt-br",
+  "onnx_sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+  "json_sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261",
+  "onnx_bytes": 63221984
+ },
+ "fa": {
+  "voice": "fa_IR-ganji-medium",
+  "dir": "fa/fa_IR/ganji/medium",
+  "espeak": "fa",
+  "onnx_sha256": "6a98504bb77dc2fd3a863c977d37e67a6a525fdf661917385d569a3ff78e6cae",
+  "json_sha256": "9d3e0c0cf00156d8bf38fb7f96bdfbcb21911b37e062a328da0632e3c2cbc465",
+  "onnx_bytes": 63516050
+ }
+}

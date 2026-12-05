@@ -1,0 +1,24 @@
+/* MSLM OS glass look for Calamares (black). No blue anywhere.
+   Fill 55% (alpha 140 of 255), border white 18% (alpha 46), radius 18 px. */
+* { selection-background-color: #F2F2F2; selection-color: #050505; }
+
+#mainApp { background-color: #050505; color: #F2F2F2; }
+
+#sidebarApp {
+    background-color: rgba(57, 57, 57, 140);
+    border: 1px solid rgba(255, 255, 255, 46);
+    border-radius: 18px;
+    color: #F2F2F2;
+}
+
+#logoApp { background: transparent; }
+
+QPushButton {
+    background-color: rgba(242, 242, 242, 30);
+    color: #F2F2F2;
+    border: 1px solid rgba(255, 255, 255, 46);
+    border-radius: 12px;
+    padding: 6px 18px;
+}
+QPushButton:hover { background-color: #F2F2F2; color: #050505; }
+QPushButton:disabled { color: rgba(128, 128, 128, 160); }

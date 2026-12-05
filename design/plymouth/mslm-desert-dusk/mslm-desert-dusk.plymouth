@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=MSLM OS (desert-dusk)
+Description=MSLM OS boot splash, desert-dusk theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/mslm-desert-dusk
+ScriptFile=/usr/share/plymouth/themes/mslm-desert-dusk/mslm-desert-dusk.script

@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>القبلة - MSLM OS</title><style>:root{--bg:#0b0f0e;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef3f1;--mut:#9fb0aa;--ac:#4fd1a5}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 80% -10%,rgba(79,209,165,.18),transparent),radial-gradient(700px 500px at 0% 110%,rgba(210,170,90,.14),transparent),var(--bg);display:flex;justify-content:center;padding:24px}main{width:100%;max-width:460px}.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin-bottom:14px}h1{font-size:20px;margin:4px 0 14px}select,button{font:inherit;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 12px}select option{background:#14201c}.mut{color:var(--mut)}</style>
+<style>.dial{position:relative;width:260px;height:260px;margin:10px auto;border-radius:50%;border:1px solid var(--line);background:var(--glass)}.dial i{position:absolute;inset:0;transition:transform .2s}.needle{position:absolute;left:50%;top:14px;width:0;height:0;margin-left:-9px;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:112px solid var(--ac);transform-origin:50% 116px}.n{position:absolute;top:6px;left:0;right:0;text-align:center;color:var(--mut);font-size:13px}.big{text-align:center;font-size:30px;font-weight:700;color:var(--ac);direction:ltr}.ctl{display:flex;gap:8px;flex-wrap:wrap}.ctl select{flex:1}</style></head>
+<body><main><h1>اتجاه القبلة</h1>
+<div class="card"><div class="big" id="deg">--°</div><p class="mut" style="text-align:center;margin:4px" id="dist"></p>
+<div class="dial"><i id="rose"><span class="n">ش</span><div class="needle" id="needle"></div></i></div>
+<p class="mut" style="text-align:center;font-size:13px" id="hint">الزاوية من الشمال الحقيقي باتجاه عقارب الساعة. فعّل البوصلة لتدوير القرص.</p></div>
+<div class="card"><div class="ctl"><select id="city"></select><button id="gps">موقعي</button><button id="cmp">البوصلة</button></div><p id="nosaved" style="display:none;font-size:13px;margin:10px 2px 0;color:#e8b86d">تعذّر تحميل الموقع المحفوظ. افتح «مواقيت الصلاة» أولاً.</p><p class="mut" id="note" style="font-size:12px;margin:10px 2px 0">الاختيار هنا للعرض فقط ولا يغيّر موقع مواقيت الصلاة. لتغيير الموقع افتح «مواقيت الصلاة».</p></div></main>
+<script src="assets/qibla.js"></script><script src="../prayer/assets/places.js"></script><script>
+// Default place when no prayer location is saved: the Egypt capital, i.e. the FIRST city of the EG entry in places.js (that file lists the capital first).
+// Prayer (S.country 'EG', S.city 0) and Welcome (capitalOf) use the same first entry, so all three agree. Named here on purpose, not left to array order elsewhere.
+const DEFAULT_COUNTRY='EG',DEFAULT_CITY_INDEX=0;
+const DEFAULT_PLACE=window.PLACES&&(PLACES.find(p=>p[0]===DEFAULT_COUNTRY)||[])[2]&&PLACES.find(p=>p[0]===DEFAULT_COUNTRY)[2][DEFAULT_CITY_INDEX];
+const CAIRO=DEFAULT_PLACE;
+const C=[...(CAIRO?[['القاهرة',CAIRO[1],CAIRO[2]]]:[]),['الإسكندرية',31.2001,29.9187],['الجيزة',30.0131,31.2089],['المنصورة',31.0409,31.3785],['أسيوط',27.1809,31.1837],['الأقصر',25.6872,32.6396],['أسوان',24.0889,32.8998]];
+const $=i=>document.getElementById(i);
+let b=0,head=0;
+function show(la,ln){b=Qibla.bearing(la,ln);$('deg').textContent=b.toFixed(1)+'°';$('dist').textContent='المسافة إلى الكعبة: '+Math.round(Qibla.distanceKm(la,ln)).toLocaleString('en')+' كم';rot()}
+function rot(){$('rose').style.transform='rotate('+(-head)+'deg)';$('needle').style.transform='rotate('+b+'deg)'}
+// Qibla only READS the saved prayer location (prayer.lat / prayer.lng via mslm-setting); it never writes. Choosing a city or GPS here is a view only.
+// getSetting: null when the read failed (non-zero code or a non-object result), else the trimmed stdout ('' when never written). A failed read changes nothing.
+function getSetting(k){try{if(!(window.mslm&&typeof window.mslm.run==='function'))return Promise.resolve(null);return Promise.resolve(window.mslm.run('mslm-setting',['get',k])).then(r=>{if(!r||typeof r!=='object'||r.code!==0)return null;return String(r.stdout||'').trim()},()=>null)}catch(e){return Promise.resolve(null)}}
+// The saved-location entry is its own entry (value 's'), always first and always starred. It is never found by comparing coordinates with the city list,
+// so a city with the same numbers keeps its own plain entry. The city list C is only for previews.
+// Its place is prayer.lat/prayer.lng when both are saved and valid; otherwise the explicit default (Cairo, from places.js), which is what Prayer uses when nothing is saved.
+const SAVED_LABEL='★ الموقع المحفوظ: تستخدمه مواقيت الصلاة';
+let saved=CAIRO?[CAIRO[1],CAIRO[2]]:null;
+let touched=false,sel=saved?'s':'0';
+// If places.js failed to load and nothing valid is saved, there is no saved place to list: say so on screen instead of silently showing only the city list.
+function warn(){$('nosaved').style.display=saved?'none':'block'}
+function render(){const c=$('city');c.innerHTML='';if(saved){const o=new Option(SAVED_LABEL,'s');o.style.fontWeight='700';o.style.color='#4fd1a5';c.add(o)}C.forEach((x,i)=>c.add(new Option(x[0],i)));c.value=sel;warn()}
+function place(v){return v==='s'?saved:[C[v][1],C[v][2]]}
+function useSaved(){return Promise.all([getSetting('prayer.lat'),getSetting('prayer.lng')]).then(v=>{if(v[0]===null||v[1]===null||v[0]===''||v[1]==='')return;const la=parseFloat(v[0]),ln=parseFloat(v[1]);if(!(Math.abs(la)<=90&&Math.abs(ln)<=180))return;
+ saved=[la,ln];if(!touched)sel='s';render();
+ // Show the saved place unless the user already chose something else (a city, or GPS).
+ if(!touched||sel==='s')show(la,ln)}).catch(()=>{})}
+$('city').onchange=()=>{touched=true;sel=$('city').value;const p=place(sel);show(p[0],p[1])};
+$('gps').onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{touched=true;sel=null;show(p.coords.latitude,p.coords.longitude)});
+$('cmp').onclick=async()=>{try{if(DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+addEventListener('deviceorientationabsolute',h,true);addEventListener('deviceorientation',h,true)};
+function h(e){const v=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(v!=null){head=v;rot()}}
+render();{const p=place(sel);show(p[0],p[1])}useSaved();
+</script></body></html>
+
+

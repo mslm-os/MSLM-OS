@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "note": "Offline suggestions. 'match' entries are regular expressions tested against the lower-cased file name (not the folder). 'flatpak' ids were checked against installer/apps/flatpak-apps.json on 3 Dec 2026. 'system' is a package already in iso/packages/packages.txt (not a Flatpak), so no store step is needed.",
+  "apps": [
+    {"match": ["^(adobe[-_ .]?)?photoshop"], "name_ar": "فوتوشوب", "alt_ar": "GIMP أو Krita", "flatpak": "org.gimp.GIMP", "system": null},
+    {"match": ["^vlc([-_ .]|[0-9]|$)"], "name_ar": "VLC", "alt_ar": "VLC (نسخة لينكس)", "flatpak": "org.videolan.VLC", "system": null},
+    {"match": ["^(officesetup|(microsoft[-_ .]?)?office[-_ .]?(setup|installer|[0-9]{4})|setup\\.?office|msoffice|winword|excel(setup)?)([-_ .0-9]|$)"], "name_ar": "Microsoft Office", "alt_ar": "LibreOffice", "flatpak": "org.libreoffice.LibreOffice", "system": null},
+    {"match": ["^(chromesetup|chrome[-_ .]?(setup|installer|standalone)|googlechrome)"], "name_ar": "Chrome", "alt_ar": "Firefox", "flatpak": null, "system": "firefox"},
+    {"match": ["^(npp[-_ .0-9]|notepad(\\+\\+|[-_ ]?plus))"], "name_ar": "Notepad++", "alt_ar": "Kate", "flatpak": null, "system": "kate"},
+    {"match": ["^(7z[0-9]|7-?zip|winrar|wrar[0-9])"], "name_ar": "7-Zip / WinRAR", "alt_ar": "Ark", "flatpak": null, "system": "ark"}
+  ]
+}

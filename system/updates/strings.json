@@ -1,0 +1,23 @@
+{
+ "_note": "Texts for the Settings > Updates page and the update flow. Arabic is the main language (one term: نقطة استعادة; Western digits; formal register). Nothing here installs anything.",
+ "snapshot_first": {
+  "ar": "قبل أي تحديث يحاول النظام حفظ نقطة استعادة. إذا حدثت مشكلة بعد التحديث يمكنك الرجوع إلى حالتك السابقة. مستنداتك وصورك وتنزيلاتك لا تتغير.",
+  "en": "Before any update the system tries to save a restore point. If something goes wrong after the update, you can go back to how things were. Your documents, photos and downloads do not change."
+ },
+ "you_decide": {
+  "ar": "لا يُثبَّت أي تحديث بدون موافقتك. لا يرجع النظام إلى نقطة استعادة من تلقاء نفسه، أنت من يقرر.",
+  "en": "No update is installed without your agreement. The system never goes back to a restore point by itself, you decide."
+ },
+ "snapshot_failed": {
+  "ar": "تعذّر حفظ نقطة استعادة، فلن تتمكن من الرجوع بعد هذا التحديث. يستمر التحديث مع هذا التحذير.",
+  "en": "A restore point could not be saved, so you will not be able to go back after this update. The update continues with this warning."
+ },
+ "snapshots_off_small_disk": {
+  "ar": "نقاط الاستعادة متوقفة على الأقراص الأصغر من 40 جيجابايت لأنها قد تملأ القرص. يمكنك تشغيلها من الإعدادات.",
+  "en": "Restore points are off on disks smaller than 40 GB because they can fill the disk. You can turn them on in Settings."
+ },
+ "updates_ready": {
+  "ar": "تحديثات متاحة",
+  "en": "Updates available"
+ }
+}

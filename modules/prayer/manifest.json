@@ -1,0 +1,17 @@
+{
+  "id": "prayer",
+  "name_ar": "مواقيت الصلاة",
+  "name_en": "Prayer times",
+  "description_ar": "مواقيت الصلاة والأذان بدون إنترنت",
+  "description_en": "Offline prayer times and adhan",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "accent": "#d4a24c",
+  "category": "islamic",
+  "window": {
+    "width": 900,
+    "height": 640
+  },
+  "author": "Mohammed"
+}

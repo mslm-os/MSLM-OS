@@ -1,0 +1,17 @@
+{
+ "453": {
+  "en": "A",
+  "ar": "أ",
+  "page": "welcome"
+ },
+ "454": {
+  "en": "Welcome back",
+  "ar": "مرحباً بعودتك",
+  "page": "welcome"
+ },
+ "455": {
+  "en": "{username}",
+  "ar": "{username}",
+  "page": "welcome"
+ }
+}

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MSLM OS</title>
+<style>
+/* Welcome back overlay, MSLM approved design (White and Black themes, final star logo). Offline, no CDN.
+   Parameters: ?text=...&greeting=...&name=...&theme=black|white&rtl=1&secs=3&bg=file-url-of-a-desktop-screenshot
+   Design reference only (the runtime is overlay.qml). */
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font-family:"Noto Sans","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+body{--fg:#F2F2F2;--moon:#8E8E8E;--veil:rgba(0,0,0,.35);--track:rgba(255,255,255,.2);--onacc:#050505}
+body.white{--fg:#1E1E1E;--moon:#7A7A7A;--veil:rgba(255,255,255,.35);--track:rgba(0,0,0,.2);--onacc:#fff}
+#bg{position:fixed;inset:-60px;background-size:cover;background-position:center;filter:blur(26px) brightness(.85);display:none}
+body.white #bg{filter:blur(26px) brightness(1.05)}
+#veil{position:fixed;inset:0;background:var(--veil);-webkit-backdrop-filter:blur(34px);backdrop-filter:blur(34px)}
+#box{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;opacity:0;transition:opacity .5s ease;color:var(--fg)}
+#box.on{opacity:1}
+#logo{width:84px;height:84px}#logo svg{width:100%;height:100%}
+#av{width:104px;height:104px;border-radius:50%;background:var(--fg);color:var(--onacc);display:flex;align-items:center;justify-content:center;font-size:46px;margin:22px 0;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#g{font-size:42px;font-weight:300;line-height:1.3}
+#n{font-size:52px;font-weight:700;line-height:1.3;margin-top:4px}
+#l{width:220px;height:3px;border-radius:2px;background:var(--track);margin-top:28px;overflow:hidden}
+#l i{display:block;height:100%;width:0;background:var(--fg);border-radius:2px}
+@media (prefers-reduced-motion:reduce){#box{transition:none}}
+</style></head><body>
+<div id="bg"></div><div id="veil"></div>
+<div id="box"><div id="logo"></div><div id="av"></div><div id="g"></div><div id="n"></div><div id="l"><i id="f"></i></div></div>
+<script>
+const q=new URLSearchParams(location.search),secs=Math.max(1,Math.min(10,+q.get('secs')||3));
+const theme=q.get('theme')==='white'?'white':'black',rtl=q.get('rtl')==='1',bg=q.get('bg');
+const name=q.get('name')||'',text=q.get('text')||'Welcome back';
+const greeting=q.get('greeting')||(name?text.replace(name,'').trim():text);
+document.body.className=theme;document.documentElement.dir=rtl?'rtl':'ltr';
+const body=theme==='white'?'#1E1E1E':'#F2F2F2',moon=theme==='white'?'#7A7A7A':'#8E8E8E';
+document.getElementById('logo').innerHTML=`<svg viewBox="0 0 120 120"><defs><mask id="h"><rect width="120" height="120" fill="#fff"/><circle cx="60" cy="60" r="29.5" fill="#000"/></mask><mask id="c"><rect width="120" height="120" fill="#fff"/><circle cx="60" cy="56" r="15.5" fill="#000"/></mask></defs><g fill="${body}" mask="url(#h)"><rect x="24" y="24" width="72" height="72" rx="5"/><rect x="24" y="24" width="72" height="72" rx="5" transform="rotate(45 60 60)"/></g><circle cx="53" cy="60" r="19" fill="${moon}" mask="url(#c)"/><path d="M82 50.5Q83.4 58.6 91 60Q83.4 61.4 82 69.5Q80.6 61.4 73 60Q80.6 58.6 82 50.5Z" fill="${moon}"/></svg>`;
+document.getElementById('g').textContent=greeting;document.getElementById('n').textContent=name;
+document.getElementById('av').textContent=name?Array.from(name)[0].toUpperCase():'';document.getElementById('av').style.display=name?'flex':'none';
+if(bg){const b=document.getElementById('bg');b.style.backgroundImage='url("'+bg.replace(/"/g,'')+'")';b.style.display='block'}
+requestAnimationFrame(()=>{document.getElementById('box').classList.add('on');const f=document.getElementById('f');f.style.transition='width '+secs+'s linear';f.style.width='100%'});
+setTimeout(()=>document.getElementById('box').classList.remove('on'),secs*1000-500);
+setTimeout(()=>{try{if(window.mslm&&typeof window.mslm.close==='function')window.mslm.close()}catch(e){}try{window.close()}catch(e){}},secs*1000);
+</script></body></html>

@@ -1,0 +1,582 @@
+{
+ "1": {
+  "en": "EN ⌨",
+  "ar": "العربية ⌨",
+  "page": "account"
+ },
+ "2": {
+  "en": "Welcome",
+  "ar": "مرحبا",
+  "page": "account"
+ },
+ "3": {
+  "en": "Language",
+  "ar": "اللغة",
+  "page": "account"
+ },
+ "4": {
+  "en": "Region",
+  "ar": "المنطقة",
+  "page": "account"
+ },
+ "5": {
+  "en": "Keyboard",
+  "ar": "لوحة المفاتيح",
+  "page": "account"
+ },
+ "6": {
+  "en": "Apps",
+  "ar": "التطبيقات",
+  "page": "account"
+ },
+ "7": {
+  "en": "Disk",
+  "ar": "القرص",
+  "page": "account"
+ },
+ "8": {
+  "en": "Account",
+  "ar": "الحساب",
+  "page": "account"
+ },
+ "9": {
+  "en": "Summary",
+  "ar": "الملخص",
+  "page": "account"
+ },
+ "10": {
+  "en": "Install",
+  "ar": "التثبيت",
+  "page": "account"
+ },
+ "11": {
+  "en": "Finish",
+  "ar": "الانتهاء",
+  "page": "account"
+ },
+ "12": {
+  "en": "Create your account",
+  "ar": "أنشئ حسابك",
+  "page": "account"
+ },
+ "13": {
+  "en": "You will use these to log in.",
+  "ar": "ستستخدمها لتسجيل الدخول.",
+  "page": "account"
+ },
+ "14": {
+  "en": "Full name",
+  "ar": "الاسم الكامل",
+  "page": "account"
+ },
+ "15": {
+  "en": "Username",
+  "ar": "اسم المستخدم",
+  "page": "account"
+ },
+ "16": {
+  "en": "Computer name",
+  "ar": "اسم الحاسوب",
+  "page": "account"
+ },
+ "17": {
+  "en": "Password",
+  "ar": "كلمة المرور",
+  "page": "account"
+ },
+ "18": {
+  "en": "Confirm password",
+  "ar": "تأكيد كلمة المرور",
+  "page": "account"
+ },
+ "19": {
+  "en": "Strong",
+  "ar": "قوية",
+  "page": "account"
+ },
+ "20": {
+  "en": "Ask for my password to log in",
+  "ar": "اطلب كلمة المرور لتسجيل الدخول",
+  "page": "account"
+ },
+ "21": {
+  "en": "Log in automatically",
+  "ar": "تسجيل الدخول تلقائياً",
+  "page": "account"
+ },
+ "22": {
+  "en": "Quit installer",
+  "ar": "إنهاء المثبّت",
+  "page": "account"
+ },
+ "23": {
+  "en": "Back",
+  "ar": "رجوع",
+  "page": "account"
+ },
+ "24": {
+  "en": "Next",
+  "ar": "التالي",
+  "page": "account"
+ },
+ "25": {
+  "en": "Choose apps",
+  "ar": "اختر التطبيقات",
+  "page": "apps-off"
+ },
+ "26": {
+  "en": "Extras installed after setup when you are connected.",
+  "ar": "إضافات تُثبَّت بعد الإعداد عند الاتصال بالإنترنت.",
+  "page": "apps-off"
+ },
+ "27": {
+  "en": "Included:",
+  "ar": "مضمّنة:",
+  "page": "apps-off"
+ },
+ "28": {
+  "en": "Firefox, Islamic apps, Settings, Files, Editor, Terminal, mpv",
+  "ar": "فايرفوكس، تطبيقات إسلامية، الإعدادات، الملفات، محرر النصوص، الطرفية، مشغل الفيديو",
+  "page": "apps-off"
+ },
+ "29": {
+  "en": "Browser extras",
+  "ar": "إضافات المتصفح",
+  "page": "apps-off"
+ },
+ "30": {
+  "en": "Photos",
+  "ar": "الصور",
+  "page": "apps-off"
+ },
+ "31": {
+  "en": "Image viewer and editor",
+  "ar": "عارض ومحرر الصور",
+  "page": "apps-off"
+ },
+ "32": {
+  "en": "Audio and sound",
+  "ar": "الصوت",
+  "page": "apps-off"
+ },
+ "33": {
+  "en": "Music player",
+  "ar": "مشغل الموسيقى",
+  "page": "apps-off"
+ },
+ "34": {
+  "en": "Video",
+  "ar": "الفيديو",
+  "page": "apps-off"
+ },
+ "35": {
+  "en": "Video editor",
+  "ar": "محرر الفيديو",
+  "page": "apps-off"
+ },
+ "36": {
+  "en": "Office",
+  "ar": "المكتب",
+  "page": "apps-off"
+ },
+ "37": {
+  "en": "Documents and sheets",
+  "ar": "مستندات وجداول",
+  "page": "apps-off"
+ },
+ "38": {
+  "en": "Quran reader",
+  "ar": "قارئ القرآن",
+  "page": "apps-off"
+ },
+ "39": {
+  "en": "Islamic app",
+  "ar": "تطبيق إسلامي",
+  "page": "apps-off"
+ },
+ "40": {
+  "en": "Prayer times",
+  "ar": "مواقيت الصلاة",
+  "page": "apps-off"
+ },
+ "41": {
+  "en": "No internet. Selected apps will install when you connect.",
+  "ar": "لا يوجد اتصال. ستُثبَّت التطبيقات المحددة عند الاتصال.",
+  "page": "apps-off"
+ },
+ "42": {
+  "en": "Selected:",
+  "ar": "المحدد:",
+  "page": "apps-off"
+ },
+ "43": {
+  "en": "Free space:",
+  "ar": "المساحة الحرة:",
+  "page": "apps-off"
+ },
+ "44": {
+  "en": "Selected apps need 14.2 GB but only 9.0 GB is free. Deselect some apps. The system install is not affected.",
+  "ar": "التطبيقات المحددة تحتاج 14.2 جيجابايت والمساحة المتاحة 9.0 فقط. ألغِ تحديد بعضها. تثبيت النظام لا يتأثر.",
+  "page": "apps-warn"
+ },
+ "45": {
+  "en": "Where to install",
+  "ar": "مكان التثبيت",
+  "page": "disk"
+ },
+ "46": {
+  "en": "Choose how MSLM OS uses your disk.",
+  "ar": "اختر كيف يستخدم MSLM OS القرص.",
+  "page": "disk"
+ },
+ "47": {
+  "en": "Erase disk and install",
+  "ar": "مسح القرص والتثبيت",
+  "page": "disk"
+ },
+ "48": {
+  "en": "Removes everything on the disk. Recommended for a new computer.",
+  "ar": "يحذف كل شيء على القرص. موصى به للحاسوب الجديد.",
+  "page": "disk"
+ },
+ "49": {
+  "en": "Install alongside another system",
+  "ar": "التثبيت بجانب نظام آخر",
+  "page": "disk"
+ },
+ "50": {
+  "en": "Keeps your other system and shares the disk.",
+  "ar": "يُبقي نظامك الآخر ويشارك القرص.",
+  "page": "disk"
+ },
+ "51": {
+  "en": "Manual partitioning",
+  "ar": "تقسيم يدوي",
+  "page": "disk"
+ },
+ "52": {
+  "en": "Advanced. Create and resize partitions yourself.",
+  "ar": "متقدم. أنشئ الأقسام وغيّر أحجامها بنفسك.",
+  "page": "disk"
+ },
+ "53": {
+  "en": "All files on this disk will be deleted.",
+  "ar": "ستُحذف جميع الملفات على هذا القرص.",
+  "page": "disk"
+ },
+ "54": {
+  "en": "Encrypt the disk",
+  "ar": "تشفير القرص",
+  "page": "disk"
+ },
+ "55": {
+  "en": "Asks for a passphrase at every start. Optional.",
+  "ar": "يطلب عبارة مرور عند كل تشغيل. اختياري.",
+  "page": "disk"
+ },
+ "56": {
+  "en": "Passphrase ••••••••••",
+  "ar": "عبارة المرور ••••••••••",
+  "page": "disk"
+ },
+ "57": {
+  "en": "MSLM OS is installed",
+  "ar": "تم تثبيت MSLM OS",
+  "page": "finish"
+ },
+ "58": {
+  "en": "Remove the installation media, then restart.",
+  "ar": "أزل وسائط التثبيت ثم أعد التشغيل.",
+  "page": "finish"
+ },
+ "59": {
+  "en": "Keep trying",
+  "ar": "واصل التجربة",
+  "page": "finish"
+ },
+ "60": {
+  "en": "Restart now",
+  "ar": "أعد التشغيل الآن",
+  "page": "finish"
+ },
+ "61": {
+  "en": "Welcome, Sara",
+  "ar": "مرحباً يا سارة",
+  "page": "fr1"
+ },
+ "62": {
+  "en": "A short step to set up your desktop.",
+  "ar": "خطوة قصيرة لإعداد سطح مكتبك.",
+  "page": "fr1"
+ },
+ "63": {
+  "en": "Get started",
+  "ar": "ابدأ",
+  "page": "fr1"
+ },
+ "64": {
+  "en": "Choose your look",
+  "ar": "اختر مظهرك",
+  "page": "fr2"
+ },
+ "65": {
+  "en": "You can change it later in Settings.",
+  "ar": "يمكنك تغييره لاحقاً من الإعدادات.",
+  "page": "fr2"
+ },
+ "66": {
+  "en": "White",
+  "ar": "أبيض",
+  "page": "fr2"
+ },
+ "67": {
+  "en": "Black",
+  "ar": "أسود",
+  "page": "fr2"
+ },
+ "68": {
+  "en": "You are all set",
+  "ar": "كل شيء جاهز",
+  "page": "fr3"
+ },
+ "69": {
+  "en": "Enjoy MSLM OS.",
+  "ar": "استمتع بـ MSLM OS.",
+  "page": "fr3"
+ },
+ "70": {
+  "en": "Open desktop",
+  "ar": "افتح سطح المكتب",
+  "page": "fr3"
+ },
+ "71": {
+  "en": "Installing MSLM OS",
+  "ar": "جارٍ تثبيت MSLM OS",
+  "page": "install"
+ },
+ "72": {
+  "en": "Copying files. This takes a few minutes.",
+  "ar": "جارٍ نسخ الملفات. يستغرق ذلك بضع دقائق.",
+  "page": "install"
+ },
+ "73": {
+  "en": "Simple and fast",
+  "ar": "بسيط وسريع",
+  "page": "install"
+ },
+ "74": {
+  "en": "A clean desktop made for keyboard and mouse.",
+  "ar": "سطح مكتب نظيف للوحة المفاتيح والفأرة.",
+  "page": "install"
+ },
+ "75": {
+  "en": "Made for Arabic and English",
+  "ar": "للعربية والإنجليزية",
+  "page": "install"
+ },
+ "76": {
+  "en": "Full right to left support everywhere.",
+  "ar": "دعم كامل من اليمين لليسار في كل مكان.",
+  "page": "install"
+ },
+ "77": {
+  "en": "Setting up the system 62%",
+  "ar": "جارٍ إعداد النظام ٦٢٪",
+  "page": "install"
+ },
+ "78": {
+  "en": "Keyboard layout",
+  "ar": "تخطيط لوحة المفاتيح",
+  "page": "keyboard"
+ },
+ "79": {
+  "en": "Pick your layout. You can add more later.",
+  "ar": "اختر تخطيطك. يمكنك إضافة غيره لاحقاً.",
+  "page": "keyboard"
+ },
+ "80": {
+  "en": "Arabic",
+  "ar": "العربية",
+  "page": "keyboard"
+ },
+ "81": {
+  "en": "English (US)",
+  "ar": "الإنجليزية (US)",
+  "page": "keyboard"
+ },
+ "82": {
+  "en": "Arabic (azerty)",
+  "ar": "العربية (azerty)",
+  "page": "keyboard"
+ },
+ "83": {
+  "en": "Maghreb",
+  "ar": "المغرب العربي",
+  "page": "keyboard"
+ },
+ "84": {
+  "en": "French",
+  "ar": "الفرنسية",
+  "page": "keyboard"
+ },
+ "85": {
+  "en": "Type here to test your keyboard",
+  "ar": "اكتب هنا لتجربة لوحة المفاتيح",
+  "page": "keyboard"
+ },
+ "86": {
+  "en": "مرحبا Hello",
+  "ar": "مرحبا Hello",
+  "page": "keyboard"
+ },
+ "87": {
+  "en": "Choose your language",
+  "ar": "اختر لغتك",
+  "page": "language"
+ },
+ "88": {
+  "en": "The installer and the system will use it.",
+  "ar": "سيستخدمها المثبّت والنظام.",
+  "page": "language"
+ },
+ "89": {
+  "en": "Search",
+  "ar": "بحث",
+  "page": "language"
+ },
+ "90": {
+  "en": "English",
+  "ar": "الإنجليزية",
+  "page": "language"
+ },
+ "91": {
+  "en": "German",
+  "ar": "الألمانية",
+  "page": "language"
+ },
+ "92": {
+  "en": "Spanish",
+  "ar": "الإسبانية",
+  "page": "language"
+ },
+ "93": {
+  "en": "Turkish",
+  "ar": "التركية",
+  "page": "language"
+ },
+ "94": {
+  "en": "اردو",
+  "ar": "اردو",
+  "page": "language"
+ },
+ "95": {
+  "en": "Urdu",
+  "ar": "الأردية",
+  "page": "language"
+ },
+ "96": {
+  "en": "Where are you?",
+  "ar": "أين أنت؟",
+  "page": "region"
+ },
+ "97": {
+  "en": "Used for time zone and regional formats.",
+  "ar": "للمنطقة الزمنية وتنسيقات المنطقة.",
+  "page": "region"
+ },
+ "98": {
+  "en": "Egypt",
+  "ar": "مصر",
+  "page": "region"
+ },
+ "99": {
+  "en": "Saudi Arabia",
+  "ar": "السعودية",
+  "page": "region"
+ },
+ "100": {
+  "en": "United Arab Emirates",
+  "ar": "الإمارات",
+  "page": "region"
+ },
+ "101": {
+  "en": "Jordan",
+  "ar": "الأردن",
+  "page": "region"
+ },
+ "102": {
+  "en": "Morocco",
+  "ar": "المغرب",
+  "page": "region"
+ },
+ "103": {
+  "en": "Time zone",
+  "ar": "المنطقة الزمنية",
+  "page": "region"
+ },
+ "104": {
+  "en": "Africa/Cairo (UTC+2)",
+  "ar": "أفريقيا/القاهرة (UTC+2)",
+  "page": "region"
+ },
+ "105": {
+  "en": "Current time",
+  "ar": "الوقت الحالي",
+  "page": "region"
+ },
+ "106": {
+  "en": "Ready to install",
+  "ar": "جاهز للتثبيت",
+  "page": "summary"
+ },
+ "107": {
+  "en": "Check your choices. Nothing is changed until you press Install now.",
+  "ar": "راجع اختياراتك. لن يتغير شيء حتى تضغط «ثبّت الآن».",
+  "page": "summary"
+ },
+ "108": {
+  "en": "Egypt, Africa/Cairo",
+  "ar": "مصر، أفريقيا/القاهرة",
+  "page": "summary"
+ },
+ "109": {
+  "en": "4 selected, 295 MB",
+  "ar": "٤ تطبيقات محددة، 295 MB",
+  "page": "summary"
+ },
+ "110": {
+  "en": "Erase disk, 512 GB, encrypted",
+  "ar": "مسح القرص، 512 GB، مشفّر",
+  "page": "summary"
+ },
+ "111": {
+  "en": "Disk changes start when you press Install now.",
+  "ar": "تبدأ تغييرات القرص عند الضغط على ثبّت الآن.",
+  "page": "summary"
+ },
+ "112": {
+  "en": "Install now",
+  "ar": "ثبّت الآن",
+  "page": "summary"
+ },
+ "113": {
+  "en": "Welcome to MSLM OS",
+  "ar": "مرحبا بك في MSLM OS",
+  "page": "welcome"
+ },
+ "114": {
+  "en": "Try it from the live session or install it on this computer.",
+  "ar": "جرّبه من الجلسة المباشرة أو ثبّته على هذا الحاسوب.",
+  "page": "welcome"
+ },
+ "115": {
+  "en": "Try MSLM OS",
+  "ar": "جرّب MSLM OS",
+  "page": "welcome"
+ },
+ "116": {
+  "en": "Install MSLM OS",
+  "ar": "ثبّت MSLM OS",
+  "page": "welcome"
+ }
+}

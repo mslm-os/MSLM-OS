@@ -1,0 +1,28 @@
+# Maintainer: MSLM OS team
+# Package for the adhan service. Build from a checkout of the repo: makepkg in this folder.
+# The two paths below point at the files in modules/prayer/assets (checked on main). makepkg needs the whole repo checkout, not only this folder.
+pkgname=mslm-adhan
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS adhan and prayer reminder (background service)'
+arch=('any')
+license=('GPL-3.0-only' 'CC-BY-SA-4.0' 'CC-BY-3.0')   # program: the repo licence (check); adhan.mp3: CC BY-SA 4.0; adhan-fajr.mp3: CC BY 3.0
+# python: the program. libnotify: notify-send. pipewire-pulse: provides pw-play/paplay. mpv: fallback player.
+# The notification icon is named "mslm"; it comes from the MSLM theme package (not shipped here).
+depends=('python' 'libnotify' 'pipewire-pulse')
+optdepends=('mpv: fallback audio player')
+_repo="$startdir/../.."
+_adhan="$_repo/modules/prayer/assets/adhan.mp3"   # the complete adhan file (not cut)
+_adhan_license="$_repo/modules/prayer/assets/ADHAN-LICENSE.md"   # CC BY-SA 4.0 credit text
+_adhan_fajr="$_repo/modules/prayer/assets/adhan-fajr.mp3"   # the complete Fajr adhan (not cut)
+_adhan_fajr_license="$_repo/modules/prayer/assets/ADHAN-FAJR-LICENSE.md"   # CC BY 3.0 credit text
+
+package() {
+  install -Dm755 "$startdir/mslm-adhan.py"        "$pkgdir/usr/bin/mslm-adhan"
+  install -Dm644 "$startdir/mslm-adhan.service"   "$pkgdir/usr/lib/systemd/user/mslm-adhan.service"
+  install -Dm644 "$startdir/mslm-adhan.preset"    "$pkgdir/usr/lib/systemd/user-preset/90-mslm-adhan.preset"
+  install -Dm644 "$_adhan"                        "$pkgdir/usr/share/mslm/adhan/adhan.mp3"
+  install -Dm644 "$_adhan_license"                "$pkgdir/usr/share/licenses/$pkgname/ADHAN-LICENSE.md"
+  install -Dm644 "$_adhan_fajr"                   "$pkgdir/usr/share/mslm/adhan/adhan-fajr.mp3"
+  install -Dm644 "$_adhan_fajr_license"           "$pkgdir/usr/share/licenses/$pkgname/ADHAN-FAJR-LICENSE.md"
+}

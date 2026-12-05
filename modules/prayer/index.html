@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مواقيت الصلاة - MSLM OS</title>
+<style>
+:root{--bg:#0b0f0e;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--tx:#eef3f1;--mut:#9fb0aa;--ac:#4fd1a5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--tx);
+background:radial-gradient(900px 500px at 80% -10%,rgba(79,209,165,.18),transparent),radial-gradient(700px 500px at 0% 110%,rgba(210,170,90,.14),transparent),var(--bg);
+display:flex;justify-content:center;padding:24px}
+main{width:100%;max-width:460px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin-bottom:14px}
+h1{font-size:20px;margin:4px 0 14px}
+.next{text-align:center}.next small{color:var(--mut)}
+.next .n{font-size:30px;font-weight:700;color:var(--ac);margin:4px 0}
+.next .cd{font-size:34px;font-variant-numeric:tabular-nums;direction:ltr}
+.row{display:flex;justify-content:space-between;padding:11px 8px;border-radius:12px}
+.row+.row{border-top:1px solid var(--line)}
+.row.on{background:rgba(79,209,165,.14)}
+.row b{font-variant-numeric:tabular-nums;direction:ltr}
+input{font:inherit;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex:1;min-width:90px;direction:ltr}
+select,button{font:inherit;color:var(--tx);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}.ctl select{flex:1;min-width:130px}
+select option{background:#14201c}
+label{display:flex;align-items:center;gap:8px;color:var(--mut);margin-top:10px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>مواقيت الصلاة</h1>
+<div class="card next"><small>الصلاة القادمة</small><div class="n" id="nn">-</div><div class="cd" id="cd">--:--:--</div></div>
+<div class="card" id="list"></div>
+<div class="card">
+<div class="ctl"><select id="country"></select><select id="city"></select></div>
+<div class="ctl" style="margin-top:8px"><select id="method"></select></div>
+<div class="ctl" style="margin-top:8px"><button id="gps">موقعي الحالي</button><input id="lat" placeholder="خط العرض" inputmode="decimal"><input id="lng" placeholder="خط الطول" inputmode="decimal"></div>
+<label><input type="checkbox" id="hanafi"> العصر بالمذهب الحنفي</label>
+<label><input type="checkbox" id="adhan"> تشغيل الأذان عند دخول الوقت</label>
+<p class="mut" id="info" style="font-size:12px;margin:10px 0 0"></p>
+</div>
+</main>
+<script src="assets/prayer.js"></script>
+<script src="assets/places.js"></script>
+<script>
+const P = Prayer, $ = id => document.getElementById(id);
+// The one Cairo/default lives in places.js (EG entry, capital first); prayer.js no longer keeps a Cairo of its own.
+const CAIRO=PLACES.find(p=>p[0]==='EG')[2][0];
+const EG=[['القاهرة',CAIRO[1],CAIRO[2],CAIRO[3]],...P.CITIES.map(c=>[c.ar,c.lat,c.lng,'Africa/Cairo'])];
+const PL = PLACES.map(p=>p[0]==='EG'?[p[0],p[1],EG]:p).sort((a,b)=>a[1].localeCompare(b[1],'ar'));
+const S = Object.assign({country:'EG',city:0,method:'auto',hanafi:false,adhan:false,manual:null}, JSON.parse(localStorage.getItem('mslm-prayer2')||'{}'));
+PL.forEach(p=>$('country').add(new Option(p[1],p[0])));
+$('method').add(new Option('تلقائي حسب المنطقة','auto'));
+Object.entries(P.METHODS).forEach(([k,m])=>$('method').add(new Option(m.name,k)));
+function fillCities(){const p=PL.find(x=>x[0]===S.country);$('city').innerHTML='';p[2].forEach((c,i)=>$('city').add(new Option(c[0],i)));$('city').value=S.city}
+$('country').value=S.country;fillCities();$('method').value=S.method;$('hanafi').checked=S.hanafi;$('adhan').checked=S.adhan;
+if(S.manual){$('lat').value=S.manual.lat;$('lng').value=S.manual.lng}
+// The background adhan service (mslm-adhan) reads prayer.lat and prayer.lng from settings.json. Only mslm-setting is called.
+// getSetting reads one saved value: '' when it was never written, null when the read failed (then we do not write, to never clobber a saved place).
+// The bridge resolves {code, stdout, stderr}; a failing mslm-setting exits 2 with the error on stderr and empty stdout, so code must be checked: without it a failure looks like '' (never written) and the page would write over a saved place.
+function getSetting(k){return Promise.resolve(window.mslm.run('mslm-setting',['get',k])).then(r=>{if(!r||typeof r!=='object'||r.code!==0)return null;return String(r.stdout||'').trim()},()=>null)}
+// lat and lng are two separate mslm-setting calls (not atomic), so after writing both, read them back and rewrite when they do not match.
+// mslm-setting prints Python str(float), so 30.0630 is read back as "30.063": compare as numbers (parseFloat), not strings.
+function writeLoc(a,o){return Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lat',a])).then(()=>window.mslm.run('mslm-setting',['set','prayer.lng',o]))
+ .then(()=>Promise.all([getSetting('prayer.lat'),getSetting('prayer.lng')])).then(v=>{if(v[0]!==null&&v[1]!==null&&(parseFloat(v[0])!==parseFloat(a)||parseFloat(v[1])!==parseFloat(o)))return Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lat',a])).then(()=>window.mslm.run('mslm-setting',['set','prayer.lng',o]))})}
+let lastLoc='';
+// The user changed the place: save the place the page shows.
+function saveLoc(){try{if(!(window.mslm&&typeof window.mslm.run==='function'))return;const q=place(),a=Number(q.lat).toFixed(4),o=Number(q.lng).toFixed(4);if(!(Math.abs(a)<=90&&Math.abs(o)<=180)||lastLoc===a+','+o)return;lastLoc=a+','+o;
+ writeLoc(a,o).catch(()=>{lastLoc=''})}catch(e){}}
+// Page load: only fill an EMPTY setting. The saved location wins; the page never overwrites it (localStorage says what the page did, not what is saved).
+function ensureLoc(){try{if(!(window.mslm&&typeof window.mslm.run==='function'))return;
+ Promise.all([getSetting('prayer.lat'),getSetting('prayer.lng')]).then(v=>{if(v[0]===null||v[1]===null)return;if(v[0]!==''&&v[1]!=='')return;const q=place(),a=Number(q.lat).toFixed(4),o=Number(q.lng).toFixed(4);if(!(Math.abs(a)<=90&&Math.abs(o)<=180))return;
+ // Half pair (only one of lat/lng saved): write ONLY the missing one, so a saved value is never replaced.
+ const w=[];if(v[0]==='')w.push(Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lat',a])));if(v[1]==='')w.push(Promise.resolve(window.mslm.run('mslm-setting',['set','prayer.lng',o])));Promise.all(w).catch(()=>{})}).catch(()=>{})}catch(e){}}
+// Method, asr and adhan toggle are shared with the adhan service through mslm-setting (prayer.method, prayer.asr, prayer.adhan_enabled).
+// The page says "egypt", the service says "egyptian"; every other method key is the same on both sides.
+const toSvc=m=>m==='egypt'?'egyptian':m, fromSvc=m=>m==='egyptian'?'egypt':m;
+const hasBridge=()=>!!(window.mslm&&typeof window.mslm.run==='function');
+function setOpt(k,v){try{if(!hasBridge())return;Promise.resolve(window.mslm.run('mslm-setting',['set',k,String(v)])).catch(()=>{})}catch(e){}}
+// The service has no "auto": it gets the method the page resolves for the shown place.
+function saveOpts(){try{const pl=place();setOpt('prayer.method',toSvc(methodFor(pl)));setOpt('prayer.asr',S.hanafi?'hanafi':'shafi');setOpt('prayer.adhan_enabled',S.adhan?'true':'false')}catch(e){}}
+// Page load: the saved setting wins (it is what the service uses). An EMPTY key is filled once, from what the page shows. A failed read (null) writes nothing.
+function syncOpts(){try{if(!hasBridge())return;let st={};try{st=JSON.parse(localStorage.getItem('mslm-prayer2')||'{}')}catch(e){}
+ Promise.all([getSetting('prayer.method'),getSetting('prayer.asr'),getSetting('prayer.adhan_enabled')]).then(v=>{let ch=false;
+  if(v[0]!==null){if(v[0]===''){setOpt('prayer.method',toSvc(methodFor(place())))}else if(P.METHODS[fromSvc(v[0])]){const m=fromSvc(v[0]);if(!(S.method==='auto'&&methodFor(place())===m)&&S.method!==m){S.method=m;ch=true}}}
+  if(v[1]!==null){if(v[1]===''){setOpt('prayer.asr',S.hanafi?'hanafi':'shafi')}else if(v[1]==='hanafi'||v[1]==='shafi'){const h=v[1]==='hanafi';if(S.hanafi!==h){S.hanafi=h;ch=true}}}
+  if(v[2]!==null){if(v[2]===''){const a='adhan' in st?!!st.adhan:true;if(S.adhan!==a){S.adhan=a;ch=true}setOpt('prayer.adhan_enabled',a?'true':'false')}else if(v[2]==='true'||v[2]==='false'){const a=v[2]==='true';if(S.adhan!==a){S.adhan=a;ch=true}}}
+  if(ch){localStorage.setItem('mslm-prayer2',JSON.stringify(S));$('method').value=S.method;$('hanafi').checked=S.hanafi;$('adhan').checked=S.adhan;draw()}}).catch(()=>{})}catch(e){}}
+function persist(){localStorage.setItem('mslm-prayer2',JSON.stringify(S));draw();saveLoc();saveOpts()}
+$('country').onchange=()=>{S.country=$('country').value;S.city=0;S.manual=null;$('lat').value=$('lng').value='';fillCities();persist()};
+$('city').onchange=()=>{S.city=+$('city').value;S.manual=null;$('lat').value=$('lng').value='';persist()};
+$('method').onchange=()=>{S.method=$('method').value;persist()};
+$('hanafi').onchange=()=>{S.hanafi=$('hanafi').checked;persist()};
+$('adhan').onchange=()=>{S.adhan=$('adhan').checked;persist()};
+function manual(){const la=parseFloat($('lat').value),ln=parseFloat($('lng').value);if(Math.abs(la)<=90&&Math.abs(ln)<=180){S.manual={lat:la,lng:ln};persist()}}
+$('lat').onchange=$('lng').onchange=manual;
+$('gps').onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(4);$('lng').value=p.coords.longitude.toFixed(4);manual()});
+function place(){
+ if(S.manual)return{lat:S.manual.lat,lng:S.manual.lng,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,iso:null};
+ const p=PL.find(x=>x[0]===S.country),c=p[2][S.city]||p[2][0];return{lat:c[1],lng:c[2],tz:c[3],iso:p[0]};
+}
+// UTC offset (hours) of an IANA zone at a given moment, via Intl: works offline, handles DST
+function tzOffset(tz,d){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(d),g=t=>+f.find(x=>x.type===t).value;return(Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'),g('second'))-Math.floor(d/1000)*1000)/36e5}catch(e){return -d.getTimezoneOffset()/60}}
+function methodFor(pl){return S.method!=='auto'?S.method:((pl.iso&&REGION_METHOD[pl.iso])||'mwl')}
+// "today" in the chosen place's own time zone
+function localDay(pl,now){const f=new Intl.DateTimeFormat('en-CA',{timeZone:pl.tz}).format(now).split('-').map(Number);return{y:f[0],m:f[1],d:f[2]}}
+function dayTimes(pl,dt){const noon=new Date(Date.UTC(dt.y,dt.m-1,dt.d,12));return P.compute(dt,pl.lat,pl.lng,tzOffset(pl.tz,noon),{method:methodFor(pl),hanafi:S.hanafi})}
+function toDate(pl,dt,h){const noon=new Date(Date.UTC(dt.y,dt.m-1,dt.d,12));return new Date(Date.UTC(dt.y,dt.m-1,dt.d)+(h-tzOffset(pl.tz,noon))*3600e3)}
+function draw(){
+ const pl=place(),now=new Date(),dt=localDay(pl,now),t=dayTimes(pl,dt);
+ const times=P.ORDER.map(k=>({k,at:toDate(pl,dt,t[k])}));
+ let nx=times.find(x=>x.at>now);
+ if(!nx){const tm=localDay(pl,new Date(now.getTime()+864e5)),t2=dayTimes(pl,tm);nx={k:'fajr',at:toDate(pl,tm,t2.fajr)}}
+ $('nn').textContent=isNaN(nx.at)?'-':P.NAMES[nx.k];
+ $('list').innerHTML=times.map(x=>`<div class="row${x.k===nx.k?' on':''}"><span>${P.NAMES[x.k]}</span><b>${P.fmt(t[x.k],true)}</b></div>`).join('');
+ const s=isNaN(nx.at)?0:Math.max(0,Math.round((nx.at-now)/1000)),f=n=>String(n).padStart(2,'0');
+ $('cd').textContent=`${f(Math.floor(s/3600))}:${f(Math.floor(s%3600/60))}:${f(s%60)}`;
+ $('info').textContent='طريقة الحساب: '+P.METHODS[methodFor(pl)].name+' | المنطقة الزمنية: '+pl.tz+(isNaN(t.fajr)?' | لا توجد أوقات لهذا الموقع اليوم':'');
+ if(S.adhan&&!hasBridge()){times.forEach(x=>{if(x.k!=='sunrise'&&Math.abs(now-x.at)<1000&&fired!==x.k+x.at.getTime()){fired=x.k+x.at.getTime();playAdhan(x.k)}})}
+}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=440;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+2);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+2)}catch(e){}}
+// Same fallback as the service (mslm-adhan.py): Fajr tries adhan-fajr.mp3 first; when that file is missing or fails, adhan.mp3 plays instead, and only then the beep.
+function playAdhan(k){const au=new Audio(k==='fajr'?"assets/adhan-fajr.mp3":"assets/adhan.mp3");au.play().catch(()=>{if(k!=='fajr')return beep();const b=new Audio("assets/adhan.mp3");b.play().catch(beep)})}
+let fired='';
+draw();ensureLoc();syncOpts();setInterval(draw,1000);
+</script>
+</body>
+</html>
+

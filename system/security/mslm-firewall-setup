@@ -1,0 +1,21 @@
+#!/bin/bash
+# Firewall defaults for MSLM OS (ufw): block everything coming in, allow everything going out. Original, CC0.
+# Run by the installer in the target system (Calamares shellprocess), or by hand as root. Safe to run twice.
+# It only edits two config files; the ufw service itself is enabled by the preset. MSLM_ROOT is for the tests.
+set -eu
+R=${MSLM_ROOT:-}
+CONF=$R/etc/ufw/ufw.conf; DEF=$R/etc/default/ufw
+# MSLM_STRICT=1 is for the installer: a missing ufw then FAILS (exit 1) so the install stops instead of shipping without a firewall.
+# By hand (no MSLM_STRICT) it only says so and exits 0.
+if [ ! -f "$CONF" ]; then
+  if [ "${MSLM_STRICT:-0}" = 1 ]; then echo "ufw is not installed ($CONF missing): STRICT mode, failing" >&2; exit 1; fi
+  echo "ufw is not installed ($CONF missing), skipping"; exit 0
+fi
+setkv(){ f=$1; k=$2; v=$3
+  if grep -q "^$k=" "$f" 2>/dev/null; then sed -i "s|^$k=.*|$k=$v|" "$f"; else echo "$k=$v" >> "$f"; fi; }
+setkv "$CONF" ENABLED yes
+mkdir -p "$(dirname "$DEF")"; [ -f "$DEF" ] || : > "$DEF"
+setkv "$DEF" DEFAULT_INPUT_POLICY '"DROP"'
+setkv "$DEF" DEFAULT_OUTPUT_POLICY '"ACCEPT"'
+setkv "$DEF" DEFAULT_FORWARD_POLICY '"DROP"'
+echo "firewall defaults set: incoming blocked, outgoing allowed"

@@ -1,0 +1,11 @@
+# MSLM OS: look for updates a few minutes after login, then every 6 hours. Install to /usr/lib/systemd/user/
+[Unit]
+Description=Look for updates now and then
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=6h
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

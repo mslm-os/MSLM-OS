@@ -1,0 +1,14 @@
+# Maintainer: MSLM OS team
+# Dual-boot clock helper (Windows keeps the clock in local time). Dry-run by default, nothing calls it. Build from a checkout: makepkg in this folder.
+pkgname=mslm-dualboot-clock
+pkgver=0.1
+pkgrel=1
+pkgdesc='MSLM OS dual-boot clock helper (timedatectl local RTC, polkit policy)'
+arch=('any')
+license=('GPL-3.0-only')
+depends=('polkit' 'systemd' 'bash')
+
+package() {
+  install -Dm755 "$startdir/mslm-dualboot-clock"              "$pkgdir/usr/bin/mslm-dualboot-clock"
+  install -Dm644 "$startdir/org.mslm.dualboot-clock.policy"   "$pkgdir/usr/share/polkit-1/actions/org.mslm.dualboot-clock.policy"
+}
